@@ -72,7 +72,13 @@
   .row label{flex:1;color:var(--tx2)}
   .row input{width:120px;text-align:right}
   .warn{margin-top:10px;padding:8px 10px;border-radius:9px;background:rgba(242,193,78,.08);border:1px solid rgba(242,193,78,.25);color:#e9d8a6;font-size:11.5px;line-height:1.5}
-  #loading{position:fixed;z-index:20;left:50%;bottom:24px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:none}
+  #navbar{left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:4px;padding:5px}
+  #navbar button{padding:7px 11px;border-radius:8px;background:transparent;border-color:transparent}
+  #navbar button:hover{background:rgba(255,255,255,.06)}
+  #navbar button.on{color:var(--accent);border-color:rgba(242,193,78,.5)}
+  #hint{left:50%;bottom:12px;transform:translateX(-50%);padding:5px 12px;font-size:11px;color:var(--tx2);border-radius:999px;white-space:nowrap}
+  @media (max-width:760px){#hint{display:none}#navbar{bottom:12px}}
+  #loading{position:fixed;z-index:20;left:50%;bottom:96px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:none}
   @media (max-width:760px){
     #left{width:auto;right:14px;max-height:42%}
     #right{top:auto;bottom:14px;left:14px;width:auto;max-height:55%}
@@ -138,6 +144,16 @@
 </div>
 
 <div id="loading">건물 정보를 불러오는 중…</div>
+
+<div id="navbar" class="panel">
+  <button data-v="bird" title="비스듬히 내려다보기">조감</button>
+  <button data-v="top" title="위에서 내려다보기">위에서</button>
+  <button data-v="street" title="사람 눈높이에 가깝게">가로</button>
+  <button data-v="north" title="북쪽을 위로">북쪽</button>
+  <button data-v="orbit" id="orbitBtn" title="선택한 건물(또는 화면 중심)을 천천히 한 바퀴">둘러보기</button>
+  <button data-v="home" title="처음 위치로">처음</button>
+</div>
+<div id="hint" class="panel">드래그: 이동 · 오른쪽 드래그(또는 Ctrl+드래그): 회전·기울기 · 휠: 확대 · 건물 더블클릭: 가까이 · 키보드 ←↑→↓ 이동, Q/E 회전, +/− 확대</div>
 
 <script>
 /* ===================== 설정 ===================== */
@@ -298,6 +314,13 @@ async function fetchBox(box) {
 /* ===================== 렌더링 ===================== */
 function clsColor(ft, alpha) { return Cesium.Color.fromCssColorString(ft.cls.color).withAlpha(alpha); }
 
+function groundOf(ft) {
+  if (ft.gh == null) {
+    const h = viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(ft.center[0], ft.center[1]));
+    ft.gh = (h != null && isFinite(h)) ? h : null;
+  }
+  return ft.gh != null ? ft.gh : 14; // 성수 일대 지형고 근사(타일 미로딩 시)
+}
 function renderTint() {
   (S.tintPrims || []).forEach(pr => viewer.scene.primitives.remove(pr));
   S.tintPrims = []; S.tintPrim = null;
@@ -312,7 +335,7 @@ function renderTint() {
         insts.push(new Cesium.GeometryInstance({
           geometry: new Cesium.PolygonGeometry({
             polygonHierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(r.flat())),
-            height: -30, extrudedHeight: 600
+            height: groundOf(ft) - 4, extrudedHeight: groundOf(ft) + Math.max(ft.h * 1.2 + 8, 20)
           }),
           attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString(c.color).withAlpha(0.5)) },
           id: ft.id
@@ -424,6 +447,7 @@ async function select(ft, tileFeats) {
   S.sel = ft;
   (tileFeats || []).forEach(f => { try { f.show = false; S.hiddenTileFeats.push(f); } catch (e) {} });
   drawSim();
+  focusBuilding(ft);
   qs('#right').style.display = 'block';
   showTab('info');
   const p = ft.p;
@@ -599,7 +623,7 @@ async function loadBox(box, label) {
   if (errors.length && !S.feats.size) setStatus('건물 정보를 불러오지 못했습니다: ' + errors[0], true);
   else setStatus(`${label}: ${fmt(added)}동 추가 (총 ${fmt(S.feats.size)}동). 건물을 눌러 정보를 확인하세요.` + (errors.length ? ` 일부 구간 오류: ${errors[0]}` : ''));
 }
-qs('#goSeongsu').onclick = () => { flyTo((SEONGSU_BOX.minx + SEONGSU_BOX.maxx) / 2, (SEONGSU_BOX.miny + SEONGSU_BOX.maxy) / 2, 900); };
+qs('#goSeongsu').onclick = () => goView('home');
 qs('#loadView').onclick = async () => {
   const rect = viewer.camera.computeViewRectangle();
   if (!rect) { setStatus('화면 범위를 계산하지 못했습니다. 지도를 조금 내려다보게 돌린 뒤 다시 눌러 주세요.', true); return; }
@@ -625,7 +649,7 @@ async function search() {
     const nm = item.title || (item.address && (item.address.road || item.address.parcel)) || q;
     setStatus(`이동: ${nm}`);
     let ft = findFeatureAt(lon, lat) || await fetchFeatureAt(lon, lat);
-    if (ft) { render(); setTimeout(() => select(ft, []), 1500); }
+    if (ft) { render(); setTimeout(() => select(ft, []), 900); }
   } catch (e) { setStatus('검색에 실패했습니다: ' + e.message, true); }
 }
 qs('#qbtn').onclick = search;
@@ -634,9 +658,125 @@ qs('#q').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
 qs('#mTint').onclick = () => { S.mode = 'tint'; qs('#mTint').classList.add('on'); qs('#mMass').classList.remove('on'); render(); };
 qs('#mMass').onclick = () => { S.mode = 'mass'; qs('#mMass').classList.add('on'); qs('#mTint').classList.remove('on'); render(); };
 
+
+/* ===================== 카메라 · 조작 ===================== */
+const HOME = { lon: 127.0540, lat: 37.5412, alt: 430, heading: 0, pitch: -42 };
+function setupCamera() {
+  const c = viewer.scene.screenSpaceCameraController;
+  c.minimumZoomDistance = 25;            // 건물 안으로 파고들지 않게
+  c.maximumZoomDistance = 9000;          // 서울 밖으로 날아가지 않게
+  c.maximumTiltAngle = Cesium.Math.toRadians(82); // 지면 아래로 뒤집히지 않게
+  c.inertiaSpin = 0.85; c.inertiaTranslate = 0.85; c.inertiaZoom = 0.6; // 관성: 부드럽되 미끄러지지 않게
+  c.enableCollisionDetection = true;
+  // 마우스: 왼쪽 드래그 이동 / 오른쪽 드래그·Ctrl+드래그 회전·기울기 / 휠·핀치 확대 (Mapbox·ArcGIS 와 같은 배치)
+  c.zoomEventTypes = [Cesium.CameraEventType.WHEEL, Cesium.CameraEventType.PINCH];
+  c.tiltEventTypes = [Cesium.CameraEventType.RIGHT_DRAG, Cesium.CameraEventType.MIDDLE_DRAG, Cesium.CameraEventType.PINCH,
+    { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL }];
+  // 시작 시 우주→한반도 비행 연출을 건너뛰고 바로 성수로
+  viewer.camera.cancelFlight();
+  goView('home', 0);
+  // 오른쪽 클릭 메뉴가 드래그를 방해하지 않게
+  viewer.scene.canvas.addEventListener('contextmenu', e => e.preventDefault());
+  // 사용자 조작이 시작되면 둘러보기 정지
+  ['pointerdown', 'wheel'].forEach(ev => viewer.scene.canvas.addEventListener(ev, stopOrbit, { passive: true }));
+  setupKeys();
+  const h = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+  h.setInputAction(() => { if (S.sel) focusBuilding(S.sel); }, Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+  // 기본 더블클릭(엔티티 추적) 끄기
+  try { viewer.cesiumWidget.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK); } catch (e) {}
+}
+function centerTarget() {
+  const sc = viewer.scene, cv = sc.canvas;
+  const p = new Cesium.Cartesian2(cv.clientWidth / 2, cv.clientHeight / 2);
+  let pos = sc.pickPositionSupported ? sc.pickPosition(p) : null;
+  if (!pos) pos = viewer.camera.pickEllipsoid(p, sc.globe.ellipsoid);
+  return pos;
+}
+function goView(v, dur = 1.2) {
+  stopOrbit();
+  const cam = viewer.camera;
+  if (v === 'home') {
+    const o = { destination: Cesium.Cartesian3.fromDegrees(HOME.lon, HOME.lat, HOME.alt), orientation: { heading: Cesium.Math.toRadians(HOME.heading), pitch: Cesium.Math.toRadians(HOME.pitch), roll: 0 } };
+    return dur ? cam.flyTo({ ...o, duration: dur, easingFunction: Cesium.EasingFunction.QUADRATIC_IN_OUT }) : cam.setView(o);
+  }
+  if (v === 'orbit') return startOrbit();
+  const target = S.sel ? Cesium.Cartesian3.fromDegrees(S.sel.center[0], S.sel.center[1], groundOf(S.sel) + S.sel.h / 2) : centerTarget();
+  if (!target) return;
+  const range = S.sel ? Math.max(140, S.sel.h * 3.2) : Cesium.Cartesian3.distance(cam.positionWC, target);
+  const heading = v === 'north' ? 0 : cam.heading;
+  const pitch = { bird: -38, top: -89.5, street: -8, north: Cesium.Math.toDegrees(cam.pitch) }[v];
+  const r = v === 'street' ? Math.min(range, 220) : (v === 'top' ? Math.max(range, 300) : range);
+  cam.flyToBoundingSphere(new Cesium.BoundingSphere(target, 1), {
+    offset: new Cesium.HeadingPitchRange(heading, Cesium.Math.toRadians(pitch), r),
+    duration: dur, easingFunction: Cesium.EasingFunction.QUADRATIC_IN_OUT
+  });
+}
+function focusBuilding(ft) {
+  stopOrbit();
+  const target = Cesium.Cartesian3.fromDegrees(ft.center[0], ft.center[1], groundOf(ft) + ft.h / 2);
+  const radius = Math.max(Math.sqrt(ft.area) / 2, ft.h / 2, 12);
+  viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(target, radius), {
+    offset: new Cesium.HeadingPitchRange(viewer.camera.heading, Cesium.Math.toRadians(-28), Math.max(radius * 5, 120)),
+    duration: 1.3, easingFunction: Cesium.EasingFunction.QUADRATIC_IN_OUT
+  });
+}
+let orbit = null;
+function startOrbit() {
+  stopOrbit();
+  const target = S.sel ? Cesium.Cartesian3.fromDegrees(S.sel.center[0], S.sel.center[1], groundOf(S.sel) + S.sel.h / 2) : centerTarget();
+  if (!target) return;
+  const cam = viewer.camera;
+  const range = S.sel ? Math.max(140, S.sel.h * 3.2) : Math.min(Cesium.Cartesian3.distance(cam.positionWC, target), 1200);
+  let heading = cam.heading, pitch = Math.min(cam.pitch, Cesium.Math.toRadians(-20)), last = performance.now();
+  qs('#orbitBtn').classList.add('on');
+  const step = () => {
+    const now = performance.now(); heading += (now - last) / 1000 * Cesium.Math.toRadians(12); last = now; // 초당 12°
+    cam.lookAt(target, new Cesium.HeadingPitchRange(heading, pitch, range));
+    viewer.scene.requestRender();
+    orbit = requestAnimationFrame(step);
+  };
+  orbit = requestAnimationFrame(step);
+}
+function stopOrbit() {
+  if (orbit == null) return;
+  cancelAnimationFrame(orbit); orbit = null;
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  const b = qs('#orbitBtn'); if (b) b.classList.remove('on');
+}
+function setupKeys() {
+  const held = new Set();
+  window.addEventListener('keydown', e => { if (e.target.matches('input,select,textarea')) return; held.add(e.key.toLowerCase()); if (held.size === 1) loop(); });
+  window.addEventListener('keyup', e => held.delete(e.key.toLowerCase()));
+  window.addEventListener('blur', () => held.clear());
+  function loop() {
+    if (!held.size) return;
+    stopOrbit();
+    const cam = viewer.camera, hgt = Math.max(cam.positionCartographic.height, 30), mv = hgt * 0.012;
+    // 지면과 평행하게 이동 (바라보는 방향 기준 앞/뒤/좌/우)
+    const enu = Cesium.Transforms.eastNorthUpToFixedFrame(cam.positionWC);
+    const east = Cesium.Matrix4.getColumn(enu, 0, new Cesium.Cartesian4()), north = Cesium.Matrix4.getColumn(enu, 1, new Cesium.Cartesian4()), up = Cesium.Matrix4.getColumn(enu, 2, new Cesium.Cartesian4());
+    const E = new Cesium.Cartesian3(east.x, east.y, east.z), N = new Cesium.Cartesian3(north.x, north.y, north.z), U = new Cesium.Cartesian3(up.x, up.y, up.z);
+    const h = cam.heading;
+    const fwd = Cesium.Cartesian3.add(Cesium.Cartesian3.multiplyByScalar(E, Math.sin(h), new Cesium.Cartesian3()), Cesium.Cartesian3.multiplyByScalar(N, Math.cos(h), new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    const right = Cesium.Cartesian3.add(Cesium.Cartesian3.multiplyByScalar(E, Math.cos(h), new Cesium.Cartesian3()), Cesium.Cartesian3.multiplyByScalar(N, -Math.sin(h), new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    if (held.has('arrowup') || held.has('w')) cam.move(fwd, mv);
+    if (held.has('arrowdown') || held.has('s')) cam.move(fwd, -mv);
+    if (held.has('arrowleft') || held.has('a')) cam.move(right, -mv);
+    if (held.has('arrowright') || held.has('d')) cam.move(right, mv);
+    if (held.has('q')) cam.look(U, -0.015);
+    if (held.has('e')) cam.look(U, 0.015);
+    if (held.has('+') || held.has('=')) cam.zoomIn(hgt * 0.02);
+    if (held.has('-') || held.has('_')) cam.zoomOut(hgt * 0.02);
+    viewer.scene.requestRender();
+    requestAnimationFrame(loop);
+  }
+}
+document.querySelectorAll('#navbar button').forEach(b => b.onclick = () => (b.dataset.v === 'orbit' && orbit != null) ? stopOrbit() : goView(b.dataset.v));
+
 /* ===================== 시작 ===================== */
 updateLegend();
 vw.ws3dInitCallBack = function () {
+  setupCamera();
   setupClick();
   loadBox(SEONGSU_BOX, '성수 시범구역');
 };
