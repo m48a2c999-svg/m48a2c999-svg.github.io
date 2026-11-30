@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SCALE BUILD 3D · 성수동 시범 (검토용)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- 브이월드 WebGL 3D 지도 API 3.0 (Cesium 기반). 인증키는 등록 도메인(m48a2c999-svg.github.io)에서만 동작 -->
+<script type="text/javascript" src="https://map.vworld.kr/js/webglMapInit.js.do?version=3.0&apiKey=F8191838-ECAB-4479-9B77-54F6A9C16CD9"></script>
+<style>
+  :root{
+    --bg: rgba(16,18,22,.86); --bg2: rgba(28,31,37,.92); --line: rgba(255,255,255,.10);
+    --tx: #eceef1; --tx2: #a4a9b2; --tx3: #6f7580; --accent: #f2c14e;
+    --c30: #e5484d; --c20: #f2994a; --c10: #f2d04a; --c0: #5cb85c; --cna: #8a8f98;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0b0c0e;color:var(--tx);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
+  #vmap{position:fixed;inset:0}
+  .panel{position:fixed;z-index:10;background:var(--bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  #left{top:14px;left:14px;width:300px;max-height:calc(100% - 28px);overflow:auto;padding:16px}
+  #right{top:14px;right:14px;width:360px;max-height:calc(100% - 28px);overflow:auto;padding:0;display:none}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand b{font-size:15px;letter-spacing:.02em}
+  .tag{font-size:10.5px;padding:3px 7px;border-radius:999px;border:1px solid rgba(242,193,78,.5);color:var(--accent);white-space:nowrap}
+  h3{margin:16px 0 8px;font-size:12px;color:var(--tx2);font-weight:600;letter-spacing:.02em}
+  p.sub{margin:6px 0 0;color:var(--tx2);line-height:1.5}
+  .search{display:flex;gap:6px;margin-top:12px}
+  input[type=text],input[type=number],select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:8px 10px;font:inherit;outline:none}
+  input:focus,select:focus{border-color:rgba(242,193,78,.6)}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);padding:8px 10px}
+  button:hover{border-color:rgba(255,255,255,.25)}
+  button.primary{background:var(--accent);color:#1a1a1a;border-color:var(--accent);font-weight:600}
+  button:disabled{opacity:.5;cursor:default}
+  .legend{display:grid;gap:4px}
+  .legend label{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;cursor:pointer}
+  .legend label:hover{background:rgba(255,255,255,.04)}
+  .sw{width:12px;height:12px;border-radius:3px;flex:none}
+  .legend .n{margin-left:auto;color:var(--tx2);font-variant-numeric:tabular-nums}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .seg button.on{border-color:var(--accent);color:var(--accent)}
+  .stat{display:flex;justify-content:space-between;color:var(--tx2);margin-top:6px}
+  .stat b{color:var(--tx)}
+  #status{margin-top:10px;font-size:12px;color:var(--tx2);line-height:1.5}
+  #status.err{color:#ff8b8b}
+  .foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--tx3);line-height:1.55}
+  .foot a{color:var(--tx2)}
+  /* right panel */
+  .rhead{padding:16px 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);border-radius:14px 14px 0 0;z-index:2}
+  .rhead .x{position:absolute;top:10px;right:10px;border:none;background:transparent;color:var(--tx2);font-size:18px;padding:4px 8px}
+  .rhead .ttl{font-size:16px;font-weight:700;padding-right:28px;line-height:1.35}
+  .rhead .addr{color:var(--tx2);margin-top:4px;line-height:1.4}
+  .agechip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 9px;border-radius:999px;font-weight:600;font-size:12px;color:#111}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);position:sticky;top:0}
+  .tabs button{border:none;border-radius:0;background:transparent;color:var(--tx2);padding:11px 4px;border-bottom:2px solid transparent}
+  .tabs button.on{color:var(--tx);border-bottom-color:var(--accent)}
+  .tab{padding:14px 16px;display:none}
+  .tab.on{display:block}
+  table.kv{width:100%;border-collapse:collapse}
+  table.kv td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.kv td:first-child{color:var(--tx2);width:42%}
+  table.kv td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .note{margin-top:10px;font-size:11.5px;color:var(--tx3);line-height:1.55}
+  .mats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mat{display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px}
+  .mat .chip{height:34px;border-radius:6px}
+  .mat.on{border-color:var(--accent)}
+  .mat small{color:var(--tx2)}
+  .big{font-size:22px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .row label{flex:1;color:var(--tx2)}
+  .row input{width:120px;text-align:right}
+  .warn{margin-top:10px;padding:8px 10px;border-radius:9px;background:rgba(242,193,78,.08);border:1px solid rgba(242,193,78,.25);color:#e9d8a6;font-size:11.5px;line-height:1.5}
+  #loading{position:fixed;z-index:20;left:50%;bottom:24px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:none}
+  @media (max-width:760px){
+    #left{width:auto;right:14px;max-height:42%}
+    #right{top:auto;bottom:14px;left:14px;width:auto;max-height:55%}
+  }
+</style>
+</head>
+<body>
+<div id="vmap"></div>
+
+<div id="left" class="panel">
+  <div class="brand"><b>SCALE BUILD 3D</b><span class="tag">검토용 시안 · 비공개</span></div>
+  <p class="sub">성수동(성수역~연무장길) 1단계 시범. 브이월드 3D 위에 건축물대장 사용승인일 기준 노후도를 표시합니다. 건물을 누르면 정보·외장재 변경·개략 견적이 열립니다.</p>
+
+  <div class="search">
+    <input id="q" type="text" placeholder="주소 검색 (예: 연무장7길 11)">
+    <button id="qbtn">검색</button>
+  </div>
+
+  <h3>노후도 (사용승인일 기준)</h3>
+  <div class="legend" id="legend"></div>
+  <div class="stat"><span>불러온 건물</span><b id="sTotal">-</b></div>
+  <div class="stat"><span>30년 이상 비율</span><b id="s30">-</b></div>
+
+  <h3>표시 방식</h3>
+  <div class="seg">
+    <button id="mTint" class="on" title="브이월드 3D 건물에 노후도 색을 입힘">3D 건물에 색</button>
+    <button id="mMass" title="건축물대장 높이로 만든 단순 매스">노후도 매스</button>
+  </div>
+
+  <h3>영역</h3>
+  <div class="seg">
+    <button id="goSeongsu">성수 시범구역</button>
+    <button id="loadView" title="지금 보고 있는 화면 범위의 건물을 불러옴 (약 1.5km 이내)">현재 화면 불러오기</button>
+  </div>
+
+  <div id="status">지도를 불러오는 중…</div>
+
+  <div class="foot">
+    지도·3D 건물·건물정보: <a href="https://www.vworld.kr" target="_blank" rel="noopener">브이월드</a>(국토교통부 공간정보 오픈플랫폼) — GIS건물통합정보(건축물대장 연계)를 실시간 조회하며 별도 저장하지 않습니다.<br>
+    개략 견적은 참고용이며 실측·설계 견적이 아닙니다.
+  </div>
+</div>
+
+<div id="right" class="panel">
+  <div class="rhead">
+    <button class="x" id="closeR" aria-label="닫기">×</button>
+    <div class="ttl" id="rTitle">건물</div>
+    <div class="addr" id="rAddr"></div>
+    <div id="rAge"></div>
+  </div>
+  <div class="tabs">
+    <button data-t="info" class="on">건축물 정보</button>
+    <button data-t="skin">외장재 변경</button>
+    <button data-t="cost">견적·수익</button>
+  </div>
+  <div class="tab on" id="t-info"></div>
+  <div class="tab" id="t-skin">
+    <div class="mats" id="mats"></div>
+    <p class="note">선택한 건물을 건축물대장의 높이·층수와 지적 기반 외곽선으로 만든 <b>단순 매스</b>에 재료 질감을 입혀 보여줍니다. 실제 입면(창·발코니 등)을 반영한 정밀 3D가 아닙니다. 정밀 비교는 대상 건물 촬영·모델링(glb) 후 교체 예정입니다.</p>
+  </div>
+  <div class="tab" id="t-cost"></div>
+</div>
+
+<div id="loading">건물 정보를 불러오는 중…</div>
+
+<script>
+/* ===================== 설정 ===================== */
+const VW_KEY = 'F8191838-ECAB-4479-9B77-54F6A9C16CD9';
+const VW_DOMAIN = 'https://m48a2c999-svg.github.io';
+// 성수 시범구역: 성수역 ~ 연무장길 일대
+const SEONGSU_BOX = { minx: 127.0485, miny: 37.5400, maxx: 127.0590, maxy: 37.5465 };
+const NOW_YEAR = new Date().getFullYear();
+
+const AGE_CLASSES = [
+  { k: 'c30', label: '30년 이상', min: 30, color: '#e5484d' },
+  { k: 'c20', label: '20~30년', min: 20, color: '#f2994a' },
+  { k: 'c10', label: '10~20년', min: 10, color: '#f2d04a' },
+  { k: 'c0',  label: '10년 미만', min: 0,  color: '#5cb85c' },
+  { k: 'cna', label: '사용승인일 정보 없음', min: null, color: '#8a8f98' },
+];
+
+// 기존 스케일빌드 config.js 의 데모 단가 (만원/㎡). 실제 단가는 서버(시트) 기준 — 확인 필요
+const UNIT_COST = { standard: 42, premium: 68, signature: 95 };
+const CONTINGENCY = 0.08, VAT = 0.10;
+const TIER_LABEL = { standard: '스탠다드', premium: '프리미엄', signature: '시그니처' };
+
+// 건축물대장 주용도 코드 (대분류)
+const USE_CODE = {'01':'단독주택','02':'공동주택','03':'제1종 근린생활시설','04':'제2종 근린생활시설','05':'문화 및 집회시설','06':'종교시설','07':'판매시설','08':'운수시설','09':'의료시설','10':'교육연구시설','11':'노유자시설','12':'수련시설','13':'운동시설','14':'업무시설','15':'숙박시설','16':'위락시설','17':'공장','18':'창고시설','19':'위험물 저장 및 처리시설','20':'자동차 관련 시설','21':'동물 및 식물 관련 시설','22':'자원순환 관련 시설','23':'교정 및 군사시설','24':'방송통신시설','25':'발전시설','26':'묘지 관련 시설','27':'관광 휴게시설','28':'장례시설','29':'야영장 시설'};
+// 건축물대장 구조 코드
+const STRUCT_CODE = {'11':'벽돌구조','12':'블록구조','13':'석구조','19':'기타조적구조','21':'철근콘크리트구조','22':'프리캐스트콘크리트구조','26':'기타콘크리트구조','31':'일반철골구조','32':'경량철골구조','33':'강파이프구조','39':'기타강구조','41':'철골철근콘크리트구조','42':'철골콘크리트구조','49':'기타철골철근콘크리트구조','51':'일반목구조','52':'통나무구조','99':'기타구조'};
+
+/* ===================== 지도 ===================== */
+let map, viewer;
+const opts = {
+  mapId: 'vmap',
+  initPosition: new vw.CameraPosition(new vw.CoordZ(127.0537, 37.5335, 950), new vw.Direction(0, -38, 0)),
+  logo: true,
+  navigation: true
+};
+map = new vw.Map();
+map.setOption(opts);
+map.start();
+viewer = ws3d.viewer;
+
+/* ===================== 상태 ===================== */
+const S = {
+  feats: new Map(),        // id -> feature
+  hidden: new Set(),       // 숨긴 노후도 등급
+  mode: 'tint',            // 'tint' | 'mass'
+  tintPrim: null, massSrc: null,
+  sel: null, simEnt: null, hiddenTileFeats: [],
+  mat: 'current', tier: 'standard'
+};
+
+/* ===================== 유틸 ===================== */
+const $ = s => document.querySelector(s);
+const fmt = (n, d = 0) => (n == null || isNaN(n)) ? '-' : Number(n).toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+function setStatus(msg, err) { const el = $('#status'); el.textContent = msg; el.classList.toggle('err', !!err); }
+function loading(on, msg) { const el = $('#loading'); el.style.display = on ? 'block' : 'none'; if (msg) el.textContent = msg; }
+function jsonp(url, timeout = 15000) {
+  return new Promise((resolve, reject) => {
+    const cb = '__vw' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const t = setTimeout(() => { cleanup(); reject(new Error('시간 초과')); }, timeout);
+    function cleanup() { clearTimeout(t); delete window[cb]; s.remove(); }
+    window[cb] = d => { cleanup(); resolve(d); };
+    s.onerror = () => { cleanup(); reject(new Error('요청 실패')); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+function dataUrl(data, geomFilter, page, size, geometry = true) {
+  return 'https://api.vworld.kr/req/data?service=data&version=2.0&request=GetFeature'
+    + '&data=' + data + '&key=' + VW_KEY + '&domain=' + encodeURIComponent(VW_DOMAIN)
+    + '&geomFilter=' + encodeURIComponent(geomFilter) + '&size=' + size + '&page=' + page
+    + '&format=json&crs=EPSG:4326&geometry=' + geometry + '&attribute=true';
+}
+function ageClassOf(y) {
+  if (y == null) return AGE_CLASSES[4];
+  return AGE_CLASSES.find(c => c.min != null && y >= c.min);
+}
+function parseYmd(s) {
+  if (!s || !/^\d{8}$/.test(s) || s === '00000000') return null;
+  const y = +s.slice(0, 4), m = +s.slice(4, 6), d = +s.slice(6, 8);
+  if (y < 1900 || y > NOW_YEAR + 1) return null;
+  return { y, m, d, text: `${y}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}` };
+}
+function geomRings(g) {
+  if (!g) return [];
+  if (g.type === 'Polygon') return [g.coordinates[0]];
+  if (g.type === 'MultiPolygon') return g.coordinates.map(p => p[0]);
+  return [];
+}
+// 링(경위도)의 둘레(m)·면적(㎡)·중심
+function ringMetrics(ring) {
+  const lat0 = ring[0][1] * Math.PI / 180, kx = 111320 * Math.cos(lat0), ky = 110540;
+  let per = 0, a = 0, cx = 0, cy = 0;
+  for (let i = 0; i < ring.length - 1; i++) {
+    const [x1, y1] = [ring[i][0] * kx, ring[i][1] * ky], [x2, y2] = [ring[i + 1][0] * kx, ring[i + 1][1] * ky];
+    per += Math.hypot(x2 - x1, y2 - y1);
+    const c = x1 * y2 - x2 * y1; a += c; cx += (x1 + x2) * c; cy += (y1 + y2) * c;
+  }
+  a /= 2;
+  const center = Math.abs(a) > 1e-9 ? [cx / (6 * a) / kx, cy / (6 * a) / ky] : ring[0];
+  return { per, area: Math.abs(a), center };
+}
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+
+/* ===================== 건물 데이터 (브이월드 GIS건물통합정보) ===================== */
+function toFeature(f) {
+  const p = f.properties || {};
+  const rings = geomRings(f.geometry).filter(r => r && r.length >= 4);
+  if (!rings.length) return null;
+  const apr = parseYmd(p.useapr_day);
+  const floors = +p.grnd_flr || 0;
+  if (!apr && floors === 0 && !(+p.height > 0)) return null; // 부속·정보없는 소형 객체 제외
+  let per = 0, area = 0, center = null;
+  rings.forEach(r => { const m = ringMetrics(r); per += m.per; area += m.area; if (!center) center = m.center; });
+  const h = (+p.height > 0) ? +p.height : (floors > 0 ? floors * 3.3 : 3.5);
+  const ageY = apr ? (NOW_YEAR - apr.y) : null;
+  return { id: f.id, p, rings, per, area, center, h, apr, ageY, cls: ageClassOf(ageY) };
+}
+
+async function fetchBox(box) {
+  // 박스를 격자로 나눠 요청 (요청당 건수 제한 대비)
+  const nx = 3, ny = 3, dx = (box.maxx - box.minx) / nx, dy = (box.maxy - box.miny) / ny;
+  const cells = [];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++)
+    cells.push([box.minx + i * dx, box.miny + j * dy, box.minx + (i + 1) * dx, box.miny + (j + 1) * dy]);
+  let done = 0, added = 0, errors = [];
+  for (const c of cells) {
+    const gf = `BOX(${c.map(v => v.toFixed(6)).join(',')})`;
+    let page = 1, pages = 1;
+    do {
+      try {
+        const r = await jsonp(dataUrl('LT_C_BLDGINFO', gf, page, 1000));
+        const res = r && r.response;
+        if (!res || res.status === 'ERROR') { errors.push(res && res.error ? res.error.text : '알 수 없는 오류'); break; }
+        if (res.status === 'NOT_FOUND') break;
+        pages = +(res.page && res.page.total) || 1;
+        (res.result.featureCollection.features || []).forEach(f => {
+          if (S.feats.has(f.id)) return;
+          const ft = toFeature(f); if (ft) { S.feats.set(f.id, ft); added++; }
+        });
+      } catch (e) { errors.push(e.message); break; }
+      page++;
+    } while (page <= pages && page <= 10);
+    done++;
+    loading(true, `건물 정보를 불러오는 중… ${Math.round(done / cells.length * 100)}%`);
+  }
+  return { added, errors };
+}
+
+/* ===================== 렌더링 ===================== */
+function clsColor(ft, alpha) { return Cesium.Color.fromCssColorString(ft.cls.color).withAlpha(alpha); }
+
+function renderTint() {
+  if (S.tintPrim) { viewer.scene.primitives.remove(S.tintPrim); S.tintPrim = null; }
+  if (S.mode !== 'tint') return;
+  const insts = [];
+  S.feats.forEach(ft => {
+    if (S.hidden.has(ft.cls.k)) return;
+    ft.rings.forEach((r, i) => {
+      insts.push(new Cesium.GeometryInstance({
+        geometry: new Cesium.PolygonGeometry({
+          polygonHierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(r.flat())),
+          height: -30, extrudedHeight: 600
+        }),
+        attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(clsColor(ft, 0.55)) },
+        id: ft.id
+      }));
+    });
+  });
+  if (!insts.length) return;
+  S.tintPrim = viewer.scene.primitives.add(new Cesium.ClassificationPrimitive({
+    geometryInstances: insts,
+    appearance: new Cesium.PerInstanceColorAppearance({ flat: true, translucent: true }),
+    classificationType: Cesium.ClassificationType.CESIUM_3D_TILE,
+    asynchronous: true
+  }));
+}
+
+function renderMass() {
+  if (S.massSrc) { viewer.dataSources.remove(S.massSrc, true); S.massSrc = null; }
+  if (S.mode !== 'mass') return;
+  const ds = new Cesium.CustomDataSource('age-mass');
+  S.feats.forEach(ft => {
+    if (S.hidden.has(ft.cls.k)) return;
+    ft.rings.forEach((r, i) => {
+      ds.entities.add({
+        id: ft.id + (i ? '#' + i : ''),
+        polygon: {
+          hierarchy: Cesium.Cartesian3.fromDegreesArray(r.flat()),
+          height: 0, heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+          extrudedHeight: ft.h, extrudedHeightReference: Cesium.HeightReference.RELATIVE_TO_GROUND,
+          material: clsColor(ft, 0.85), outline: false
+        }
+      });
+    });
+  });
+  S.massSrc = ds; viewer.dataSources.add(ds);
+}
+
+function setVwBuildings(show) {
+  try { const l = map.getLayerElement('facility_build'); if (l) (show ? l.show() : l.hide()); } catch (e) { /* 레이어 이름이 다르면 무시 */ }
+}
+
+function render() {
+  renderTint(); renderMass();
+  setVwBuildings(S.mode === 'tint');
+  updateLegend();
+}
+
+function updateLegend() {
+  const counts = {}; AGE_CLASSES.forEach(c => counts[c.k] = 0);
+  S.feats.forEach(ft => counts[ft.cls.k]++);
+  const total = S.feats.size, withDate = total - counts.cna;
+  $('#legend').innerHTML = AGE_CLASSES.map(c => `
+    <label><input type="checkbox" data-k="${c.k}" ${S.hidden.has(c.k) ? '' : 'checked'}>
+      <span class="sw" style="background:${c.color}"></span>${c.label}<span class="n">${fmt(counts[c.k])}</span></label>`).join('');
+  $('#sTotal').textContent = total ? fmt(total) + '동' : '-';
+  $('#s30').textContent = withDate ? (counts.c30 / withDate * 100).toFixed(1) + '%' : '-';
+  $('#legend').querySelectorAll('input').forEach(inp => inp.onchange = () => {
+    inp.checked ? S.hidden.delete(inp.dataset.k) : S.hidden.add(inp.dataset.k); render();
+  });
+}
+
+/* ===================== 선택 · 패널 ===================== */
+function findFeatureAt(lon, lat) {
+  let best = null;
+  S.feats.forEach(ft => { if (ft.rings.some(r => pointInRing(lon, lat, r))) { if (!best || ft.area < best.area) best = ft; } });
+  return best;
+}
+
+async function fetchFeatureAt(lon, lat) {
+  try {
+    const r = await jsonp(dataUrl('LT_C_BLDGINFO', `POINT(${lon} ${lat})`, 1, 10));
+    const fs = r && r.response && r.response.status === 'OK' ? r.response.result.featureCollection.features : [];
+    let best = null;
+    fs.forEach(f => { const ft = toFeature(f); if (ft && ft.rings.some(rg => pointInRing(lon, lat, rg))) { if (!S.feats.has(ft.id)) S.feats.set(ft.id, ft); if (!best || ft.area < best.area) best = ft; } });
+    return best;
+  } catch (e) { return null; }
+}
+
+async function lookupAddress(ft) {
+  if (ft.addr !== undefined) return ft.addr;
+  try {
+    const [lon, lat] = ft.center;
+    const r = await jsonp(dataUrl('LT_C_SPBD', `POINT(${lon} ${lat})`, 1, 5, false).replace('&geometry=false', '&geometry=false&buffer=10'));
+    const f = r && r.response && r.response.status === 'OK' ? r.response.result.featureCollection.features[0] : null;
+    ft.addr = f ? f.properties : null;
+  } catch (e) { ft.addr = null; }
+  return ft.addr;
+}
+
+function clearSelection() {
+  if (S.simEnt) { viewer.entities.remove(S.simEnt.main); S.simEnt.extra.forEach(e => viewer.entities.remove(e)); S.simEnt = null; }
+  S.hiddenTileFeats.forEach(f => { try { f.show = true; } catch (e) {} });
+  S.hiddenTileFeats = [];
+  S.sel = null; S.mat = 'current';
+  $('#right').style.display = 'none';
+}
+
+async function select(ft, tileFeats) {
+  clearSelection();
+  S.sel = ft;
+  (tileFeats || []).forEach(f => { try { f.show = false; S.hiddenTileFeats.push(f); } catch (e) {} });
+  drawSim();
+  $('#right').style.display = 'block';
+  showTab('info');
+  const p = ft.p;
+  $('#rTitle').textContent = p.bld_nm || (p.dong_nm ? `건물 (${p.dong_nm})` : '건물');
+  $('#rAddr').textContent = '주소 확인 중…';
+  $('#rAge').innerHTML = `<span class="agechip" style="background:${ft.cls.color}">${ft.ageY != null ? '준공 ' + ft.ageY + '년차' : '사용승인일 정보 없음'}</span>`;
+  renderInfo(); renderSkin(); renderCost();
+  const a = await lookupAddress(ft);
+  if (S.sel !== ft) return;
+  if (a) {
+    $('#rAddr').textContent = `${a.sido || ''} ${a.sigungu || ''} ${a.rd_nm || ''} ${a.buld_no || ''}`.trim() + (a.gu ? ` (${a.gu})` : '');
+    if (!p.bld_nm && a.buld_nm) $('#rTitle').textContent = a.buld_nm;
+  } else $('#rAddr').textContent = '도로명주소를 찾지 못했습니다';
+}
+
+function renderInfo() {
+  const ft = S.sel, p = ft.p;
+  const use = p.usability ? (USE_CODE[String(p.usability).padStart(5, '0').slice(0, 2)] || '') : '';
+  const strct = p.strct_cd ? (STRUCT_CODE[p.strct_cd] || '') : '';
+  $('#t-info').innerHTML = `
+    <table class="kv">
+      <tr><td>사용승인일</td><td>${ft.apr ? ft.apr.text : '-'}</td></tr>
+      <tr><td>경과 연수</td><td>${ft.ageY != null ? ft.ageY + '년' : '-'}</td></tr>
+      <tr><td>주용도</td><td>${use || '-'}${p.usability ? ` <span style="color:var(--tx3)">(${p.usability})</span>` : ''}</td></tr>
+      <tr><td>구조</td><td>${strct || '-'}${p.strct_cd ? ` <span style="color:var(--tx3)">(${p.strct_cd})</span>` : ''}</td></tr>
+      <tr><td>층수</td><td>지상 ${fmt(+p.grnd_flr)}층 / 지하 ${fmt(+p.ugrnd_flr)}층</td></tr>
+      <tr><td>높이</td><td>${+p.height > 0 ? fmt(+p.height, 1) + 'm' : '-'}</td></tr>
+      <tr><td>건축면적</td><td>${+p.archarea > 0 ? fmt(+p.archarea, 1) + '㎡' : '-'}</td></tr>
+      <tr><td>연면적</td><td>${+p.totalarea > 0 ? fmt(+p.totalarea, 1) + '㎡ (' + fmt(+p.totalarea / 3.3058, 1) + '평)' : '-'}</td></tr>
+      <tr><td>대지면적</td><td>${+p.platarea > 0 ? fmt(+p.platarea, 1) + '㎡' : '-'}</td></tr>
+      <tr><td>건폐율 / 용적률</td><td>${p.bc_rat ? fmt(+p.bc_rat, 2) + '%' : '-'} / ${p.vl_rat ? fmt(+p.vl_rat, 2) + '%' : '-'}</td></tr>
+    </table>
+    <p class="note">출처: 브이월드 GIS건물통합정보(건축물대장 연계, 실시간 조회). 동(棟) 단위 정보이며, 같은 대지의 다른 동은 별도로 표시됩니다.</p>`;
+}
+
+/* ---------- 외장재 ---------- */
+const MATS = [
+  { k: 'current', name: '현재 (노후도 색)', sub: '건축물대장 기준 표시' },
+  { k: 'metal', name: '금속 패널', sub: '골강판·알루미늄', chip: 'repeating-linear-gradient(0deg,#3d4148 0 5px,#2b2e33 5px 7px)' },
+  { k: 'terracotta', name: '테라코타 루버', sub: '세로 루버', chip: 'repeating-linear-gradient(90deg,#b8673f 0 6px,#7f4127 6px 9px)' },
+  { k: 'ceramic', name: '세라믹·성형 패널', sub: '밝은 판재', chip: 'linear-gradient(#ddd8cf,#cbc5ba)' },
+  { k: 'brick', name: '벽돌', sub: '뉴트로', chip: 'repeating-linear-gradient(0deg,#8d4b36 0 4px,#cbb9a8 4px 5px)' },
+  { k: 'glass', name: '유리 커튼월', sub: '반사 유리', chip: 'linear-gradient(135deg,#7fa3b8,#3e5f73)' },
+];
+function matMaterial(k, ft) {
+  const C = Cesium.Color.fromCssColorString;
+  const floors = Math.max(1, +ft.p.grnd_flr || Math.round(ft.h / 3.3));
+  switch (k) {
+    case 'metal': return new Cesium.StripeMaterialProperty({ evenColor: C('#3d4148'), oddColor: C('#2a2d32'), orientation: Cesium.StripeOrientation.HORIZONTAL, repeat: floors * 6 });
+    case 'terracotta': return new Cesium.StripeMaterialProperty({ evenColor: C('#b8673f'), oddColor: C('#7f4127'), orientation: Cesium.StripeOrientation.VERTICAL, repeat: 60 });
+    case 'ceramic': return new Cesium.GridMaterialProperty({ color: C('#a9a397'), cellAlpha: 1.0, lineCount: new Cesium.Cartesian2(14, floors * 2), lineThickness: new Cesium.Cartesian2(1.5, 1.5) });
+    case 'brick': return new Cesium.GridMaterialProperty({ color: C('#cbb9a8'), cellAlpha: 0.0, lineCount: new Cesium.Cartesian2(80, floors * 14), lineThickness: new Cesium.Cartesian2(1, 1) });
+    case 'glass': return new Cesium.GridMaterialProperty({ color: C('#d0dde4'), cellAlpha: 0.0, lineCount: new Cesium.Cartesian2(24, floors), lineThickness: new Cesium.Cartesian2(1.5, 1.5) });
+    default: return clsColor(ft, 0.95);
+  }
+}
+function matBase(k) {
+  return { brick: '#8d4b36', glass: '#4f7286', ceramic: '#ddd8cf' }[k] || null;
+}
+function drawSim() {
+  const ft = S.sel; if (!ft) return;
+  if (S.simEnt) { viewer.entities.remove(S.simEnt.main); S.simEnt.extra.forEach(e => viewer.entities.remove(e)); }
+  const ring = ft.rings.reduce((a, b) => (ringMetrics(b).area > ringMetrics(a).area ? b : a));
+  const mk = (material, lift) => viewer.entities.add({
+    polygon: {
+      hierarchy: Cesium.Cartesian3.fromDegreesArray(ring.flat()),
+      height: 0, heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+      extrudedHeight: ft.h + (lift || 0), extrudedHeightReference: Cesium.HeightReference.RELATIVE_TO_GROUND,
+      material, outline: true, outlineColor: Cesium.Color.fromCssColorString('#f2c14e')
+    }
+  });
+  const extra = [];
+  const base = matBase(S.mat);
+  if (base) extra.push(mk(Cesium.Color.fromCssColorString(base), -0.05)); // 줄눈·프레임 아래 바탕색
+  const main = mk(matMaterial(S.mat, ft), 0);
+  S.simEnt = { main, extra };
+}
+function renderSkin() {
+  $('#mats').innerHTML = MATS.map(m => `
+    <button class="mat ${S.mat === m.k ? 'on' : ''}" data-k="${m.k}">
+      <span class="chip" style="background:${m.chip || S.sel.cls.color}"></span>
+      <span>${m.name}</span><small>${m.sub}</small>
+    </button>`).join('');
+  $('#mats').querySelectorAll('button').forEach(b => b.onclick = () => { S.mat = b.dataset.k; drawSim(); renderSkin(); renderCost(); });
+}
+
+/* ---------- 견적 · 수익 ---------- */
+function renderCost() {
+  const ft = S.sel, p = ft.p;
+  const facade = ft.per * ft.h; // 외곽선 둘레 × 높이 (개구부·맞벽 미차감)
+  const unit = UNIT_COST[S.tier];
+  const base = facade * unit;                 // 만원
+  const cont = base * CONTINGENCY, vat = (base + cont) * VAT, total = base + cont + vat;
+  const tfa = +p.totalarea > 0 ? +p.totalarea : null;
+  const matName = (MATS.find(m => m.k === S.mat) || MATS[0]).name;
+  $('#t-cost').innerHTML = `
+    <div style="color:var(--tx2)">개략 외장 리노베이션 공사비 (VAT 포함)</div>
+    <div class="big">${fmt(total / 10000, 2)}억원</div>
+    <div style="color:var(--tx3)">${fmt(total)}만원 · 외장재: ${S.mat === 'current' ? '미선택' : matName}</div>
+    <div class="row"><label>공법 등급</label>
+      <select id="tier" style="width:150px">${Object.keys(UNIT_COST).map(k => `<option value="${k}" ${k === S.tier ? 'selected' : ''}>${TIER_LABEL[k]} · ${UNIT_COST[k]}만원/㎡</option>`).join('')}</select></div>
+    <table class="kv" style="margin-top:10px">
+      <tr><td>외피 면적 (추정)</td><td>${fmt(facade)}㎡</td></tr>
+      <tr><td>　둘레 × 높이</td><td>${fmt(ft.per, 1)}m × ${fmt(ft.h, 1)}m</td></tr>
+      <tr><td>공사비</td><td>${fmt(base)}만원</td></tr>
+      <tr><td>예비비 (${CONTINGENCY * 100}%)</td><td>${fmt(cont)}만원</td></tr>
+      <tr><td>부가세 (${VAT * 100}%)</td><td>${fmt(vat)}만원</td></tr>
+    </table>
+    <div class="warn">단가는 기존 스케일빌드 설정의 <b>데모 단가</b>(만원/㎡)입니다. 실제 단가는 견적 엔진(서버 시트) 기준으로 교체해야 하며 <b>확인 필요</b>합니다. 외피 면적은 지적 외곽선 둘레 × 대장 높이로, 창·맞벽(인접 건물과 붙은 면)을 빼지 않은 값입니다.</div>
+
+    <h3 style="margin-top:18px">수익 연결 (입력값 기반 단순 계산)</h3>
+    <div class="row"><label>연면적</label><span>${tfa ? fmt(tfa / 3.3058, 1) + '평' : '대장 정보 없음'}</span></div>
+    <div class="row"><label>현재 평균 임대료 (만원/평·월)</label><input id="rent" type="number" min="0" step="0.1" placeholder="입력"></div>
+    <div class="row"><label>리노베이션 후 임대료 상승률 (%)</label><input id="uplift" type="number" min="0" step="1" placeholder="입력"></div>
+    <div id="roi" class="note">임대료와 상승률을 입력하면 연간 추가 임대수익과 투자 회수기간을 계산합니다. (공실·관리비·세금 미반영)</div>`;
+  $('#tier').onchange = e => { S.tier = e.target.value; renderCost(); };
+  const calc = () => {
+    const rent = parseFloat($('#rent').value), up = parseFloat($('#uplift').value);
+    if (!tfa || !(rent > 0) || !(up > 0)) { $('#roi').textContent = '임대료와 상승률을 입력하면 연간 추가 임대수익과 투자 회수기간을 계산합니다. (공실·관리비·세금 미반영)'; return; }
+    const addYear = tfa / 3.3058 * rent * (up / 100) * 12; // 만원/년
+    $('#roi').innerHTML = `연간 추가 임대수익 <b style="color:var(--tx)">${fmt(addYear)}만원</b> · 단순 회수기간 <b style="color:var(--tx)">${fmt(total / addYear, 1)}년</b><br>(연면적 전체 임대 가정, 공실·관리비·세금 미반영)`;
+  };
+  $('#rent').oninput = calc; $('#uplift').oninput = calc;
+}
+
+function showTab(t) {
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('.tab').forEach(el => el.classList.toggle('on', el.id === 't-' + t));
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.t));
+$('#closeR').onclick = clearSelection;
+
+/* ===================== 클릭 ===================== */
+function setupClick() {
+  const h = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+  h.setInputAction(async ev => {
+    const scene = viewer.scene;
+    const picks = scene.drillPick(ev.position, 8) || [];
+    const tileFeats = picks.filter(o => o instanceof Cesium.Cesium3DTileFeature);
+    let ft = null;
+    for (const o of picks) {
+      const id = o && o.id;
+      const key = typeof id === 'string' ? id : (id && id.id ? String(id.id).split('#')[0] : null);
+      if (key && S.feats.has(key)) { ft = S.feats.get(key); break; }
+    }
+    let carto = null;
+    if (!ft) {
+      let pos = scene.pickPositionSupported ? scene.pickPosition(ev.position) : null;
+      if (!pos) pos = viewer.camera.pickEllipsoid(ev.position, scene.globe.ellipsoid);
+      if (pos) {
+        carto = Cesium.Cartographic.fromCartesian(pos);
+        const lon = Cesium.Math.toDegrees(carto.longitude), lat = Cesium.Math.toDegrees(carto.latitude);
+        ft = findFeatureAt(lon, lat) || await fetchFeatureAt(lon, lat);
+      }
+    }
+    if (ft) select(ft, tileFeats);
+  }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+}
+
+/* ===================== 영역 · 검색 ===================== */
+function flyTo(lon, lat, alt = 420) {
+  viewer.camera.flyTo({
+    destination: Cesium.Cartesian3.fromDegrees(lon, lat - alt / 111000 * 1.1, alt),
+    orientation: { heading: 0, pitch: Cesium.Math.toRadians(-40), roll: 0 }, duration: 1.4
+  });
+}
+async function loadBox(box, label) {
+  loading(true, '건물 정보를 불러오는 중…');
+  setStatus(`${label} 건물 정보를 불러오는 중…`);
+  const { added, errors } = await fetchBox(box);
+  loading(false);
+  render();
+  if (errors.length && !S.feats.size) setStatus('건물 정보를 불러오지 못했습니다: ' + errors[0], true);
+  else setStatus(`${label}: ${fmt(added)}동 추가 (총 ${fmt(S.feats.size)}동). 건물을 눌러 정보를 확인하세요.` + (errors.length ? ` 일부 구간 오류: ${errors[0]}` : ''));
+}
+$('#goSeongsu').onclick = () => { flyTo((SEONGSU_BOX.minx + SEONGSU_BOX.maxx) / 2, (SEONGSU_BOX.miny + SEONGSU_BOX.maxy) / 2, 900); };
+$('#loadView').onclick = async () => {
+  const rect = viewer.camera.computeViewRectangle();
+  if (!rect) { setStatus('화면 범위를 계산하지 못했습니다. 지도를 조금 내려다보게 돌린 뒤 다시 눌러 주세요.', true); return; }
+  let box = { minx: Cesium.Math.toDegrees(rect.west), miny: Cesium.Math.toDegrees(rect.south), maxx: Cesium.Math.toDegrees(rect.east), maxy: Cesium.Math.toDegrees(rect.north) };
+  // 화면이 너무 넓으면 중심 1.5km 범위로 제한
+  const cx = (box.minx + box.maxx) / 2, cy = (box.miny + box.maxy) / 2, half = 0.0085;
+  if (box.maxx - box.minx > half * 2 || box.maxy - box.miny > half * 2) box = { minx: cx - half, miny: cy - half * 0.8, maxx: cx + half, maxy: cy + half * 0.8 };
+  await loadBox(box, '현재 화면');
+};
+async function search() {
+  const q = $('#q').value.trim(); if (!q) return;
+  const base = 'https://api.vworld.kr/req/search?service=search&request=search&version=2.0&crs=EPSG:4326&size=1&page=1&format=json&errorformat=json&key=' + VW_KEY + '&query=' + encodeURIComponent(q);
+  setStatus('검색 중…');
+  try {
+    let item = null;
+    for (const t of ['&type=address&category=road', '&type=address&category=parcel', '&type=place']) {
+      const r = await jsonp(base + t);
+      if (r && r.response && r.response.status === 'OK') { item = r.response.result.items[0]; break; }
+    }
+    if (!item) { setStatus('검색 결과가 없습니다.', true); return; }
+    const lon = +item.point.x, lat = +item.point.y;
+    flyTo(lon, lat, 350);
+    const nm = item.title || (item.address && (item.address.road || item.address.parcel)) || q;
+    setStatus(`이동: ${nm}`);
+    let ft = findFeatureAt(lon, lat) || await fetchFeatureAt(lon, lat);
+    if (ft) { render(); setTimeout(() => select(ft, []), 1500); }
+  } catch (e) { setStatus('검색에 실패했습니다: ' + e.message, true); }
+}
+$('#qbtn').onclick = search;
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+
+$('#mTint').onclick = () => { S.mode = 'tint'; $('#mTint').classList.add('on'); $('#mMass').classList.remove('on'); render(); };
+$('#mMass').onclick = () => { S.mode = 'mass'; $('#mMass').classList.add('on'); $('#mTint').classList.remove('on'); render(); };
+
+/* ===================== 시작 ===================== */
+updateLegend();
+vw.ws3dInitCallBack = function () {
+  setupClick();
+  loadBox(SEONGSU_BOX, '성수 시범구역');
+};
+</script>
+</body>
+</html>
