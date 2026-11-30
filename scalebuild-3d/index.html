@@ -298,29 +298,36 @@ async function fetchBox(box) {
 function clsColor(ft, alpha) { return Cesium.Color.fromCssColorString(ft.cls.color).withAlpha(alpha); }
 
 function renderTint() {
-  if (S.tintPrim) { viewer.scene.primitives.remove(S.tintPrim); S.tintPrim = null; }
+  (S.tintPrims || []).forEach(pr => viewer.scene.primitives.remove(pr));
+  S.tintPrims = []; S.tintPrim = null;
   if (S.mode !== 'tint') return;
-  const insts = [];
-  S.feats.forEach(ft => {
-    if (S.hidden.has(ft.cls.k)) return;
-    ft.rings.forEach((r, i) => {
-      insts.push(new Cesium.GeometryInstance({
-        geometry: new Cesium.PolygonGeometry({
-          polygonHierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(r.flat())),
-          height: -30, extrudedHeight: 600
-        }),
-        attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(clsColor(ft, 0.55)) },
-        id: ft.id
-      }));
+  // Cesium 1.99: ClassificationPrimitive 하나에는 같은 색만 가능 → 노후도 등급별로 나눔
+  AGE_CLASSES.forEach(c => {
+    if (S.hidden.has(c.k)) return;
+    const insts = [];
+    S.feats.forEach(ft => {
+      if (ft.cls.k !== c.k) return;
+      ft.rings.forEach(r => {
+        insts.push(new Cesium.GeometryInstance({
+          geometry: new Cesium.PolygonGeometry({
+            polygonHierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(r.flat())),
+            height: -30, extrudedHeight: 600
+          }),
+          attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString(c.color).withAlpha(0.55)) },
+          id: ft.id
+        }));
+      });
     });
+    if (!insts.length) return;
+    const pr = viewer.scene.primitives.add(new Cesium.ClassificationPrimitive({
+      geometryInstances: insts,
+      appearance: new Cesium.PerInstanceColorAppearance({ flat: true, translucent: true }),
+      classificationType: Cesium.ClassificationType.CESIUM_3D_TILE,
+      asynchronous: true
+    }));
+    S.tintPrims.push(pr);
   });
-  if (!insts.length) return;
-  S.tintPrim = viewer.scene.primitives.add(new Cesium.ClassificationPrimitive({
-    geometryInstances: insts,
-    appearance: new Cesium.PerInstanceColorAppearance({ flat: true, translucent: true }),
-    classificationType: Cesium.ClassificationType.CESIUM_3D_TILE,
-    asynchronous: true
-  }));
+  S.tintPrim = S.tintPrims[0] || null;
 }
 
 function renderMass() {
