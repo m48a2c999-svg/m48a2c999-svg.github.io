@@ -95,6 +95,7 @@
   <div class="legend" id="legend"></div>
   <div class="stat"><span>불러온 건물</span><b id="sTotal">-</b></div>
   <div class="stat"><span>30년 이상 비율</span><b id="s30">-</b></div>
+  <div class="warn" id="fresh" style="display:none"></div>
 
   <h3>표시 방식</h3>
   <div class="seg">
@@ -168,7 +169,7 @@ const STRUCT_CODE = {'11':'벽돌구조','12':'블록구조','13':'석구조','1
 let map, viewer;
 const opts = {
   mapId: 'vmap',
-  initPosition: new vw.CameraPosition(new vw.CoordZ(127.0537, 37.5335, 950), new vw.Direction(0, -38, 0)),
+  initPosition: new vw.CameraPosition(new vw.CoordZ(127.0537, 37.5368, 620), new vw.Direction(0, -42, 0)),
   logo: true,
   navigation: true
 };
@@ -370,6 +371,13 @@ function updateLegend() {
       <span class="sw" style="background:${c.color}"></span>${c.label}<span class="n">${fmt(counts[c.k])}</span></label>`).join('');
   qs('#sTotal').textContent = total ? fmt(total) + '동' : '-';
   qs('#s30').textContent = withDate ? (counts.c30 / withDate * 100).toFixed(1) + '%' : '-';
+  let maxY = 0; S.feats.forEach(ft => { if (ft.apr && ft.apr.y > maxY) maxY = ft.apr.y; });
+  S.maxY = maxY;
+  const fr = qs('#fresh');
+  if (maxY && maxY < NOW_YEAR - 2) {
+    fr.style.display = 'block';
+    fr.innerHTML = `데이터 한계: 브이월드 GIS건물통합정보의 사용승인일이 <b>${maxY}년까지만</b> 확인됩니다. 그 이후 준공된 건물은 '정보 없음'이거나 빠져 있을 수 있어 노후 비율이 실제보다 높게 보일 수 있습니다. 최신 건축물대장(공공데이터포털 건축HUB) 연동으로 교체 예정.`;
+  } else fr.style.display = 'none';
   qs('#legend').querySelectorAll('input').forEach(inp => inp.onchange = () => {
     inp.checked ? S.hidden.delete(inp.dataset.k) : S.hidden.add(inp.dataset.k); render();
   });
@@ -448,7 +456,7 @@ function renderInfo() {
       <tr><td>대지면적</td><td>${+p.platarea > 0 ? fmt(+p.platarea, 1) + '㎡' : '-'}</td></tr>
       <tr><td>건폐율 / 용적률</td><td>${p.bc_rat ? fmt(+p.bc_rat, 2) + '%' : '-'} / ${p.vl_rat ? fmt(+p.vl_rat, 2) + '%' : '-'}</td></tr>
     </table>
-    <p class="note">출처: 브이월드 GIS건물통합정보(건축물대장 연계, 실시간 조회). 동(棟) 단위 정보이며, 같은 대지의 다른 동은 별도로 표시됩니다.</p>`;
+    <p class="note">출처: 브이월드 GIS건물통합정보(건축물대장 연계, 실시간 조회). 동(棟) 단위 정보이며, 같은 대지의 다른 동은 별도로 표시됩니다.${S.maxY ? ` 이 데이터의 최근 사용승인일은 ${S.maxY}년까지로, 이후 변경(증축·용도변경·재건축)은 반영되지 않았을 수 있습니다.` : ''}</p>`;
 }
 
 /* ---------- 외장재 ---------- */
