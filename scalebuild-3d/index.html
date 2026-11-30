@@ -169,7 +169,7 @@ const STRUCT_CODE = {'11':'벽돌구조','12':'블록구조','13':'석구조','1
 let map, viewer;
 const opts = {
   mapId: 'vmap',
-  initPosition: new vw.CameraPosition(new vw.CoordZ(127.0537, 37.5368, 620), new vw.Direction(0, -42, 0)),
+  initPosition: new vw.CameraPosition(new vw.CoordZ(127.0540, 37.5383, 480), new vw.Direction(0, -40, 0)),
   logo: true,
   navigation: true
 };
@@ -314,7 +314,7 @@ function renderTint() {
             polygonHierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(r.flat())),
             height: -30, extrudedHeight: 600
           }),
-          attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString(c.color).withAlpha(0.55)) },
+          attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString(c.color).withAlpha(0.5)) },
           id: ft.id
         }));
       });
