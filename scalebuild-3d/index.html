@@ -455,7 +455,7 @@ function clearSelection() {
 async function select(ft, tileFeats) {
   clearSelection();
   S.sel = ft;
-  (tileFeats || []).forEach(f => { try { f.show = false; S.hiddenTileFeats.push(f); } catch (e) {} });
+  S.tileFeats = tileFeats || [];
   drawSim();
   focusBuilding(ft);
   qs('#right').style.display = 'block';
@@ -530,6 +530,15 @@ function drawSim() {
     }
   });
   const extra = [];
+  // '현재' 상태에서는 실제 3D 건물을 그대로 보여주고 옅은 하이라이트만, 재료를 고르면 실제 건물을 숨기고 매스로 교체
+  S.hiddenTileFeats.forEach(f => { try { f.show = true; } catch (e) {} });
+  S.hiddenTileFeats = [];
+  if (S.mat === 'current') {
+    const main = mk(Cesium.Color.WHITE.withAlpha(0.22), 1.5);
+    S.simEnt = { main, extra };
+    return;
+  }
+  (S.tileFeats || []).forEach(f => { try { f.show = false; S.hiddenTileFeats.push(f); } catch (e) {} });
   const base = matBase(S.mat);
   if (base) extra.push(mk(Cesium.Color.fromCssColorString(base), -0.05)); // 줄눈·프레임 아래 바탕색
   const main = mk(matMaterial(S.mat, ft), 0);
