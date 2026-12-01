@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPACE LAB 웹 포트폴리오 규격</title>
+<meta name="description" content="2026학년도 2학기 졸업연구 · 호서대학교 실내디자인학과 SPACE LAB 웹 포트폴리오 규격 — 헤더 1280×579, 본문 1280×905, 썸네일 600×424, 장당 1MB.">
+<meta name="theme-color" content="#ecebe8">
+<link rel="canonical" href="https://m48a2c999-svg.github.io/spacelab-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Space Lab · 호서대학교 실내디자인학과">
+<meta property="og:title" content="SPACE LAB 웹 포트폴리오 규격 — 2026-2 졸업연구">
+<meta property="og:description" content="헤더 1280×579 · 본문 1280×905 · 썸네일 600×424 · JPG·RGB 장당 1MB. 샘플 일러스트·폰트 받기, 제출 파일 검사 (한국어·中文)">
+<meta property="og:url" content="https://m48a2c999-svg.github.io/spacelab-guide/">
+<meta property="og:image" content="https://m48a2c999-svg.github.io/spacelab-guide/og.jpg">
+<meta property="og:image:secure_url" content="https://m48a2c999-svg.github.io/spacelab-guide/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Space Lab 웹 포트폴리오 규격: 헤더 1280×579, 본문 1280×905, 썸네일 600×424">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPACE LAB 웹 포트폴리오 규격 — 2026-2 졸업연구">
+<meta name="twitter:description" content="헤더 1280×579 · 본문 1280×905 · 썸네일 600×424 · JPG·RGB 장당 1MB">
+<meta name="twitter:image" content="https://m48a2c999-svg.github.io/spacelab-guide/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ecebe8'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%232f2b28'%3ES%3C/text%3E%3Crect x='14' y='52' width='36' height='3' fill='%23d4373c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the PATINA exhibition site's paper tones, drifting halftone and serif letters, wrapped around a SPACE LAB-style gallery of spec sheets. Light, single-theme. */
+:root{
+  --bg:#ecebe8; --paper:#faf9f7; --ink:#2f2b28; --soft:#6d6864; --line:#d3cfca; --accent:#d4373c; --dot:47,43,40;
+  --serif:"Noto Serif KR","Cormorant Garamond",Georgia,serif;
+  --en:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+body[data-tone="pink"]{--bg:#f1e7e5;--paper:#fcf8f7;--ink:#382f2f;--soft:#6e6262;--line:#dccdcb;--dot:56,47,47}
+body[data-tone="sage"]{--bg:#e5ece8;--paper:#f8fbf9;--ink:#2d322e;--soft:#626a64;--line:#cbd4ce;--dot:45,50,46}
+body[data-lang="zh"]{--serif:"Noto Serif SC","Cormorant Garamond",Georgia,serif;--en:"Cormorant Garamond","Noto Serif SC",Georgia,serif;--sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body[data-lang="zh"] .statement,body[data-lang="zh"] h2.h,body[data-lang="zh"] .lede{word-break:normal}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:hidden;transition:background-color 1.4s ease,color 1.4s ease;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;line-height:1.3}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+#dots,#float{position:fixed;inset:0;pointer-events:none;z-index:0}
+#dots{width:100%;height:100%}
+#float{overflow:hidden}
+#float span{position:absolute;font-family:var(--en);font-weight:600;line-height:.8;color:var(--ink);opacity:.05;will-change:transform;user-select:none}
+main,footer{position:relative;z-index:1}
+.pad{padding-left:clamp(16px,6vw,96px);padding-right:clamp(16px,6vw,96px)}
+.inner{max-width:1200px;margin:0 auto}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);transition:background-color .4s}
+.top.solid{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mark{font-family:var(--en);font-size:21px;font-weight:600;text-decoration:none;line-height:1.05;letter-spacing:.01em}
+.mark small{display:block;margin-top:4px;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
+.nav{display:flex;gap:clamp(12px,2.2vw,30px);font-size:14px}
+.nav a{text-decoration:none;color:var(--soft);transition:color .2s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a.on{box-shadow:inset 0 -1.5px 0 var(--accent)}
+@media (max-width:700px){.nav a.hide-m{display:none}}
+.topr{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.lang button{all:unset;cursor:pointer;font-size:12.5px;font-weight:500;line-height:1;padding:6px 11px;border-radius:999px;color:var(--soft);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dlcard{display:grid;gap:10px;align-content:start;position:relative;overflow:hidden}
+.dlcard .ext{position:absolute;right:18px;top:10px;font-family:var(--en);font-size:64px;font-weight:600;line-height:1;color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.dlcard h3{font-family:var(--serif);font-size:22px;font-weight:600}
+.dlcard .fname{font-family:var(--en);font-style:italic;font-size:17px;color:var(--soft);word-break:break-all;padding-right:70px}
+.dlcard ul{list-style:none;display:grid;gap:3px;color:var(--soft);font-size:14.5px}
+.dlcard ul li::before{content:"— ";color:var(--line)}
+.dlcard .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:8px}
+.dlcard .acts a.link{font-size:14px;color:var(--soft)}
+.install{margin-top:22px}
+.install .paper .no{font-family:var(--en);font-size:34px;font-weight:600;color:var(--accent);line-height:1;display:block;margin-bottom:6px}
+.install .paper b{font-family:var(--serif);font-weight:600;display:block;margin-bottom:4px}
+.install .paper span{color:var(--soft);font-size:14.5px}
+.progress-line{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:31}
+
+/* hero */
+.hero{min-height:min(100svh,920px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,5vw,80px);padding-top:116px;padding-bottom:64px}
+.kicker{font-size:14px;letter-spacing:.06em;color:var(--soft)}
+.title{margin:16px 0 26px}
+.title .en{display:block;white-space:nowrap;font-family:var(--en);font-weight:600;font-size:clamp(64px,8.6vw,132px);line-height:.86;letter-spacing:-.01em}
+.title .en .ch{display:inline-block;opacity:0;transform:translateY(.32em) scale(.96);filter:blur(10px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 95ms + 120ms)}
+.title .ko{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,40px);margin-top:30px;opacity:0;animation:fade 1.1s ease .9s forwards}
+.title .ko::before{content:"";width:clamp(36px,6vw,88px);height:1px;background:var(--ink)}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes fade{to{opacity:1}}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;max-width:480px;border-top:1px solid var(--line);padding-top:18px}
+.facts dt{color:var(--soft);font-size:13px;letter-spacing:.06em;padding-top:3px}
+.facts dd{font-family:var(--serif);font-weight:600;font-size:16px}
+.facts dd b{font-family:var(--en);font-size:21px;font-weight:600;margin-right:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font:inherit;font-size:15px;font-weight:500;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.btn:hover,.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.fill:hover{background:transparent;color:var(--ink)}
+.btn.sm{height:38px;padding:0 16px;font-size:14px}
+
+.showcase{justify-self:center;width:min(100%,420px)}
+.frame{position:relative;background:var(--paper);box-shadow:0 30px 60px -28px rgba(0,0,0,.35);padding:14px 14px 0;border-radius:4px}
+.frame .bar{display:flex;gap:6px;margin-bottom:10px}
+.frame .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.frame .bar span{margin-left:auto;font-family:var(--en);font-size:13px;color:var(--soft);line-height:1}
+.stackview{height:430px;overflow:hidden;position:relative}
+.stackview .col{display:grid;animation:scrollstack 14s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes scrollstack{0%,12%{transform:translateY(0)}30%,42%{transform:translateY(-28%)}60%,72%{transform:translateY(-56%)}90%,100%{transform:translateY(0)}}
+.pgh{aspect-ratio:1280/579;background:#e3e1dd;position:relative}
+.pgh::before{content:"";position:absolute;inset:0 0 auto 0;height:9%;background:var(--accent)}
+.pgh .t{position:absolute;left:4%;top:18%;width:22%;display:grid;gap:7%}
+.pgh .t i{display:block;height:3px;background:#8d8883}
+.pgh .im{position:absolute;left:30%;right:4%;top:18%;bottom:10%;background:linear-gradient(135deg,#b8b3ac,#8f8a84 55%,#a8a39c)}
+.pgb{aspect-ratio:1280/905;background:#efeeeb;position:relative;border-top:1px solid #dcd9d4}
+.pgb .a{position:absolute;inset:6% 4% auto 4%;height:42%;background:linear-gradient(160deg,#c9c5bf,#9e9993)}
+.pgb .b{position:absolute;left:4%;top:54%;width:44%;bottom:7%;background:repeating-linear-gradient(0deg,transparent 0 9px,#d1cdc7 9px 10px),#e7e5e1}
+.pgb .c{position:absolute;right:4%;top:54%;width:44%;bottom:7%;background:#b7b2ab}
+.pgb .n,.pgh .n{position:absolute;right:6px;bottom:4px;font-family:var(--en);font-size:12px;color:#fff;mix-blend-mode:difference}
+.pgb.v2 .a{height:62%;background:linear-gradient(120deg,#a39e97,#d2cec8)}
+.pgb.v2 .b{top:74%}.pgb.v2 .c{top:74%}
+.tones{display:flex;justify-content:center;gap:18px;margin-top:18px;font-size:13px;color:var(--soft)}
+.tones button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 2px}
+.tones i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);opacity:.5}
+.tones button[aria-pressed="true"]{color:var(--ink)}
+.tones button[aria-pressed="true"] i{opacity:1;background:var(--ink)}
+.tones button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;gap:36px;min-height:0}.showcase{width:min(86%,380px)}.stackview{height:360px}}
+
+/* marquee */
+.marquee{position:relative;z-index:1;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:52px;font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(28px,4.2vw,56px);line-height:1;will-change:transform}
+.marquee .track b{font-family:var(--serif);font-style:normal;font-weight:600;font-size:.56em;align-self:center;color:var(--accent)}
+
+/* sections */
+section.block{padding-top:clamp(84px,12vw,150px);padding-bottom:clamp(20px,3vw,40px)}
+.label{font-size:12.5px;letter-spacing:.22em;color:var(--soft);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.label::before{content:"";width:28px;height:1px;background:var(--soft)}
+.label b{font-family:var(--en);font-size:15px;letter-spacing:.06em;color:var(--accent);font-weight:600}
+h2.h{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,48px);margin-bottom:14px;word-break:keep-all}
+.lede{color:var(--soft);max-width:44em;margin-bottom:36px;word-break:keep-all}
+.statement{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.5vw,48px);line-height:1.55;max-width:1080px;word-break:keep-all}
+.statement em{font-style:normal;font-weight:600;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 26%,transparent) 62%)}
+.statement .ln{display:block}
+.js .statement .ln{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.js .statement .ln.in{opacity:1;transform:none}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.grid4{grid-template-columns:1fr}}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:clamp(18px,2.4vw,28px);transition:background-color 1.4s ease,border-color 1.4s ease}
+.card .no{font-family:var(--en);font-size:44px;line-height:.9;font-weight:500;color:var(--accent);display:block;margin-bottom:10px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:8px}
+.card ul{list-style:none;display:grid;gap:4px;color:var(--soft);font-size:15px}
+.card li::before{content:"— ";color:var(--line)}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+.red{color:var(--accent)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.big{font-family:var(--en);font-weight:600;line-height:.95;letter-spacing:-.01em}
+
+/* stats band */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:44px}
+.stat{padding:22px 18px 6px 0;display:grid;gap:4px;border-bottom:1px solid var(--line)}
+.stat .big{font-size:clamp(44px,5.2vw,72px);white-space:nowrap}
+.stat .k{font-family:var(--serif);font-weight:600;font-size:17px}
+.stat .d{color:var(--soft);font-size:14px}
+@media (max-width:760px){.stats{grid-template-columns:1fr}}
+
+/* structure demo */
+.struct{display:grid;grid-template-columns:1.2fr auto .8fr;gap:clamp(18px,3vw,40px);align-items:start}
+@media (max-width:860px){.struct{grid-template-columns:1fr}.struct .arrow{transform:rotate(90deg);justify-self:center;padding:0}}
+.sub{font-size:13px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px}
+.sub b{font-family:var(--en);font-size:15px;letter-spacing:.02em;color:var(--accent);text-transform:none}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.work{position:relative;aspect-ratio:600/424;overflow:hidden;cursor:pointer;border:0;padding:0;background:#888;display:block;width:100%}
+.work .img{position:absolute;inset:0;filter:grayscale(1) contrast(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.work .ov{position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 90%,transparent);color:#fff;display:grid;place-content:center;text-align:center;line-height:1.35;opacity:0;transition:opacity .35s ease;padding:6px}
+.work .ov b{font-family:var(--serif);font-size:clamp(13px,1.4vw,16px)}
+.work .ov small{font-size:11px;opacity:.9}
+.work .ov i{font-family:var(--en);font-style:italic;font-size:13px;margin-top:2px}
+.work:hover .ov,.work:focus-visible .ov,.work.auto .ov{opacity:1}
+.work:hover .img,.work.auto .img{transform:scale(1.06)}
+.im1{background:linear-gradient(180deg,#d7d7d7 0 38%,#9b9b9b 38% 40%,#c4c4c4 40% 100%),#ccc}
+.im1::after{content:"";position:absolute;left:18%;right:18%;top:22%;bottom:30%;background:linear-gradient(90deg,#5f5f5f,#a5a5a5 40%,#efefef);box-shadow:0 18px 24px -12px #222}
+.im2{background:radial-gradient(circle at 70% 35%,#f4f4f4 0 12%,transparent 13%),linear-gradient(115deg,#3e3e3e 0 42%,#b9b9b9 42% 44%,#7b7b7b 44%)}
+.im3{background:repeating-linear-gradient(90deg,#9a9a9a 0 14px,#c9c9c9 14px 16px),#aaa}
+.im3::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:#4b4b4b}
+.im4{background:linear-gradient(0deg,#2f2f2f 0 30%,transparent 30%),linear-gradient(90deg,#e6e6e6 0 50%,#bdbdbd 50%)}
+.im4::after{content:"";position:absolute;left:30%;width:12%;top:12%;bottom:30%;background:#7d7d7d}
+.im5{background:conic-gradient(from 210deg at 50% 100%,#dcdcdc,#6a6a6a,#dcdcdc)}
+.im6{background:linear-gradient(160deg,#f2f2f2 0 30%,#8c8c8c 30% 33%,#d0d0d0 33% 70%,#555 70%)}
+.im7{background:radial-gradient(ellipse at 50% 120%,#fafafa 0 30%,#9f9f9f 31% 60%,#3c3c3c 61%)}
+.im8{background:linear-gradient(90deg,#3d3d3d 0 20%,#cfcfcf 20% 80%,#3d3d3d 80%)}
+.im8::after{content:"";position:absolute;left:35%;right:35%;top:15%;bottom:0;background:linear-gradient(#f8f8f8,#bdbdbd)}
+.im9{background:repeating-linear-gradient(45deg,#bcbcbc 0 10px,#d9d9d9 10px 20px)}
+.cap{font-size:13px;color:var(--soft);margin-top:10px}
+.arrow{font-family:var(--en);font-style:italic;color:var(--soft);font-size:20px;padding-top:110px;white-space:nowrap}
+.detail{background:var(--paper);border:1px solid var(--line);padding:8px;display:grid}
+.detail>div{opacity:1;transform:none}
+.js .detail.play>div{animation:drop .7s cubic-bezier(.2,.7,.2,1) both}
+.js .detail.play>div:nth-child(2){animation-delay:.35s}.js .detail.play>div:nth-child(3){animation-delay:.7s}.js .detail.play>div:nth-child(4){animation-delay:1.05s}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.detail .more{font-family:var(--en);font-style:italic;color:var(--soft);font-size:15px;text-align:center;padding:8px 0 2px}
+.notes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+@media (max-width:760px){.notes3{grid-template-columns:1fr}}
+.notes3 b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:2px}
+.notes3 span{color:var(--soft);font-size:14.5px}
+
+/* table */
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px;transition:background-color 1.4s ease}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:15px}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;font-size:12.5px;letter-spacing:.12em;color:var(--soft);text-transform:uppercase;border-bottom:1px solid var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background-color .2s}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+td.px{font-family:var(--en);font-size:22px;font-weight:600;color:var(--accent);white-space:nowrap;line-height:1.2}
+tr.total td{font-weight:700;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tbl.compact table{min-width:0}
+
+/* ratio */
+.ratio{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,56px);align-items:center}
+@media (max-width:860px){.ratio{grid-template-columns:1fr}}
+.ratio svg{width:100%;height:auto;overflow:visible}
+.ratio svg rect{fill:none;stroke:var(--ink);stroke-width:3}
+.ratio svg rect.th{fill:var(--accent);stroke:var(--accent);fill-opacity:.9}
+.ratio svg text{font-family:var(--sans);font-size:30px;fill:var(--ink)}
+.ratio svg text.w{fill:#fff;font-weight:500}
+.ratio svg text.en{font-family:var(--en);font-size:40px;font-weight:600}
+.js .ratio svg .draw{stroke-dasharray:4400;stroke-dashoffset:4400;transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1)}
+.js .ratio svg rect.th{transform:scale(0);transform-origin:0 0;transition:transform 1s cubic-bezier(.2,.7,.2,1) 1.2s}
+.js .ratio.in svg .draw{stroke-dashoffset:0}
+.js .ratio.in svg rect.th{transform:none}
+.flist{display:grid;gap:22px}
+.flist b{display:block;font-family:var(--serif);font-weight:600;font-size:18px}
+.flist .big{font-size:34px;display:block;margin-bottom:2px}
+.flist span{color:var(--soft);font-size:15px}
+.conv{margin-top:56px}
+.eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font-family:var(--en);font-weight:600;font-size:clamp(40px,6vw,80px);line-height:1}
+.eq i{font-style:italic;font-weight:500;color:var(--soft);font-size:.6em}
+.eq .to{color:var(--accent)}
+.conv p{color:var(--soft);margin:12px 0 26px}
+.mini4 .paper .big{font-size:30px;color:var(--accent);display:block;margin-bottom:6px}
+
+/* header template */
+.hmock{aspect-ratio:1191/539;width:100%;background:#e8e6e2;color:#2a2d3a;position:relative;overflow:hidden;box-shadow:0 22px 44px -26px rgba(0,0,0,.35)}
+.hmock .band{position:absolute;inset:0 0 auto 0;height:9%;background:#cfccc6;display:flex;justify-content:space-between;align-items:center;padding:0 2.2%;font-size:clamp(9px,1.15vw,13px);font-weight:700}
+.hmock .band small{font-weight:400}
+.hmock .txt{position:absolute;left:2.5%;top:16%;width:22%;display:grid;gap:5%;height:70%}
+.hmock .txt i{display:block;height:3px;background:#77736e}
+.hmock .img{position:absolute;left:27%;top:16%;right:2.5%;bottom:10%;background:linear-gradient(135deg,#b0aba4,#8a857f);display:grid;place-content:center;text-align:center;color:#fff;font-family:var(--en);font-size:clamp(14px,2vw,22px);font-weight:600;line-height:1.25}
+.hmock .img small{font-family:var(--sans);font-size:.6em;font-weight:500}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--en);font-size:15px;font-weight:600;display:grid;place-content:center;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.js .hmock .pin{transform:translate(-50%,-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.js .in .hmock .pin{transform:translate(-50%,-50%) scale(1)}
+.js .in .hmock .pin:nth-of-type(2){transition-delay:.15s}.js .in .hmock .pin:nth-of-type(3){transition-delay:.3s}.js .in .hmock .pin:nth-of-type(4){transition-delay:.45s}
+.steps{list-style:none;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;align-items:start}
+.steps .no{grid-row:span 2;font-family:var(--en);font-size:40px;line-height:.9;font-weight:500;color:var(--accent)}
+.steps b{font-family:var(--serif);font-weight:600;font-size:17px}
+.steps span{color:var(--soft);font-size:14.5px}
+.steps.flow li{opacity:.35;transition:opacity .5s}
+.steps.flow li.on{opacity:1}
+
+/* body placement */
+.bmock{aspect-ratio:1280/905;width:100%;position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:0 22px 44px -26px rgba(0,0,0,.3)}
+.bmock .safe{position:absolute;left:3.125%;right:3.125%;top:4.42%;bottom:4.42%;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent)}
+.bmock .p{position:absolute;top:4.42%;height:23.98%;width:30.156%;background:linear-gradient(135deg,#bdb8b1,#8f8a84);display:grid;place-content:center;font-family:var(--en);font-size:15px;color:#fff;font-weight:600}
+.js .bmock .p{transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .in .bmock .p{transform:none}
+.js .in .bmock .p:nth-of-type(3){transition-delay:.12s}.js .in .bmock .p:nth-of-type(4){transition-delay:.24s}
+.bmock .area{position:absolute;left:3.125%;right:3.125%;top:30.6%;bottom:4.42%;background:repeating-linear-gradient(0deg,transparent 0 17px,color-mix(in srgb,var(--line) 70%,transparent) 17px 18px);display:grid;place-content:center;color:var(--soft);font-size:14px}
+.bmock .area span{background:var(--paper);padding:2px 10px}
+
+/* type + phone */
+.typerow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.typerow .sz{font-family:var(--en);font-size:22px;font-weight:600;color:var(--accent);white-space:nowrap}
+.shrink{display:grid;justify-items:center;gap:12px}
+.phone{width:210px;aspect-ratio:9/18.5;border:9px solid #1d1b1a;border-radius:30px;background:#fff;position:relative;overflow:hidden}
+.phone .screen{position:absolute;left:0;top:26px;width:640px;transform-origin:0 0;transform:scale(.299);display:grid}
+.js .phone .screen{transform:scale(.6);transition:transform 1.6s cubic-bezier(.6,0,.2,1) .3s}
+.js .in .phone .screen{transform:scale(.299)}
+.phone .screen .t1{font-family:var(--serif);font-size:44px;font-weight:600;padding:18px 20px 4px;color:#2f2b28}
+.phone .screen .t2{font-size:28px;padding:0 20px 14px;color:#2f2b28}
+.shrink .lbl{font-family:var(--en);font-size:22px;font-weight:600;color:var(--accent)}
+
+/* thumbnail demo */
+.thumbdemo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:center}
+@media (max-width:860px){.thumbdemo{grid-template-columns:1fr}}
+.tstage{position:relative;aspect-ratio:4/3;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.render{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#f0dcae 0 10%,transparent 11%),linear-gradient(180deg,#d9b48a 0 52%,#8a4f34 52%),#c38d63;transition:filter 1.2s ease}
+.render::after{content:"";position:absolute;left:36%;right:30%;top:22%;bottom:30%;background:linear-gradient(90deg,#5b3424,#e7cfa1);box-shadow:0 22px 28px -14px rgba(0,0,0,.55)}
+.cropbox{position:absolute;left:50%;top:50%;width:80%;aspect-ratio:600/424;transform:translate(-50%,-50%);border:2px dashed #fff;box-shadow:0 0 0 999px rgba(30,28,26,.45);opacity:0;transition:opacity .6s ease}
+.tag{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--paper);font-size:12.5px;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .5s}
+.tstage[data-s="2"] .cropbox,.tstage[data-s="3"] .cropbox,.tstage[data-s="4"] .cropbox{opacity:1}
+.tstage[data-s="3"] .render,.tstage[data-s="4"] .render{filter:grayscale(1)}
+.tstage[data-s="4"] .tag{opacity:1}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+@media (max-width:640px){.dodont{grid-template-columns:1fr}}
+.dodont .paper b{font-family:var(--serif);font-weight:600;display:block;margin-bottom:4px}
+.dodont .no-do{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--paper))}
+
+/* chart */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--soft);font-family:var(--sans);font-size:12px}
+.chart .vl{fill:var(--ink);font-family:var(--en);font-size:17px;font-weight:600}
+.chart .barr{fill:var(--accent);transform-box:fill-box;transform-origin:bottom}
+.js .chart .barr{transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .chart.in .barr{transform:none}
+.js .chart .vl{opacity:0;transition:opacity .5s 1s}
+.js .chart.in .vl{opacity:1}
+
+/* pages grid */
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg{background:var(--paper);border:1px solid var(--line);padding:16px;display:grid;gap:6px;align-content:start;min-height:150px;transition:transform .35s ease,box-shadow .35s ease,background-color 1.4s ease}
+.pg:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(0,0,0,.35)}
+.pg .n{font-family:var(--en);font-size:40px;font-weight:600;line-height:.9}
+.pg .n em{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
+.pg span{font-size:14.5px}
+.pg .sz{font-family:var(--en);font-size:15px;color:var(--soft);margin-top:auto}
+.pg.must{background:var(--accent);border-color:var(--accent);color:#fff}
+.pg.must .sz{color:rgba(255,255,255,.85)}
+.pg.thumb{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pg.thumb .sz{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+
+/* zip tree */
+.tree{background:var(--paper);border:1px solid var(--line);padding:24px;display:grid;gap:12px;overflow-x:auto;font-size:15px}
+.tree .row{display:grid;grid-template-columns:auto 1fr;gap:18px;white-space:nowrap;align-items:baseline}
+.tree .row .c{color:var(--soft);font-size:13.5px}
+.tree .row b{font-weight:600}
+.tree .i1{padding-left:26px;position:relative}.tree .i2{padding-left:52px;position:relative}
+.tree .i1::before,.tree .i2::before{content:"";position:absolute;left:8px;top:-6px;width:12px;height:18px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tree .i2::before{left:34px}
+.tree .zip{font-family:var(--en);font-size:24px;font-weight:600;color:var(--accent)}
+.js .tree .row{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s}
+.js .tree.in .row{opacity:1;transform:none}
+.js .tree.in .row:nth-child(2){transition-delay:.12s}.js .tree.in .row:nth-child(3){transition-delay:.24s}.js .tree.in .row:nth-child(4){transition-delay:.36s}.js .tree.in .row:nth-child(5){transition-delay:.48s}.js .tree.in .row:nth-child(6){transition-delay:.6s}
+kbd{font-family:var(--sans);font-size:13px;background:var(--paper);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px}
+
+/* checklist */
+.prog{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.prog .bar{flex:1;height:4px;background:var(--line);overflow:hidden;border-radius:2px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease}
+.prog .cnt{font-family:var(--en);font-size:24px;font-weight:600;min-width:68px;text-align:right}
+.checklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:760px){.checklist{grid-template-columns:1fr}}
+.checklist label{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);padding:14px 16px;cursor:pointer;transition:border-color .2s,background-color 1.4s ease}
+.checklist label:hover{border-color:var(--ink)}
+.checklist input{appearance:none;flex:none;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;margin-top:3px;display:grid;place-content:center;cursor:pointer;transition:background .2s,border-color .2s}
+.checklist input:checked{background:var(--accent);border-color:var(--accent)}
+.checklist input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checklist input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--line)}
+.drop{margin-top:34px;border:1.5px dashed var(--soft);padding:clamp(22px,3vw,36px);text-align:center;display:grid;gap:12px;justify-items:center;background:color-mix(in srgb,var(--paper) 60%,transparent);transition:border-color .2s,background-color .2s}
+.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--paper))}
+.drop h3{font-family:var(--serif);font-weight:600;font-size:22px}
+.drop .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.drop input{display:none}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.chip.ok{background:#e3f1e8;border-color:#b9dcc6;color:#1f6b3e}
+.chip.bad{background:#fbe5e5;border-color:#f0bcbc;color:#a12a2e}
+.chip.warn{background:#fbf1dc;border-color:#ecd59e;color:#80600f}
+td .chip+.chip{margin-left:4px}
+#results td{font-size:14px}
+#results td.f{word-break:break-all}
+
+/* final */
+.finals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+@media (max-width:860px){.finals{grid-template-columns:1fr}}
+.final{display:grid;gap:10px;align-content:start}
+.final .file{font-family:var(--en);font-style:italic;color:var(--soft);font-size:16px}
+.final .shape{border:1.5px solid var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);width:72%}
+.final .big{font-size:36px;color:var(--accent)}
+.final h3{font-family:var(--serif);font-weight:600;font-size:20px}
+.remember{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(64px,9vw,120px)}
+@media (max-width:860px){.remember{grid-template-columns:1fr}}
+.remember h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,60px);line-height:1.2}
+.rlist{display:grid;border-top:1px solid var(--ink)}
+.rlist div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.rlist .big{font-size:40px;color:var(--accent)}
+.rlist span{color:var(--soft)}
+footer{margin-top:clamp(80px,10vw,140px);padding-top:48px;padding-bottom:60px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:13.5px;color:var(--soft)}
+footer b{display:block;color:var(--ink);font-family:var(--serif);font-size:15px}
+
+@media (prefers-reduced-motion:reduce){
+  .title .en .ch,.title .ko{opacity:1;transform:none;filter:none;animation:none}
+  .stackview .col{animation:none}
+  *{transition:none!important;scroll-behavior:auto!important}
+  .js .rv,.js .statement .ln,.js .tree .row{opacity:1;transform:none}
+}
+
+/* ===== 사령탑 테마 (흰 종이 · 잉크 #111 · Jost) ===== */
+:root{--bg:#f1f2f4;--paper:#ffffff;--ink:#111317;--soft:#7b818a;--line:#e1e4e8;--accent:#111317;--dot:40,44,52;--serif:"Noto Sans KR","Jost",sans-serif;--en:"Jost","Noto Sans KR",sans-serif}
+body[data-tone="pink"]{--bg:#f4f1f1;--paper:#fff;--ink:#1a1617;--soft:#7f7677;--line:#e6dfdf;--dot:60,50,52}
+body[data-tone="sage"]{--bg:#eff2f0;--paper:#fff;--ink:#141815;--soft:#737b75;--line:#dde3df;--dot:44,52,47}
+body[data-lang="zh"]{--serif:"Noto Sans SC","Jost",sans-serif;--en:"Jost","Noto Sans SC",sans-serif}
+h1,h2,h3,.h{font-weight:300!important;letter-spacing:-.01em}
+</style>
+</head>
+<body data-tone="gray">
+<canvas id="dots" aria-hidden="true"></canvas>
+<div id="float" aria-hidden="true"></div>
+<div class="progress-line" id="pline"></div>
+
+<header class="top" id="top">
+  <a class="mark" href="#">Space Lab<small>Web Portfolio Spec · 2026</small></a>
+  <div class="topr">
+  <nav class="nav" aria-label="주요 섹션">
+    <a href="./">처음 화면</a>
+    <a href="#structure" class="hide-m">구조</a>
+    <a href="#spec">규격</a>
+    <a href="#downloads" class="hide-m">자료</a>
+    <a href="#export" class="hide-m">제작</a>
+    <a href="#submit">제출</a>
+    <a href="#check">체크</a>
+  </nav>
+  <div class="lang" role="group" aria-label="언어"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero pad inner" aria-labelledby="ttl">
+  <div>
+    <p class="kicker">2026학년도 2학기 졸업연구 · 11주차 · 호서대학교 실내디자인학과</p>
+    <h1 class="title" id="ttl"><span class="en" aria-label="Space Lab"></span><span class="ko">웹 포트폴리오 규격</span></h1>
+    <dl class="facts">
+      <dt>헤더</dt><dd><b>1280 × 579</b>01.jpg · 대지 420 × 190mm</dd>
+      <dt>본문</dt><dd><b>1280 × 905</b>02~08.jpg · 대지 420 × 297mm</dd>
+      <dt>썸네일</dt><dd><b>600 × 424</b>흑백 · 글자 없음</dd>
+      <dt>용량</dt><dd><b>1MB</b>장당 · 한 사람 8MB 이하</dd>
+    </dl>
+    <div class="cta">
+      <a class="btn fill" href="#spec">규격표 보기</a>
+      <a class="btn" href="#downloads">샘플·폰트 받기</a>
+      <a class="btn" href="../portfolio-builder/#spacelab">내 파일 검사하기</a>
+    </div>
+  </div>
+  <div class="showcase">
+    <div class="frame" role="img" aria-label="상세 화면 예시: 01 헤더 아래로 본문 이미지가 간격 없이 이어진다">
+      <div class="bar"><i></i><i></i><i></i><span>1280px</span></div>
+      <div class="stackview"><div class="col">
+        <div class="pgh"><div class="t"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="im"></div><span class="n">01</span></div>
+        <div class="pgb"><div class="a"></div><div class="b"></div><div class="c"></div><span class="n">02</span></div>
+        <div class="pgb v2"><div class="a"></div><div class="b"></div><div class="c"></div><span class="n">03</span></div>
+        <div class="pgb"><div class="a"></div><div class="b"></div><div class="c"></div><span class="n">04</span></div>
+      </div></div>
+    </div>
+    <div class="tones" role="group" aria-label="배경 톤">
+      <button type="button" data-tone="gray" aria-pressed="true"><i></i>Gray</button>
+      <button type="button" data-tone="pink" aria-pressed="false"><i></i>Pink</button>
+      <button type="button" data-tone="sage" aria-pressed="false"><i></i>Sage</button>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track">
+  <span>1280 px</span><b>헤더·본문 폭</b><span>600 × 424</span><b>썸네일 흑백</b><span>1 MB</span><b>장당 상한</b><span>JPG · RGB</span><b>웹용으로 저장</b><span>8 MB</span><b>ZIP 합계</b>
+</div></div>
+
+<section class="block pad" id="intro">
+  <div class="inner">
+    <p class="label"><b>35</b>Space Lab</p>
+    <p class="statement" id="statement">
+      <span class="ln">SPACE LAB에는 <em>글 칸이 없다.</em></span>
+      <span class="ln">이미지 한 장이 곧 한 페이지다.</span>
+      <span class="ln">제목·설명·캡션은 전부 <em>이미지 안에</em> 넣는다.</span>
+    </p>
+    <div class="stats">
+      <div class="stat rv"><span class="big"><span class="count" data-to="1280">1280</span>px</span><span class="k">헤더·본문의 가로 폭</span><span class="d">학과 공지 기준. 일괄 업로드를 위해 반드시 통일</span></div>
+      <div class="stat rv d1"><span class="big"><span class="count" data-to="600">600</span> × <span class="count" data-to="424">424</span></span><span class="k">썸네일 크기</span><span class="d">흑백, 글자 없음. 목록 화면에 쓰인다</span></div>
+      <div class="stat rv d2"><span class="big"><span class="count" data-to="1">1</span>MB</span><span class="k">장당 용량 상한</span><span class="d">2025 실측은 대부분 300~650KB</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="structure">
+  <div class="inner">
+    <p class="label"><b>36</b>Structure</p>
+    <h2 class="h rv">사이트는 목록과 상세, 두 화면이다</h2>
+    <p class="lede rv">썸네일에 마우스를 올려 보세요. 실제 SPACE LAB 목록처럼 흑백 썸네일 위로 작품명이 덮입니다.</p>
+    <div class="struct">
+      <div class="rv">
+        <p class="sub">목록 화면 <b>600 × 424</b></p>
+        <div class="gallery" id="gallery">
+          <button class="work" type="button"><span class="img im1"></span><span class="ov"><b>작품명</b><small>부제 한 줄</small><i>Hong, Gil-Dong</i></span></button>
+          <button class="work" type="button"><span class="img im2"></span><span class="ov"><b>빛의 정원</b><small>도심 속 명상 공간</small><i>Kim, Min-Ji</i></span></button>
+          <button class="work" type="button"><span class="img im3"></span><span class="ov"><b>겹의 시간</b><small>폐공장 재생 라이브러리</small><i>Lee, Seo-Yun</i></span></button>
+          <button class="work" type="button"><span class="img im4"></span><span class="ov"><b>틈</b><small>골목 사이 커뮤니티 키친</small><i>Park, Ji-Hoon</i></span></button>
+          <button class="work" type="button"><span class="img im5"></span><span class="ov"><b>RE:FORM</b><small>업사이클 쇼룸</small><i>Choi, Ye-Rin</i></span></button>
+          <button class="work" type="button"><span class="img im6"></span><span class="ov"><b>흐름</b><small>강변 문화 파빌리온</small><i>Jung, Da-Eun</i></span></button>
+          <button class="work" type="button"><span class="img im7"></span><span class="ov"><b>잔향</b><small>소리를 위한 갤러리</small><i>Kang, Hyun-Woo</i></span></button>
+          <button class="work" type="button"><span class="img im8"></span><span class="ov"><b>머무름</b><small>1인 가구 공유주거</small><i>Yoon, Su-Bin</i></span></button>
+          <button class="work" type="button"><span class="img im9"></span><span class="ov"><b>PATINA</b><small>시간의 흔적</small><i>Han, Seo-Jin</i></span></button>
+        </div>
+        <p class="cap">썸네일 600 × 424 흑백 · 작품명은 작품정보.txt의 글자로 덮인다 (예시 작품명)</p>
+      </div>
+      <div class="arrow">click →</div>
+      <div class="rv d2">
+        <p class="sub">상세 화면 <b>1280px</b></p>
+        <div class="detail" id="detail">
+          <div class="pgh"><div class="t"><i></i><i></i><i></i><i></i><i></i></div><div class="im"></div><span class="n">01</span></div>
+          <div class="pgb"><div class="a"></div><div class="b"></div><div class="c"></div><span class="n">02</span></div>
+          <div class="pgb v2"><div class="a"></div><div class="b"></div><div class="c"></div><span class="n">03</span></div>
+          <div class="more">04 · 05 · … 08</div>
+        </div>
+      </div>
+    </div>
+    <div class="notes3">
+      <div class="rv"><b>간격 없이 세로로</b><span>01부터 번호 순서대로 위에서 아래로 쌓인다</span></div>
+      <div class="rv d1"><b>글·영상 입력 없음</b><span>영상은 대표 컷 + 유튜브 QR로 대신한다</span></div>
+      <div class="rv d2"><b>폰에서는 0.3배</b><span>사이트 표시 폭은 최대 1200px(약 94%), 폰은 약 390px</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="deliverables">
+  <div class="inner">
+    <p class="label"><b>37</b>Deliverables</p>
+    <h2 class="h rv">제출하는 것은 세 가지</h2>
+    <div class="grid3" style="margin-top:28px">
+      <div class="paper card rv"><span class="no">01</span><h3>보고서</h3><ul><li>JPG 8장 (01~08.jpg)</li><li>01 = 메인(헤더) 페이지</li><li>폴더명: 본인 이름</li></ul></div>
+      <div class="paper card rv d1"><span class="no">02</span><h3>썸네일</h3><ul><li>JPG 1장, 600 × 424</li><li>흑백, 글자 없음</li><li>파일명: 본인 이름.jpg</li></ul></div>
+      <div class="paper card rv d2"><span class="no">03</span><h3>작품정보</h3><ul><li>작품명 / 부제 / 영문 이름</li><li>목록 카드에 글자로 들어감</li><li>작품정보.txt 1개</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="spec">
+  <div class="inner">
+    <p class="label"><b>38</b>Specification</p>
+    <h2 class="h rv">제출 규격 (확정)</h2>
+    <div class="tbl rv" style="margin-top:28px">
+      <table>
+        <thead><tr><th>파일</th><th>일러스트 대지</th><th>내보내기 결과</th><th>장당 용량</th></tr></thead>
+        <tbody>
+          <tr><td><b>헤더</b> 01.jpg</td><td class="px">420 × 190mm</td><td class="px">1280 × 579px</td><td>300~600KB</td></tr>
+          <tr><td><b>본문</b> 02~08.jpg</td><td class="px">420 × 297mm<br><span class="soft small" style="font-family:var(--sans);font-weight:400">A3 가로</span></td><td class="px">1280 × 905px</td><td>300~800KB</td></tr>
+          <tr><td><b>썸네일</b> 이름.jpg</td><td>포토샵</td><td class="px">600 × 424px<br><span class="soft small" style="font-family:var(--sans);font-weight:400">흑백</span></td><td>100~200KB</td></tr>
+          <tr class="total"><td>합계</td><td></td><td>9개 파일</td><td>8MB 이하</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3 specnotes" style="margin-top:18px">
+      <div class="paper rv"><p class="sub" style="margin-bottom:8px">내보내기 방법</p><p><b>파일 › 내보내기 › 웹용으로 저장</b></p><p class="soft small" style="margin-top:6px">JPEG · 품질 최대 · ‘대지에 맞게 자르기’ 체크 · <b class="red">폭 1280px</b> 입력</p></div>
+      <div class="paper rv d1"><p class="sub" style="margin-bottom:8px">공통</p><p><b>JPG · RGB</b></p><p class="soft small" style="margin-top:6px">장당 1MB 이하 · 전체 8MB 이하</p></div>
+      <div class="paper rv d2" style="border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--paper))"><p class="sub red" style="margin-bottom:8px">확인</p><p>폭에 1280을 넣었을 때 높이가</p><p style="margin-top:4px"><b class="red" style="font-family:var(--en);font-size:24px">579</b> <span class="soft small">헤더</span> · <b class="red" style="font-family:var(--en);font-size:24px">905</b> <span class="soft small">본문</span></p><p class="soft small" style="margin-top:4px">로 나오면 맞습니다.</p></div>
+    </div>
+    <p class="note">가로 1280px: 2026 학과 공지 · 대지 크기: 2026 web portfolio_sample.ai 기준 · 형식·파일명·썸네일: 학과 수업자료(2023 졸업연구 13·14주차) · 용량: 2025 게시판 실측 기반 권장값</p>
+  </div>
+</section>
+
+<section class="block pad" id="ratio">
+  <div class="inner">
+    <p class="label"><b>39 · 40</b>Ratio</p>
+    <h2 class="h rv">본문과 썸네일은 같은 비율, 헤더는 같은 폭</h2>
+    <p class="lede rv">아래 도식은 실제 픽셀 비율 그대로 그렸습니다.</p>
+    <div class="ratio" id="ratioFig">
+      <svg viewBox="0 0 1290 1560" role="img" aria-label="본문 1280×905 안에 썸네일 600×424가 같은 비율로 들어가고, 헤더 1280×579는 폭만 같다">
+        <rect class="draw" x="5" y="5" width="1280" height="905"/>
+        <rect class="th" x="5" y="5" width="600" height="424"/>
+        <text class="w" x="34" y="62">썸네일</text><text class="w en" x="34" y="112">600 × 424</text>
+        <text x="34" y="870">본문 · A3 가로</text><text class="en" x="1255" y="874" text-anchor="end">1280 × 905</text>
+        <rect class="draw" x="5" y="970" width="1280" height="579"/>
+        <text x="34" y="1510">헤더</text><text class="en" x="1255" y="1514" text-anchor="end">1280 × 579</text>
+      </svg>
+      <div class="flist">
+        <div class="rv"><span class="big red">1 : 1.414</span><b>√2, A3 판넬과 같은 비율</b><span>판넬 레이아웃을 그대로 옮길 수 있다</span></div>
+        <div class="rv d1"><b>썸네일도 같은 비율</b><span>600 × 424 = 1 : 1.414, 목록용으로 작게</span></div>
+        <div class="rv d2"><b>헤더는 폭만 같다</b><span>같은 1280px 폭에 높이만 579px</span></div>
+      </div>
+    </div>
+    <div class="conv">
+      <p class="sub">mm에서 px로, 숫자 환산</p>
+      <div class="eq rv"><span>420mm</span><i>=</i><span>1191pt</span><i>→</i><span class="to">1280px</span></div>
+      <p class="rv">A3 가로 대지를 그대로 내보내면 1191px. 폭을 1280px로 지정하면 107.5%로 확대돼 맞는다</p>
+      <div class="grid4 mini4">
+        <div class="paper rv"><span class="big">1mm ≈ 3.05px</span><span class="soft small">420mm가 1280px</span></div>
+        <div class="paper rv d1"><span class="big">1pt ≈ 1.07px</span><span class="soft small">글자 pt와 화면 px가 거의 같다</span></div>
+        <div class="paper rv d2"><span class="big">72dpi</span><span class="soft small">웹은 dpi가 아니라 픽셀 수만 본다</span></div>
+        <div class="paper rv d3"><span class="big">폰 0.3배</span><span class="soft small">1280px가 약 390px로 줄어든다</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="header-template">
+  <div class="inner">
+    <p class="label"><b>41</b>Header</p>
+    <h2 class="h rv">헤더는 템플릿에 글과 이미지만 바꾼다</h2>
+    <p class="lede rv">대지 420 × 190mm → 내보내기 <b class="red">1280 × 579px</b></p>
+    <div class="grid2 rv" style="grid-template-columns:1.4fr 1fr;align-items:center">
+      <div class="hmock" role="img" aria-label="헤더 템플릿 구조">
+        <div class="band"><span>Main Title <small>_부제목</small></span><span>Hong, Gil-Dong</span></div>
+        <div class="txt"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="img"><span>Main Image<br><small>300 × 155mm</small></span></div>
+        <span class="pin" style="left:50%;top:4.5%">1</span>
+        <span class="pin" style="left:4%;top:86%">2</span>
+        <span class="pin" style="left:96%;top:22%">3</span>
+        <span class="pin" style="left:30%;top:90%">4</span>
+      </div>
+      <ol class="steps">
+        <li><span class="no">1</span><b>색띠</b><span>작품명 _부제 / 영문 이름</span></li>
+        <li><span class="no">2</span><b>개요 글</b><span>Noto Sans CJK JP Regular 13pt, 행간 16.5pt, 자간 0, 양쪽 정렬</span></li>
+        <li><span class="no">3</span><b>메인 이미지</b><span>회색 박스에 클리핑 마스크로 맞춘다</span></li>
+        <li><span class="no">4</span><b>반드시 Embed</b><span>연결(Link)로 두면 다른 컴퓨터에서 깨진다</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="downloads">
+  <div class="inner">
+    <p class="label"><b>41</b>Downloads</p>
+    <h2 class="h rv">샘플 일러스트와 폰트 받기</h2>
+    <p class="lede rv">헤더는 이 샘플 템플릿에 글과 이미지만 바꿔서 만듭니다. 템플릿 글꼴이 없으면 일러스트에서 ‘누락된 글꼴’로 뜨니 폰트를 먼저 설치하세요.</p>
+    <div class="grid2">
+      <div class="paper dlcard rv">
+        <span class="ext">.ai</span>
+        <h3>샘플 일러스트</h3>
+        <p class="fname">2026 web portfolio_sample(색상수정).ai</p>
+        <ul><li>헤더 템플릿 · Illustrator</li><li>10.4MB · Google Drive에서 받기</li></ul>
+        <div class="acts"><a class="btn fill" href="https://drive.google.com/uc?export=download&amp;id=1RjnqP_aB4Za1mbqu56A24AEVO9Y5Q39O" target="_blank" rel="noopener">샘플 일러스트 받기</a><a class="link" href="https://drive.google.com/file/d/1RjnqP_aB4Za1mbqu56A24AEVO9Y5Q39O/view" target="_blank" rel="noopener">Drive에서 열기</a></div>
+      </div>
+      <div class="paper dlcard rv d1">
+        <span class="ext">.otf</span>
+        <h3>폰트 Noto Sans CJK JP</h3>
+        <p class="fname">NotoSansCJKjp_Regular_Bold.zip</p>
+        <ul><li>Regular · Bold, 설치 방법(한·中) 포함</li><li>27.9MB · SIL OFL 1.1 무료 글꼴</li></ul>
+        <div class="acts"><a class="btn fill" href="downloads/NotoSansCJKjp_Regular_Bold.zip" download>폰트 받기</a></div>
+      </div>
+    </div>
+    <div class="grid3 install">
+      <div class="paper rv"><span class="no">1</span><b>폰트 설치</b><span>Mac: 파일 더블클릭 → ‘서체 설치’ · Windows: 오른쪽 클릭 → ‘모든 사용자용으로 설치’</span></div>
+      <div class="paper rv d1"><span class="no">2</span><b>일러스트 다시 열기</b><span>완전히 종료했다가 다시 열면 글꼴 목록에 나타난다</span></div>
+      <div class="paper rv d2"><span class="no">3</span><b>샘플 열기</b><span>‘누락된 글꼴’ 창이 뜨지 않으면 성공</span></div>
+    </div>
+    <p class="note"><b class="red">주의</b> Google Fonts의 ‘Noto Sans JP’는 글꼴 이름이 달라 템플릿에서 누락으로 뜹니다. 꼭 이 파일을 쓰세요.</p>
+  </div>
+</section>
+
+<section class="block pad" id="body-layout">
+  <div class="inner">
+    <p class="label"><b>42</b>Body</p>
+    <h2 class="h rv">본문 한 장 안에 이미지를 넣는 크기</h2>
+    <p class="lede rv">1280 × 905 · 안쪽 점선 = 여백 40px (사용 영역 1200 × 825)</p>
+    <div class="grid2 rv" style="align-items:start">
+      <div class="bmock" role="img" aria-label="본문 배치 예시: 16:9 세 장과 도면 영역">
+        <div class="safe"></div>
+        <div class="p" style="left:3.125%">386 × 217</div>
+        <div class="p" style="left:34.84%">386 × 217</div>
+        <div class="p" style="left:66.56%">386 × 217</div>
+        <div class="area"><span>도면·설명 영역</span></div>
+      </div>
+      <div>
+        <div class="tbl compact">
+          <table>
+            <thead><tr><th>넣는 것</th><th>크기 (px)</th></tr></thead>
+            <tbody>
+              <tr><td>16:9 렌더·영상 컷, 꽉 채움</td><td class="px">1280 × 720</td></tr>
+              <tr><td>16:9 두 장 나란히 (간격 20)</td><td class="px">590 × 332</td></tr>
+              <tr><td>16:9 세 장 나란히 (간격 20)</td><td class="px">386 × 217</td></tr>
+              <tr><td>9:16 숏폼 컷</td><td class="px">464 × 825</td></tr>
+              <tr><td>1:1 이미지</td><td class="px">825 × 825</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">16:9를 꽉 채우면 아래 <b class="red">185px</b>가 남는다. 제목·캡션 띠로 쓴다</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="type-size">
+  <div class="inner">
+    <p class="label"><b>43</b>Type size</p>
+    <h2 class="h rv">글자 크기, 폰에서는 0.3배로 줄어든다</h2>
+    <div class="grid2 rv" style="grid-template-columns:1.4fr 1fr;align-items:center;margin-top:28px">
+      <div>
+        <div class="typerow"><span style="font-family:var(--serif);font-size:30px;font-weight:600">페이지 제목</span><span class="sz">28pt 이상</span></div>
+        <div class="typerow"><span style="font-size:16px">본문 설명은 이 크기</span><span class="sz">14pt 이상</span></div>
+        <div class="typerow"><span style="font-size:12px">캡션 · 도면 표기</span><span class="sz">11pt 이상</span></div>
+        <p class="note">A3 대지에서 1pt ≈ 화면 1.07px. 데스크톱에서는 거의 이 크기로 보인다</p>
+      </div>
+      <div class="shrink">
+        <div class="phone" aria-hidden="true"><div class="screen">
+          <div class="pgh"><div class="t"><i></i><i></i><i></i><i></i><i></i></div><div class="im"></div></div>
+          <div class="t1">페이지 제목 28pt</div><div class="t2">본문 설명 14pt는 폰에서 아주 작아진다</div>
+          <div class="pgb"><div class="a"></div><div class="b"></div><div class="c"></div></div>
+        </div></div>
+        <span class="lbl">본문 14pt → 폰에서 약 4.6px</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="export">
+  <div class="inner">
+    <p class="label"><b>44</b>Export</p>
+    <h2 class="h rv">내보내기, 일러스트 ‘웹용으로 저장’</h2>
+    <div class="grid2" style="margin-top:28px;align-items:start">
+      <ol class="steps rv">
+        <li><span class="no">1</span><b>대지 선택</b><span>내보낼 페이지 대지를 클릭</span></li>
+        <li><span class="no">2</span><b>웹용으로 저장</b><span>파일 › 내보내기 › 웹용으로 저장(레거시)</span></li>
+        <li><span class="no">3</span><b>JPEG · 품질 최대</b><span>형식 JPEG, 품질 최대(Maximum)</span></li>
+        <li><span class="no">4</span><b>폭 1280px</b><span>연결고리 켜고 폭에 1280 입력, ‘대지에 맞게 자르기’ 체크</span></li>
+        <li><span class="no">5</span><b>높이·용량 확인 후 저장</b><span>높이 579(헤더) · 905(본문), 왼쪽 아래 용량 1MB 이하</span></li>
+      </ol>
+      <div style="display:grid;gap:16px">
+        <div class="paper rv d1"><p class="sub" style="margin-bottom:8px">단축키</p><p>Mac <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>Cmd</kbd> + <kbd>S</kbd></p><p style="margin-top:6px">Win <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>S</kbd></p></div>
+        <div class="paper rv d2" style="border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--paper))"><p class="sub red" style="margin-bottom:8px">주의</p><p>‘화면용으로 내보내기’를 1x 그대로 쓰면 <b>1191px</b>로 나온다. 어느 방법이든 마지막에 파일 크기를 확인한다</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="thumbnail">
+  <div class="inner">
+    <p class="label"><b>45</b>Thumbnail</p>
+    <h2 class="h rv">썸네일, 포토샵 600 × 424 흑백</h2>
+    <div class="thumbdemo" style="margin-top:28px">
+      <div class="tstage rv" id="tstage" data-s="1" role="img" aria-label="대표 렌더를 600×424로 자르고 흑백으로 바꿔 이름.jpg로 저장하는 과정">
+        <div class="render"></div><div class="cropbox"></div><span class="tag">홍길동.jpg · 600 × 424</span>
+      </div>
+      <ol class="steps flow" id="tsteps">
+        <li class="on"><span class="no">1</span><b>대표 렌더</b><span>가장 강한 한 장</span></li>
+        <li><span class="no">2</span><b>자르기 600 × 424</b><span>자르기 도구에 크기 입력</span></li>
+        <li><span class="no">3</span><b>흑백</b><span>이미지 › 조정 › 흑백</span></li>
+        <li><span class="no">4</span><b>JPG로 저장</b><span>파일명: 본인 이름.jpg</span></li>
+      </ol>
+    </div>
+    <div class="dodont">
+      <div class="paper rv"><b>할 것</b><span class="soft">피사체를 가운데 80% 안에. 공간이 한눈에 읽히는 컷</span></div>
+      <div class="paper no-do rv d1"><b class="red">하지 말 것</b><span class="soft">글자·로고 넣기. 마우스를 올리면 작품명이 위에 덮인다</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="file-size">
+  <div class="inner">
+    <p class="label"><b>46</b>File size</p>
+    <h2 class="h rv">용량, 장당 1MB · 한 사람 8MB 이하</h2>
+    <div class="grid2" style="margin-top:28px;align-items:start">
+      <div class="paper chart rv" id="chartBox">
+        <p class="sub">2025 졸업작품 게시물 7건 · 1인 합계 (MB)</p>
+        <svg id="chart" viewBox="0 0 460 260" role="img" aria-label="2025 졸업작품 1인 합계 용량: 학생 1부터 7까지 5.9, 4.0, 4.7, 3.1, 3.1, 4.2, 2.4MB, 상한 8MB"></svg>
+        <p class="note">장당 실측: 대부분 300~650KB (최소 210KB, 최대 960KB)</p>
+      </div>
+      <div class="rv d1">
+        <p class="sub">1MB가 넘을 때, 이 순서로</p>
+        <ol class="steps">
+          <li><span class="no">1</span><b>폭이 1280px인가</b><span>대부분 4K 렌더를 그대로 내보낸 경우</span></li>
+          <li><span class="no">2</span><b>품질 한 단계 내리기</b><span>Maximum → Very High → High, 그 아래는 쓰지 않는다</span></li>
+          <li><span class="no">3</span><b>PNG·CMYK가 아닌가</b><span>같은 장도 PNG는 3~5배 무겁다</span></li>
+          <li><span class="no">4</span><b>렌더 노이즈 정리</b><span>어두운 노이즈 렌더는 디노이즈 후 다시 배치</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="pages">
+  <div class="inner">
+    <p class="label"><b>47</b>Pages</p>
+    <h2 class="h rv">페이지 구성, 01부터 08까지</h2>
+    <p class="lede rv">02~08은 1280 × 905. 본문을 더 쓰면 09, 10으로 이어 붙인다. 04 과정과 08 영상은 빼지 않는다.</p>
+    <div class="pgrid">
+      <div class="pg rv"><span class="n">01<em>헤더</em></span><span>작품명 · 개요 · 메인 이미지</span><span class="sz">1280 × 579</span></div>
+      <div class="pg rv d1"><span class="n">02</span><span>이슈 · 문제 · 해법<br>대지 분석</span><span class="sz">1280 × 905</span></div>
+      <div class="pg rv d2"><span class="n">03</span><span>컨셉 · 형태<br>다이어그램</span><span class="sz">1280 × 905</span></div>
+      <div class="pg must rv d3"><span class="n">04<em>필수</em></span><span>과정: 스케치 → 다이어그램 → 모형</span><span class="sz">1280 × 905</span></div>
+      <div class="pg rv d4"><span class="n">05</span><span>평면도 +<br>동선 다이어그램</span><span class="sz">1280 × 905</span></div>
+      <div class="pg rv"><span class="n">06</span><span>단면 · 입면<br>재료 · 디테일</span><span class="sz">1280 × 905</span></div>
+      <div class="pg rv d1"><span class="n">07</span><span>공간 렌더<br>(영상 시퀀스 순서)</span><span class="sz">1280 × 905</span></div>
+      <div class="pg must rv d2"><span class="n">08<em>필수</em></span><span>영상 대표 컷<br>+ 유튜브 QR</span><span class="sz">1280 × 905</span></div>
+      <div class="pg thumb rv d3"><span class="n" style="font-size:28px">이름.jpg</span><span>썸네일</span><span class="sz">600 × 424 흑백</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="submit">
+  <div class="inner">
+    <p class="label"><b>48 · 52</b>Submit</p>
+    <h2 class="h rv">제출, 폴더 하나를 ZIP으로</h2>
+    <div class="grid2" style="margin-top:28px;align-items:start">
+      <div class="tree" id="tree" aria-label="제출 폴더 구조">
+        <div class="row"><span class="zip">20221234_홍길동.zip</span><span class="c">8MB 이하</span></div>
+        <div class="row i1"><b>홍길동/</b><span class="c">폴더명 = 본인 이름</span></div>
+        <div class="row i2"><span>01.jpg</span><span class="c">1280 × 579 헤더</span></div>
+        <div class="row i2"><span>02.jpg … 08.jpg</span><span class="c">1280 × 905 본문</span></div>
+        <div class="row i1"><span>홍길동.jpg</span><span class="c">600 × 424 썸네일 흑백</span></div>
+        <div class="row i1"><span>작품정보.txt</span><span class="c">작품명 / 부제 / 영문 이름 / 유튜브 주소</span></div>
+      </div>
+      <ol class="steps rv d1">
+        <li><span class="no">1</span><b>폴더 정리</b><span>이름 폴더에 01~08, 바깥에 썸네일과 작품정보</span></li>
+        <li><span class="no">2</span><b>ZIP 압축</b><span>학번_이름.zip, 8MB 이하인지 확인</span></li>
+        <li><span class="no">3</span><b>크기·용량 확인</b><span><kbd>Cmd</kbd> + <kbd>I</kbd>로 1280 × 579 · 1280 × 905 · 600 × 424, 장당 1MB</span></li>
+        <li><span class="no">4</span><b>LMS 과제방 업로드</b><span>원본 .ai는 내지 않고 본인이 보관</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="mistakes">
+  <div class="inner">
+    <p class="label"><b>49</b>Mistakes</p>
+    <h2 class="h rv">자주 하는 실수 다섯 가지</h2>
+    <div class="tbl rv" style="margin-top:28px">
+      <table>
+        <thead><tr><th>실수</th><th>왜 생기나</th><th>고치기</th></tr></thead>
+        <tbody>
+          <tr><td><b>폭이 1191·1200px</b></td><td class="soft">1x로 그대로, 또는 작년 기준(1200)으로 내보냄</td><td>폭 1280px로 다시 저장</td></tr>
+          <tr><td><b>색이 탁하다</b></td><td class="soft">인쇄 판넬 파일(CMYK) 그대로 저장</td><td>RGB로 바꾼 뒤 저장</td></tr>
+          <tr><td><b>이미지가 깨진다</b></td><td class="soft">메인 이미지가 연결(Link) 상태</td><td>포함(Embed)으로 바꿈</td></tr>
+          <tr><td><b>썸네일 크기·색 틀림</b></td><td class="soft">2025 게시판에도 693 × 490, 720 × 480, 컬러가 섞여 있음</td><td>600 × 424 흑백으로 다시</td></tr>
+          <tr><td><b>헤더가 제각각</b></td><td class="soft">템플릿 칸·글꼴을 옮기거나 바꿈</td><td>글과 이미지만 교체</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="check">
+  <div class="inner">
+    <p class="label"><b>50</b>Self check</p>
+    <h2 class="h rv">제출 전 셀프 체크 10</h2>
+    <p class="lede rv">체크한 항목은 이 브라우저에 남습니다. 아래 버튼으로 검사 도구를 열면 실제 파일을 바로 검사하고 고칠 수 있습니다.</p>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="cnt" id="pcount">0 / 10</span><button class="btn sm" id="resetChecks" type="button">체크 지우기</button></div>
+    <ul class="checklist" id="checklist">
+      <li><label><input type="checkbox" id="c1"><span>01.jpg가 1280 × 579인가</span></label></li>
+      <li><label><input type="checkbox" id="c2"><span>02~08이 1280 × 905인가</span></label></li>
+      <li><label><input type="checkbox" id="c3"><span>썸네일이 600 × 424, 흑백, 글자 없음인가</span></label></li>
+      <li><label><input type="checkbox" id="c4"><span>전부 JPG, RGB인가</span></label></li>
+      <li><label><input type="checkbox" id="c5"><span>장당 1MB, ZIP 8MB 이하인가</span></label></li>
+      <li><label><input type="checkbox" id="c6"><span>파일명이 정확히 01.jpg~08.jpg인가 (1.jpg · 01.jpeg ✗), 폴더명은 본인 이름인가</span></label></li>
+      <li><label><input type="checkbox" id="c7"><span>헤더 레이아웃을 바꾸지 않았나</span></label></li>
+      <li><label><input type="checkbox" id="c8"><span>메인 이미지가 Embed인가</span></label></li>
+      <li><label><input type="checkbox" id="c9"><span>본문 14pt, 캡션 11pt 이상인가</span></label></li>
+      <li><label><input type="checkbox" id="c10"><span>파일명이 정확히 작품정보.txt인가</span></label></li>
+    </ul>
+    <p class="note">크기·용량 확인: 파일 선택 후 Cmd + I (윈도우: 속성 › 자세히)</p>
+
+    <div class="drop">
+      <h3>제출 파일 검사</h3>
+      <p class="soft small">검사 도구에서 01~08.jpg · 썸네일 · 작품정보.txt를 한꺼번에 올리면 학과 규격을 한 장씩 검사하고, 고칠 수 있는 것은 자동으로 고쳐 학번_이름.zip으로 내려받습니다. 파일은 이 브라우저 안에서만 처리됩니다.</p>
+      <div class="btns"><a class="btn fill sm" href="../portfolio-builder/#spacelab">검사 도구 열기 →</a></div>
+    </div>
+    <div hidden aria-hidden="true">
+    <div class="drop" id="drop">
+      <h3>제출 파일 검사</h3>
+      <p class="soft small">01~08.jpg, 썸네일, 작품정보.txt를 여기에 끌어다 놓거나 선택하세요. 파일은 이 브라우저 안에서만 읽고 어디에도 올라가지 않습니다.</p>
+      <p class="small" style="color:var(--accent);font-weight:500">통과가 나와도 마지막에 실제 파일명이 정확히 01.jpg~08.jpg, 작품정보.txt인지 직접 확인하세요. (1.jpg · 01.jpeg · 01.JPG · 메모.txt ✗)</p>
+      <div class="btns">
+        <label class="btn fill sm" for="fileInput">파일 선택</label>
+        <label class="btn sm" for="dirInput">폴더 선택</label>
+        <button class="btn sm" type="button" id="clearFiles">결과 지우기</button>
+      </div>
+      <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.txt,image/*,text/plain">
+      <input type="file" id="dirInput" webkitdirectory multiple>
+    </div>
+    <div id="checkerOut" hidden>
+      <div class="summary" id="summary"></div>
+      <div class="tbl"><table id="results"><thead><tr><th>파일</th><th>역할</th><th>크기 (px)</th><th>용량</th><th>판정</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">흑백은 색상 샘플링으로, RGB·CMYK는 JPG 헤더로 판별합니다. 헤더 레이아웃·Embed·글자 크기는 눈으로 확인하세요.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="final">
+  <div class="inner">
+    <p class="label"><b>51 · 53</b>Final</p>
+    <h2 class="h rv">최종 제출, 이 세 가지 파일</h2>
+    <div class="finals" style="margin-top:28px">
+      <div class="paper final rv"><h3>헤더</h3><span class="file">01.jpg</span><div class="shape" style="aspect-ratio:1280/579"></div><span class="big">1280 × 579</span><span class="soft small">대지 420 × 190mm · 작품명 · 개요 · 메인 이미지</span></div>
+      <div class="paper final rv d1"><h3>본문</h3><span class="file">02~08.jpg</span><div class="shape" style="aspect-ratio:1280/905"></div><span class="big">1280 × 905</span><span class="soft small">대지 420 × 297mm (A3 가로) · 7장</span></div>
+      <div class="paper final rv d2"><h3>썸네일</h3><span class="file">이름.jpg</span><div class="shape" style="aspect-ratio:600/424;width:34%"></div><span class="big">600 × 424</span><span class="soft small">흑백 · 글자 없음</span></div>
+    </div>
+    <p class="note"><b class="red">공통</b> JPG · RGB · 장당 1MB 이하 · 전체 8MB 이하 · 웹용으로 저장, 폭 1280px, 품질 최대</p>
+    <div class="remember">
+      <div class="rv"><h2>기억할<br>세 가지</h2><p class="soft" style="margin-top:12px">학과 일괄 업로드 양식에 맞추는 기준</p></div>
+      <div class="rlist">
+        <div class="rv"><span class="big">1280px</span><span>헤더·본문 가로 폭, 72dpi</span></div>
+        <div class="rv d1"><span class="big">JPG</span><span>RGB, 웹용으로 저장</span></div>
+        <div class="rv d2"><span class="big">1MB</span><span>장당 용량 상한</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pad">
+  <div><b>Space Lab · 웹 포트폴리오 규격</b>호서대학교 실내디자인학과 · 2026학년도 2학기 졸업연구 10–11주차 강의 35–53p</div>
+  <div>헤더 1280 × 579 · 본문 1280 × 905 · 썸네일 600 × 424</div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var ZH={"처음 화면": "首页", "검사 도구 열기 →": "打开检查工具 →", "검사 도구에서 01~08.jpg · 썸네일 · 작품정보.txt를 한꺼번에 올리면 학과 규격을 한 장씩 검사하고, 고칠 수 있는 것은 자동으로 고쳐 학번_이름.zip으로 내려받습니다. 파일은 이 브라우저 안에서만 처리됩니다.": "在检查工具里一次上传 01~08.jpg · 缩略图 · 작품정보.txt，会按系里规格逐张检查，能修正的自动修正，并打包成 学号_姓名.zip 下载。文件只在这个浏览器里处理。", "구조": "结构", "규격": "规格", "제작": "制作", "제출": "提交", "체크": "检查", "2026학년도 2학기 졸업연구 · 11주차 · 호서대학교 실내디자인학과": "2026学年第2学期 毕业研究 · 第11周 · 湖西大学 室内设计系", "웹 포트폴리오 규격": "网页作品集规格", "헤더": "页眉", "본문": "正文", "02~08.jpg · A3 가로": "02~08.jpg · A3 横版", "썸네일": "缩略图", "흑백 · 글자 없음": "黑白 · 无文字", "용량": "文件大小", "장당 · 한 사람 8MB 이하": "每张 · 每人合计 8MB 以下", "규격표 보기": "查看规格表", "내 파일 검사하기": "检查我的文件", "헤더·본문 폭": "页眉·正文宽度", "썸네일 흑백": "缩略图黑白", "장당 상한": "每张上限", "웹용으로 저장": "存储为 Web 所用格式", "ZIP 합계": "ZIP 合计", "SPACE LAB에는": "SPACE LAB 上", "글 칸이 없다.": "没有文字栏。", "이미지 한 장이 곧 한 페이지다.": "一张图片就是一页。", "제목·설명·캡션은 전부": "标题、说明、图注全部", "이미지 안에": "做进图片里", "넣는다.": "。", "헤더·본문의 가로 폭": "页眉·正文的宽度", "학과 공지 기준. 일괄 업로드를 위해 반드시 통일": "依据系里公告。为统一批量上传，必须一致", "썸네일 크기": "缩略图尺寸", "흑백, 글자 없음. 목록 화면에 쓰인다": "黑白、无文字。用于列表页", "장당 용량 상한": "每张文件大小上限", "2025 실측은 대부분 300~650KB": "2025 年实测大多为 300~650KB", "사이트는 목록과 상세, 두 화면이다": "网站只有两个页面：列表页和详情页", "썸네일에 마우스를 올려 보세요. 실제 SPACE LAB 목록처럼 흑백 썸네일 위로 작품명이 덮입니다.": "把鼠标移到缩略图上试试。和真实的 SPACE LAB 列表一样，作品名会覆盖在黑白缩略图上。", "목록 화면": "列表页", "작품명": "作品名", "부제 한 줄": "一行副标题", "빛의 정원": "光之庭院", "도심 속 명상 공간": "城市中的冥想空间", "겹의 시간": "层叠的时间", "폐공장 재생 라이브러리": "废弃工厂再生图书馆", "틈": "缝隙", "골목 사이 커뮤니티 키친": "小巷里的社区厨房", "업사이클 쇼룸": "升级再造展厅", "흐름": "流动", "강변 문화 파빌리온": "江边文化展亭", "잔향": "余响", "소리를 위한 갤러리": "为声音而建的画廊", "머무름": "停留", "1인 가구 공유주거": "单身家庭共享住宅", "시간의 흔적": "时间的痕迹", "썸네일 600 × 424 흑백 · 작품명은 작품정보.txt의 글자로 덮인다 (예시 작품명)": "缩略图 600 × 424 黑白 · 作品名由 작품정보.txt（作品信息） 中的文字覆盖显示（示例作品名）", "상세 화면": "详情页", "간격 없이 세로로": "无间隔纵向排列", "01부터 번호 순서대로 위에서 아래로 쌓인다": "从 01 开始按编号顺序由上往下堆叠", "글·영상 입력 없음": "不能输入文字·视频", "영상은 대표 컷 + 유튜브 QR로 대신한다": "视频用代表画面 + YouTube 二维码代替", "폰에서는 0.3배": "手机上缩小到 0.3 倍", "사이트 표시 폭은 최대 1200px(약 94%), 폰은 약 390px": "网站显示宽度最大 1200px（约 94%），手机约 390px", "제출하는 것은 세 가지": "需要提交三样东西", "보고서": "报告", "JPG 8장 (01~08.jpg)": "JPG 8 张（01~08.jpg）", "01 = 메인(헤더) 페이지": "01 = 主页（页眉）", "폴더명: 본인 이름": "文件夹名：本人姓名", "JPG 1장, 600 × 424": "JPG 1 张，600 × 424", "흑백, 글자 없음": "黑白、无文字", "파일명: 본인 이름.jpg": "文件名：本人姓名.jpg", "작품정보": "作品信息", "작품명 / 부제 / 영문 이름": "作品名 / 副标题 / 英文姓名", "목록 카드에 글자로 들어감": "以文字形式显示在列表卡片上", "작품정보.txt 1개": "작품정보.txt（作品信息） 1 个", "규격표, 이 표 하나만 지키면 된다": "规格表：只要遵守这一张表", "파일": "文件", "프로그램 · 작업 판": "软件 · 画板", "내보낼 크기 (px)": "导出尺寸 (px)", "비율": "比例", "형식": "格式", "장당 용량": "每张大小", "일러스트 · 템플릿 첫 대지 1191 × 539pt": "Illustrator · 模板第一个画板 1191 × 539pt", "약 2.2 : 1": "约 2.2 : 1", "일러스트 · A3 가로 대지 1191 × 842pt": "Illustrator · A3 横版画板 1191 × 842pt", "300~800KB, 최대 1MB": "300~800KB，最大 1MB", "이름.jpg": "姓名.jpg", "포토샵": "Photoshop", "JPG · RGB · 72dpi · 흑백": "JPG · RGB · 72dpi · 黑白", "합계": "合计", "9개 파일": "9 个文件", "8MB 이하": "8MB 以下", "가로 1280px · 72dpi: 2026 학과 공지 · 형식·파일명·썸네일: 학과 수업자료(2023 졸업연구 13·14주차) · 용량: 2025 게시판 실측 기반 권장값": "宽 1280px · 72dpi：2026 系里公告 · 格式·文件名·缩略图：系里课程资料（2023 毕业研究第13·14周）· 文件大小：基于 2025 公告栏实测的建议值", "본문과 썸네일은 같은 비율, 헤더는 같은 폭": "正文和缩略图比例相同，页眉宽度相同", "아래 도식은 실제 픽셀 비율 그대로 그렸습니다.": "下图按实际像素比例绘制。", "본문 · A3 가로": "正文 · A3 横版", "√2, A3 판넬과 같은 비율": "√2，与 A3 展板比例相同", "판넬 레이아웃을 그대로 옮길 수 있다": "可以直接沿用展板排版", "썸네일도 같은 비율": "缩略图也是同样比例", "600 × 424 = 1 : 1.414, 목록용으로 작게": "600 × 424 = 1 : 1.414，缩小用于列表", "헤더는 폭만 같다": "页眉只是宽度相同", "같은 1280px 폭에 높이만 579px": "同样 1280px 宽，高度为 579px", "mm에서 px로, 숫자 환산": "从 mm 到 px 的换算", "A3 가로 대지를 그대로 내보내면 1191px. 폭을 1280px로 지정하면 107.5%로 확대돼 맞는다": "A3 横版画板直接导出是 1191px。把宽度设为 1280px，会放大到 107.5% 正好吻合", "420mm가 1280px": "420mm 即 1280px", "글자 pt와 화면 px가 거의 같다": "字号 pt 与屏幕 px 几乎相同", "웹은 dpi가 아니라 픽셀 수만 본다": "网页不看 dpi，只看像素数", "폰 0.3배": "手机 0.3 倍", "1280px가 약 390px로 줄어든다": "1280px 缩小到约 390px", "헤더는 템플릿에 글과 이미지만 바꾼다": "页眉只替换模板中的文字和图片", "대지 1191 × 539pt → 내보내기": "画板 1191 × 539pt → 导出", "_부제목": "_副标题", "색띠": "色带", "작품명 _부제 / 영문 이름": "作品名 _副标题 / 英文姓名", "개요 글": "概要文字", "Noto Sans CJK JP Regular 13pt, 행간 16.5pt, 자간 0, 양쪽 정렬": "Noto Sans CJK JP Regular 13pt，行距 16.5pt，字距 0，两端对齐", "메인 이미지": "主图", "회색 박스에 클리핑 마스크로 맞춘다": "用剪切蒙版放进灰色框", "반드시 Embed": "必须嵌入 (Embed)", "연결(Link)로 두면 다른 컴퓨터에서 깨진다": "保持链接 (Link) 状态，在别的电脑上会丢失", "본문 한 장 안에 이미지를 넣는 크기": "在一页正文中放图片的尺寸", "1280 × 905 · 안쪽 점선 = 여백 40px (사용 영역 1200 × 825)": "1280 × 905 · 内侧虚线 = 边距 40px（可用区域 1200 × 825）", "도면·설명 영역": "图纸·说明区域", "넣는 것": "放入内容", "크기 (px)": "尺寸 (px)", "16:9 렌더·영상 컷, 꽉 채움": "16:9 效果图·视频截图，铺满", "16:9 두 장 나란히 (간격 20)": "16:9 两张并排（间距 20）", "16:9 세 장 나란히 (간격 20)": "16:9 三张并排（间距 20）", "9:16 숏폼 컷": "9:16 竖屏短视频截图", "1:1 이미지": "1:1 图片", "16:9를 꽉 채우면 아래": "16:9 铺满时，下方剩余", "가 남는다. 제목·캡션 띠로 쓴다": "。可用作标题·图注条", "글자 크기, 폰에서는 0.3배로 줄어든다": "字号：在手机上缩小到 0.3 倍", "페이지 제목": "页面标题", "28pt 이상": "28pt 以上", "본문 설명은 이 크기": "正文说明用这个大小", "14pt 이상": "14pt 以上", "캡션 · 도면 표기": "图注 · 图纸标注", "11pt 이상": "11pt 以上", "A3 대지에서 1pt ≈ 화면 1.07px. 데스크톱에서는 거의 이 크기로 보인다": "在 A3 画板上 1pt ≈ 屏幕 1.07px。电脑上看到的几乎就是这个大小", "페이지 제목 28pt": "页面标题 28pt", "본문 설명 14pt는 폰에서 아주 작아진다": "正文说明 14pt 在手机上会变得很小", "본문 14pt → 폰에서 약 4.6px": "正文 14pt → 手机上约 4.6px", "내보내기, 일러스트 ‘웹용으로 저장’": "导出：Illustrator「存储为 Web 所用格式」", "대지 선택": "选择画板", "내보낼 페이지 대지를 클릭": "点击要导出的页面画板", "파일 › 내보내기 › 웹용으로 저장(레거시)": "文件 › 导出 › 存储为 Web 所用格式（旧版）", "형식 JPEG, 품질 Maximum": "格式 JPEG，品质 最佳 (Maximum)", "폭 1280px": "宽度 1280px", "연결고리 켜고 폭 1280, ‘대지에 맞게 자르기’ 체크": "打开锁链，宽度 1280，勾选「剪切到画板」", "용량 보고 저장": "确认大小后存储", "왼쪽 아래 용량이 1MB 이하인지": "看左下角的大小是否在 1MB 以下", "단축키": "快捷键", "주의": "注意", "‘화면용으로 내보내기’를 1x 그대로 쓰면": "如果用「导出为多种屏幕所用格式」直接按 1x 导出，会得到", "로 나온다. 어느 방법이든 마지막에 파일 크기를 확인한다": "。无论用哪种方法，最后都要确认文件尺寸", "썸네일, 포토샵 600 × 424 흑백": "缩略图：Photoshop 600 × 424 黑白", "홍길동.jpg · 600 × 424": "洪吉童.jpg · 600 × 424", "대표 렌더": "代表效果图", "가장 강한 한 장": "最有力的一张", "자르기 600 × 424": "裁剪 600 × 424", "자르기 도구에 크기 입력": "在裁剪工具中输入尺寸", "흑백": "黑白", "이미지 › 조정 › 흑백": "图像 › 调整 › 黑白", "JPG로 저장": "存储为 JPG", "할 것": "要做的", "피사체를 가운데 80% 안에. 공간이 한눈에 읽히는 컷": "主体放在中间 80% 以内。选一眼就能看懂空间的画面", "하지 말 것": "不要做的", "글자·로고 넣기. 마우스를 올리면 작품명이 위에 덮인다": "放入文字·标志。鼠标移上去时作品名会覆盖在上面", "용량, 장당 1MB · 한 사람 8MB 이하": "文件大小：每张 1MB · 每人 8MB 以下", "2025 졸업작품 게시물 7건 · 1인 합계 (MB)": "2025 毕业作品帖子 7 篇 · 每人合计 (MB)", "상한 8MB": "上限 8MB", "학생 1": "学生 1", "학생 2": "学生 2", "학생 3": "学生 3", "학생 4": "学生 4", "학생 5": "学生 5", "학생 6": "学生 6", "학생 7": "学生 7", "장당 실측: 대부분 300~650KB (최소 210KB, 최대 960KB)": "每张实测：大多 300~650KB（最小 210KB，最大 960KB）", "1MB가 넘을 때, 이 순서로": "超过 1MB 时，按这个顺序检查", "폭이 1280px인가": "宽度是 1280px 吗", "대부분 4K 렌더를 그대로 내보낸 경우": "大多是把 4K 效果图直接导出了", "품질 한 단계 내리기": "品质降低一档", "Maximum → Very High → High, 그 아래는 쓰지 않는다": "最佳 → 很高 → 高，不要再往下", "PNG·CMYK가 아닌가": "是不是 PNG·CMYK", "같은 장도 PNG는 3~5배 무겁다": "同一张图，PNG 要大 3~5 倍", "렌더 노이즈 정리": "清理渲染噪点", "어두운 노이즈 렌더는 디노이즈 후 다시 배치": "偏暗、噪点多的效果图先降噪再排版", "페이지 구성, 01부터 08까지": "页面构成：从 01 到 08", "02~08은 1280 × 905. 본문을 더 쓰면 09, 10으로 이어 붙인다. 04 과정과 08 영상은 빼지 않는다.": "02~08 为 1280 × 905。正文再多就接着做 09、10。04 过程和 08 视频不能省略。", "작품명 · 개요 · 메인 이미지": "作品名 · 概要 · 主图", "이슈 · 문제 · 해법": "议题 · 问题 · 对策", "대지 분석": "场地分析", "컨셉 · 형태": "概念 · 形态", "다이어그램": "图解", "필수": "必须", "과정: 스케치 → 다이어그램 → 모형": "过程：草图 → 图解 → 模型", "평면도 +": "平面图 +", "동선 다이어그램": "动线图解", "단면 · 입면": "剖面 · 立面", "재료 · 디테일": "材料 · 细部", "공간 렌더": "空间效果图", "(영상 시퀀스 순서)": "（按视频镜头顺序）", "영상 대표 컷": "视频代表画面", "+ 유튜브 QR": "+ YouTube 二维码", "600 × 424 흑백": "600 × 424 黑白", "제출, 폴더 하나를 ZIP으로": "提交：把一个文件夹压成 ZIP", "20221234_홍길동.zip": "20221234_洪吉童.zip", "홍길동/": "洪吉童/", "폴더명 = 본인 이름": "文件夹名 = 本人姓名", "1280 × 579 헤더": "1280 × 579 页眉", "1280 × 905 본문": "1280 × 905 正文", "홍길동.jpg": "洪吉童.jpg", "600 × 424 썸네일 흑백": "600 × 424 缩略图 黑白", "작품정보.txt": "작품정보.txt", "작품명 / 부제 / 영문 이름 / 유튜브 주소": "作品名 / 副标题 / 英文姓名 / YouTube 链接", "폴더 정리": "整理文件夹", "이름 폴더에 01~08, 바깥에 썸네일과 작품정보": "姓名文件夹里放 01~08，外面放缩略图和作品信息", "ZIP 압축": "ZIP 压缩", "학번_이름.zip, 8MB 이하인지 확인": "学号_姓名.zip，确认在 8MB 以下", "크기·용량 확인": "确认尺寸·大小", "로 1280 × 579 · 1280 × 905 · 600 × 424, 장당 1MB": " 查看 1280 × 579 · 1280 × 905 · 600 × 424，每张 1MB", "LMS 과제방 업로드": "上传到 LMS 作业区", "원본 .ai는 내지 않고 본인이 보관": "原始 .ai 文件不提交，自己保管", "자주 하는 실수 다섯 가지": "五个常见错误", "실수": "错误", "왜 생기나": "原因", "고치기": "改正方法", "폭이 1191·1200px": "宽度是 1191·1200px", "1x로 그대로, 또는 작년 기준(1200)으로 내보냄": "直接按 1x，或按去年标准（1200）导出", "폭 1280px로 다시 저장": "按宽度 1280px 重新存储", "색이 탁하다": "颜色发灰", "인쇄 판넬 파일(CMYK) 그대로 저장": "直接用印刷展板文件（CMYK）存储", "RGB로 바꾼 뒤 저장": "转为 RGB 后再存储", "이미지가 깨진다": "图片丢失", "메인 이미지가 연결(Link) 상태": "主图处于链接 (Link) 状态", "포함(Embed)으로 바꿈": "改为嵌入 (Embed)", "썸네일 크기·색 틀림": "缩略图尺寸·颜色不对", "2025 게시판에도 693 × 490, 720 × 480, 컬러가 섞여 있음": "2025 公告栏里也混有 693 × 490、720 × 480 和彩色图", "600 × 424 흑백으로 다시": "重新做成 600 × 424 黑白", "헤더가 제각각": "页眉各不相同", "템플릿 칸·글꼴을 옮기거나 바꿈": "移动或更改了模板的框位·字体", "글과 이미지만 교체": "只替换文字和图片", "제출 전 셀프 체크 10": "提交前自查 10 项", "체크한 항목은 이 브라우저에 남습니다. 아래 버튼으로 검사 도구를 열면 실제 파일을 바로 검사하고 고칠 수 있습니다.": "勾选的项目会保存在这个浏览器里。点击下方按钮打开检查工具，可以马上检查并修正实际文件。", "체크 지우기": "清除勾选", "01.jpg가 1280 × 579인가": "01.jpg 是 1280 × 579 吗", "02~08이 1280 × 905인가": "02~08 是 1280 × 905 吗", "썸네일이 600 × 424, 흑백, 글자 없음인가": "缩略图是 600 × 424、黑白、无文字吗", "전부 JPG, RGB인가": "全部是 JPG、RGB 吗", "장당 1MB, ZIP 8MB 이하인가": "每张 1MB、ZIP 8MB 以下吗", "폴더명 본인 이름, 파일명 01~08인가": "文件夹名是本人姓名、文件名是 01~08 吗", "헤더 레이아웃을 바꾸지 않았나": "没有改动页眉版式吗", "메인 이미지가 Embed인가": "主图是嵌入 (Embed) 的吗", "본문 14pt, 캡션 11pt 이상인가": "正文 14pt、图注 11pt 以上吗", "작품정보.txt를 넣었나": "放了 작품정보.txt（作品信息） 吗", "크기·용량 확인: 파일 선택 후 Cmd + I (윈도우: 속성 › 자세히)": "确认尺寸·大小：选中文件后按 Cmd + I（Windows：属性 › 详细信息）", "제출 파일 검사": "提交文件检查", "01~08.jpg, 썸네일, 작품정보.txt를 여기에 끌어다 놓거나 선택하세요. 파일은 이 브라우저 안에서만 읽고 어디에도 올라가지 않습니다.": "把 01~08.jpg、缩略图、작품정보.txt（作品信息） 拖到这里或点击选择。文件只在本浏览器内读取，不会上传到任何地方。", "파일 선택": "选择文件", "폴더 선택": "选择文件夹", "결과 지우기": "清除结果", "역할": "用途", "판정": "结果", "흑백은 색상 샘플링으로, RGB·CMYK는 JPG 헤더로 판별합니다. 헤더 레이아웃·Embed·글자 크기는 눈으로 확인하세요.": "黑白通过颜色取样判断，RGB·CMYK 通过 JPG 文件头判断。页眉版式·嵌入·字号请自己目视确认。", "최종 제출, 이 세 가지 파일": "最终提交：这三种文件", "A3 가로, 7장 기준": "A3 横版，以 7 张为准", "공통": "通用", "JPG · RGB · 72dpi · 장당 1MB 이하 · 일러스트 ‘웹용으로 저장’ 폭 1280px, 품질 Maximum": "JPG · RGB · 72dpi · 每张 1MB 以下 · Illustrator「存储为 Web 所用格式」宽度 1280px，品质 最佳", "기억할": "要记住的", "세 가지": "三件事", "학과 일괄 업로드 양식에 맞추는 기준": "符合系里批量上传格式的标准", "헤더·본문 가로 폭, 72dpi": "页眉·正文宽度，72dpi", "RGB, 웹용으로 저장": "RGB，存储为 Web 所用格式", "Space Lab · 웹 포트폴리오 규격": "Space Lab · 网页作品集规格", "호서대학교 실내디자인학과 · 2026학년도 2학기 졸업연구 10–11주차 강의 35–53p": "湖西大学 室内设计系 · 2026学年第2学期 毕业研究 第10–11周 讲义 35–53页", "헤더 1280 × 579 · 본문 1280 × 905 · 썸네일 600 × 424": "页眉 1280 × 579 · 正文 1280 × 905 · 缩略图 600 × 424", "@주요 섹션": "主要栏目", "@상세 화면 예시: 01 헤더 아래로 본문 이미지가 간격 없이 이어진다": "详情页示例：01 页眉下方，正文图片无间隔地连续排列", "@배경 톤": "背景色调", "@본문 1280×905 안에 썸네일 600×424가 같은 비율로 들어가고, 헤더 1280×579는 폭만 같다": "正文 1280×905 内以相同比例放入缩略图 600×424，页眉 1280×579 只有宽度相同", "@헤더 템플릿 구조": "页眉模板结构", "@본문 배치 예시: 16:9 세 장과 도면 영역": "正文排版示例：16:9 三张与图纸区域", "@대표 렌더를 600×424로 자르고 흑백으로 바꿔 이름.jpg로 저장하는 과정": "把代表效果图裁成 600×424、转为黑白、存为 姓名.jpg 的过程", "@2025 졸업작품 1인 합계 용량: 학생 1부터 7까지 5.9, 4.0, 4.7, 3.1, 3.1, 4.2, 2.4MB, 상한 8MB": "2025 毕业作品每人合计大小：学生 1 至 7 分别为 5.9、4.0、4.7、3.1、3.1、4.2、2.4MB，上限 8MB", "@제출 폴더 구조": "提交文件夹结构", "@언어": "语言", "포함": "已包含", "열 수 없는 파일": "无法打开的文件", "JPG 아님": "不是 JPG", "파일명을 01~08 또는 본인 이름으로": "文件名请用 01~08 或本人姓名", "1MB 초과": "超过 1MB", "CMYK → RGB로": "CMYK → 请改为 RGB", "흑백 아님": "不是黑白", "통과": "通过", "확인 필요": "需确认", "01~08 모두 있음": "01~08 齐全", "썸네일 있음": "有缩略图", "썸네일 없음": "缺少缩略图", "작품정보.txt 있음": "有 작품정보.txt（作品信息）", "작품정보.txt 없음": "缺少 작품정보.txt（作品信息）", "자료": "资料", "샘플·폰트 받기": "下载样本·字体", "샘플 일러스트와 폰트 받기": "下载样本 Illustrator 文件和字体", "헤더는 이 샘플 템플릿에 글과 이미지만 바꿔서 만듭니다. 템플릿 글꼴이 없으면 일러스트에서 ‘누락된 글꼴’로 뜨니 폰트를 먼저 설치하세요.": "页眉用这个样本模板制作，只替换文字和图片。没有模板字体时 Illustrator 会提示「缺失字体」，请先安装字体。", "샘플 일러스트": "样本 Illustrator 文件", "헤더 템플릿 · Illustrator": "页眉模板 · Illustrator", "10.4MB · Google Drive에서 받기": "10.4MB · 从 Google Drive 下载", "샘플 일러스트 받기": "下载样本文件", "Drive에서 열기": "在 Drive 中打开", "폰트 Noto Sans CJK JP": "字体 Noto Sans CJK JP", "Regular · Bold, 설치 방법(한·中) 포함": "Regular · Bold，含安装方法（韩·中）", "27.9MB · SIL OFL 1.1 무료 글꼴": "27.9MB · SIL OFL 1.1 免费字体", "폰트 받기": "下载字体", "폰트 설치": "安装字体", "Mac: 파일 더블클릭 → ‘서체 설치’ · Windows: 오른쪽 클릭 → ‘모든 사용자용으로 설치’": "Mac：双击文件 →「安装字体」· Windows：右键 →「为所有用户安装」", "일러스트 다시 열기": "重新打开 Illustrator", "완전히 종료했다가 다시 열면 글꼴 목록에 나타난다": "完全退出后重新打开，字体就会出现在列表中", "샘플 열기": "打开样本文件", "‘누락된 글꼴’ 창이 뜨지 않으면 성공": "没有弹出「缺失字体」窗口就成功了", "Google Fonts의 ‘Noto Sans JP’는 글꼴 이름이 달라 템플릿에서 누락으로 뜹니다. 꼭 이 파일을 쓰세요.": "Google Fonts 上的「Noto Sans JP」字体名称不同，在模板中会显示为缺失。请务必使用这个文件。", "제출 규격 (확정)": "提交规格（确定版）", "일러스트 대지": "Illustrator 画板", "내보내기 결과": "导出结果", "A3 가로": "A3 横版", "내보내기 방법": "导出方法", "파일 › 내보내기 › 웹용으로 저장": "文件 › 导出 › 存储为 Web 所用格式", "JPEG · 품질 최대 · ‘대지에 맞게 자르기’ 체크 ·": "JPEG · 品质最佳 · 勾选「剪切到画板」·", "입력": "输入", "JPG · RGB": "JPG · RGB", "장당 1MB 이하 · 전체 8MB 이하": "每张 1MB 以下 · 合计 8MB 以下", "확인": "确认", "폭에 1280을 넣었을 때 높이가": "宽度输入 1280 时，高度显示为", "로 나오면 맞습니다.": "即为正确。", "가로 1280px: 2026 학과 공지 · 대지 크기: 2026 web portfolio_sample.ai 기준 · 형식·파일명·썸네일: 학과 수업자료(2023 졸업연구 13·14주차) · 용량: 2025 게시판 실측 기반 권장값": "宽 1280px：2026 系里公告 · 画板尺寸：以 2026 web portfolio_sample.ai 为准 · 格式·文件名·缩略图：系里课程资料（2023 毕业研究第13·14周）· 文件大小：基于 2025 公告栏实测的建议值", "01.jpg · 대지 420 × 190mm": "01.jpg · 画板 420 × 190mm", "02~08.jpg · 대지 420 × 297mm": "02~08.jpg · 画板 420 × 297mm", "대지 420 × 190mm → 내보내기": "画板 420 × 190mm → 导出", "JPEG · 품질 최대": "JPEG · 品质最佳", "형식 JPEG, 품질 최대(Maximum)": "格式 JPEG，品质 最佳 (Maximum)", "연결고리 켜고 폭에 1280 입력, ‘대지에 맞게 자르기’ 체크": "打开锁链，宽度输入 1280，勾选「剪切到画板」", "높이·용량 확인 후 저장": "确认高度·大小后存储", "높이 579(헤더) · 905(본문), 왼쪽 아래 용량 1MB 이하": "高度 579（页眉）· 905（正文），左下角大小 1MB 以下", "대지 420 × 190mm · 작품명 · 개요 · 메인 이미지": "画板 420 × 190mm · 作品名 · 概要 · 主图", "대지 420 × 297mm (A3 가로) · 7장": "画板 420 × 297mm（A3 横版）· 7 张", "JPG · RGB · 장당 1MB 이하 · 전체 8MB 이하 · 웹용으로 저장, 폭 1280px, 품질 최대": "JPG · RGB · 每张 1MB 以下 · 合计 8MB 以下 · 存储为 Web 所用格式，宽度 1280px，品质最佳", "통과가 나와도 마지막에 실제 파일명이 정확히 01.jpg~08.jpg, 작품정보.txt인지 직접 확인하세요. (1.jpg · 01.jpeg · 01.JPG · 메모.txt ✗)": "即使显示「通过」，最后也请亲自确认实际文件名完全是 01.jpg~08.jpg 和 작품정보.txt（文件名请用韩文原样）。（1.jpg · 01.jpeg · 01.JPG · 备忘.txt ✗）", "파일명이 정확히 01.jpg~08.jpg인가 (1.jpg · 01.jpeg ✗), 폴더명은 본인 이름인가": "文件名是否完全为 01.jpg~08.jpg（1.jpg · 01.jpeg ✗），文件夹名是否为本人姓名", "파일명이 정확히 작품정보.txt인가": "文件名是否完全为 작품정보.txt（作品信息）"};
+  var LANG='ko';
+  try{var q=new URLSearchParams(location.search).get('lang');LANG=q==='zh'||q==='ko'?q:(localStorage.getItem('spacelab-lang')||'ko')}catch(_){}
+  if(LANG!=='zh')LANG='ko';
+  function t(k){return LANG==='zh'&&ZH[k]!=null?ZH[k]:k}
+  function L2(ko,zh){return LANG==='zh'?zh:ko}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, body=document.body;
+
+  /* hero letters */
+  var en=document.querySelector('.title .en');
+  'Space Lab'.split('').forEach(function(c,i){var s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');s.textContent=c===' '?' ':c;en.appendChild(s)});
+
+  /* top bar + progress */
+  var top=document.getElementById('top'),pl=document.getElementById('pline');
+  function onScroll(){top.classList.toggle('solid',scrollY>40);var h=document.documentElement.scrollHeight-innerHeight;pl.style.width=(h>0?scrollY/h*100:0)+'%'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* nav highlight */
+  var navs={};document.querySelectorAll('.nav a').forEach(function(a){navs[a.getAttribute('href').slice(1)]=a});
+  var groups={structure:'structure',deliverables:'structure',spec:'spec',ratio:'spec','header-template':'spec',downloads:'downloads','body-layout':'spec','type-size':'spec',export:'export',thumbnail:'export','file-size':'export',pages:'export',submit:'submit',mistakes:'submit',check:'check',final:'check'};
+  if('IntersectionObserver' in window){
+    var nio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var g=groups[e.target.id];Object.keys(navs).forEach(function(k){navs[k].classList.toggle('on',k===g)})})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('section.block').forEach(function(s){nio.observe(s)});
+  }
+
+  /* tones */
+  var tbtn=[].slice.call(document.querySelectorAll('.tones button')),tones=['gray','pink','sage'],ti=0,timer;
+  function setTone(t){ti=tones.indexOf(t);body.dataset.tone=t;tbtn.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tone===t)});var m=document.querySelector('meta[name=theme-color]');m.content=getComputedStyle(body).getPropertyValue('--bg').trim()}
+  function auto(){clearInterval(timer);if(!reduce)timer=setInterval(function(){setTone(tones[(ti+1)%3])},7000)}
+  tbtn.forEach(function(b){b.addEventListener('click',function(){setTone(b.dataset.tone);auto()})});auto();
+
+  /* halftone dot field */
+  var cv=document.getElementById('dots'),cx=cv.getContext('2d'),W,H,dpr,t0=performance.now();
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}
+  size();addEventListener('resize',size);
+  function nz(x,y,t){return Math.sin(x*.9+t*.35)*Math.cos(y*1.1-t*.27)+Math.sin((x+y)*.55+t*.18)}
+  function draw(now){
+    var t=reduce?0:(now-t0)/1000,step=16*dpr,rgb=getComputedStyle(body).getPropertyValue('--dot');
+    cx.clearRect(0,0,W,H);cx.fillStyle='rgba('+rgb+',.10)';
+    for(var y=step/2;y<H;y+=step)for(var x=step/2;x<W;x+=step){
+      var fx=x/W,fy=y/H,v=(nz(fx*4,fy*4,t)+2)/4,bias=Math.pow(Math.max(0,fx*.6+fy*.7-.4),1.2),r=step*.5*Math.min(1,v*bias*1.2);
+      if(r<.5*dpr)continue;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill();
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  /* drifting serif letters */
+  var fl=document.getElementById('float');
+  var L=[['S',-4,8,44,.10],['p',64,34,28,.22],['a',8,70,32,.16],['c',70,110,36,.28],['e',4,150,38,.12],['L',60,190,42,.24],['a',14,232,30,.18],['b',66,270,38,.30]];
+  var els=L.map(function(a,i){var e=document.createElement('span');e.textContent=a[0];e.style.left=a[1]+'vw';e.style.top=a[2]+'vh';e.style.fontSize=a[3]+'vw';fl.appendChild(e);return {e:e,sp:a[4],i:i}});
+  function drift(now){var t=(now||0)/1000,sy=scrollY;els.forEach(function(o){var dy=-sy*o.sp,w=reduce?0:Math.sin(t*.25+o.i)*10,r=reduce?0:Math.sin(t*.18+o.i*1.7)*3;o.e.style.transform='translate3d(0,'+(dy+w)+'px,0) rotate('+r+'deg)'});if(!reduce)requestAnimationFrame(drift)}
+  requestAnimationFrame(drift);if(reduce)addEventListener('scroll',function(){drift(0)},{passive:true});
+
+  /* marquee */
+  var track=document.getElementById('track');track.innerHTML+=track.innerHTML;track.innerHTML+=track.innerHTML;
+  var mx=0,lastY=scrollY,lastT=performance.now();
+  function mq(now){var dt=Math.min(64,now-lastT);lastT=now;var v=Math.abs(scrollY-lastY);lastY=scrollY;mx-=dt*.04+v*.5;var half=track.scrollWidth/2;if(-mx>half)mx+=half;track.style.transform='translate3d('+mx+'px,0,0)';requestAnimationFrame(mq)}
+  if(!reduce)requestAnimationFrame(mq);
+
+  /* chart */
+  function buildChart(){
+  var data=[5.9,4.0,4.7,3.1,3.1,4.2,2.4],max=8,svg=document.getElementById('chart');
+  var Lp=30,R=8,T=20,B=34,Wd=460,Hd=260,ph=Hd-T-B,pw=Wd-Lp-R,out='';
+  function yy(v){return T+ph-(v/max)*ph}
+  [0,2,4,6,8].forEach(function(t){out+='<line x1="'+Lp+'" x2="'+(Wd-R)+'" y1="'+yy(t)+'" y2="'+yy(t)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(Lp-8)+'" y="'+(yy(t)+4)+'" text-anchor="end">'+t+'</text>'});
+  out+='<line x1="'+Lp+'" x2="'+(Wd-R)+'" y1="'+yy(8)+'" y2="'+yy(8)+'" stroke="#d4373c" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(Wd-R)+'" y="'+(yy(8)-6)+'" text-anchor="end" style="fill:#d4373c">'+t('상한 8MB')+'</text>';
+  var slot=pw/data.length,bw=slot*.5;
+  data.forEach(function(v,i){var x=Lp+slot*i+(slot-bw)/2;out+='<rect class="barr" style="transition-delay:'+(i*.08)+'s" x="'+x+'" y="'+yy(v)+'" width="'+bw+'" height="'+(yy(0)-yy(v))+'"/><text class="vl" x="'+(x+bw/2)+'" y="'+(yy(v)-7)+'" text-anchor="middle">'+v.toFixed(1)+'</text><text x="'+(x+bw/2)+'" y="'+(Hd-12)+'" text-anchor="middle">'+t('학생 '+(i+1))+'</text>'});
+  svg.innerHTML=out;svg.style.color='var(--ink)';
+  }
+  buildChart();
+
+  /* count up */
+  function countUp(el){var to=+el.dataset.to;if(reduce||to<5){el.textContent=to;return}var s=performance.now(),d=1300;(function f(n){var p=Math.min(1,(n-s)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(s)}
+
+  /* thumbnail demo */
+  var ts=document.getElementById('tstage'),tl=[].slice.call(document.querySelectorAll('#tsteps li')),tsTimer=null,tsI=1;
+  function tsSet(i){ts.dataset.s=i;tl.forEach(function(l,k){l.classList.toggle('on',k===i-1)})}
+  function tsPlay(){if(tsTimer||reduce){if(reduce)tsSet(4);return}tsTimer=setInterval(function(){tsI=tsI%4+1;tsSet(tsI)},1700)}
+  tl.forEach(function(l,k){l.style.cursor='pointer';l.addEventListener('click',function(){clearInterval(tsTimer);tsTimer=null;tsI=k+1;tsSet(tsI)})});
+
+  /* gallery auto-hover hint */
+  var works=[].slice.call(document.querySelectorAll('#gallery .work')),gi=0,gTimer=null,gHover=false;
+  document.getElementById('gallery').addEventListener('mouseenter',function(){gHover=true;works.forEach(function(w){w.classList.remove('auto')})});
+  document.getElementById('gallery').addEventListener('mouseleave',function(){gHover=false});
+  function gPlay(){if(gTimer||reduce)return;gTimer=setInterval(function(){if(gHover)return;works.forEach(function(w){w.classList.remove('auto')});works[gi%works.length].classList.add('auto');gi+=4},1600)}
+
+  /* reveal */
+  var statement=document.getElementById('statement');
+  function onIn(el){
+    el.classList.add('in');
+    if(el===statement){el.querySelectorAll('.ln').forEach(function(l,i){setTimeout(function(){l.classList.add('in')},i*260)})}
+    if(el.classList.contains('stat')){var c=el.querySelectorAll('.count');c.forEach(countUp)}
+    if(el.id==='tstage')tsPlay();
+    if(el.querySelector&&el.querySelector('#gallery'))gPlay();
+    if(el.id==='detail-wrap')0;
+  }
+  var targets=[].slice.call(document.querySelectorAll('.rv,#statement,#ratioFig,#tree,#chartBox,#detail'));
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;if(e.target.id==='detail')e.target.classList.add('play');onIn(e.target);io.unobserve(e.target)})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(t){io.observe(t)});
+  }else{targets.forEach(onIn);document.querySelectorAll('.statement .ln').forEach(function(l){l.classList.add('in')})}
+
+  /* checklist */
+  var KEY='spacelab-selfcheck-v1',boxes=[].slice.call(document.querySelectorAll('#checklist input'));
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}}
+  function save(st){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}}
+  var st=load();
+  function render(){var n=boxes.filter(function(b){return b.checked}).length;document.getElementById('pbar').style.width=(n*10)+'%';document.getElementById('pcount').textContent=n+' / 10'}
+  boxes.forEach(function(b){b.checked=!!st[b.id];b.addEventListener('change',function(){st[b.id]=b.checked;save(st);render()})});
+  document.getElementById('resetChecks').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});st={};save(st);render()});
+  render();
+
+  /* file checker */
+  var MB=1000*1000,files=[],drop=document.getElementById('drop'),tbody=document.querySelector('#results tbody');
+  function chip(cls,x){return '<span class="chip '+cls+'">'+t(x)+'</span>'}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function kb(n){return n>=MB?(n/MB).toFixed(2)+'MB':Math.round(n/1000)+'KB'}
+  function bn(name){var b=name.split('/').pop();try{b=b.normalize('NFC')}catch(_){}return b}
+  function pad2(k){return ('0'+k).slice(-2)}
+  function role(name,w,h){var base=bn(name).toLowerCase();if(/\.txt$/.test(base))return 'info';var m=base.match(/^(\d{1,2})\.(jpe?g|png)$/);if(m){var k=parseInt(m[1],10);if(k===1)return 'header';if(k>=2)return 'body'}if(w===600&&h===424)return 'thumb';if(w&&h&&w<1000)return 'thumb';return 'unknown'}
+  function wantName(r){var b=bn(r.name);if(r.role==='info')return '작품정보.txt';if(r.role==='header')return '01.jpg';if(r.role==='body'){var m=b.match(/^(\d{1,2})\./);return m?pad2(parseInt(m[1],10))+'.jpg':null}return null}
+  function exactName(r){var b=bn(r.name),w=wantName(r);if(w)return b===w;if(r.role==='thumb')return /\.jpg$/.test(b)&&!/^\d+\./.test(b);return false}
+  function jpegComponents(buf){var d=new Uint8Array(buf),i=2;if(d[0]!==0xFF||d[1]!==0xD8)return null;while(i<d.length-9){if(d[i]!==0xFF){i++;continue}var mk=d[i+1];if(mk>=0xC0&&mk<=0xCF&&mk!==0xC4&&mk!==0xC8&&mk!==0xCC)return d[i+9];var len=(d[i+2]<<8)|d[i+3];i+=2+len}return null}
+  function isGray(img){try{var c=document.createElement('canvas');c.width=80;c.height=57;var x=c.getContext('2d');x.drawImage(img,0,0,80,57);var p=x.getImageData(0,0,80,57).data,bad=0,tot=p.length/4;for(var i=0;i<p.length;i+=4){var r=p[i],g=p[i+1],b=p[i+2];if(Math.max(Math.abs(r-g),Math.abs(g-b),Math.abs(r-b))>14)bad++}return bad/tot<.02}catch(_){return null}}
+  function analyze(f){return new Promise(function(res){var name=f.webkitRelativePath||f.name,r={name:name,size:f.size};if(/\.txt$/i.test(f.name)){r.role='info';return res(r)}if(!/^image\//.test(f.type)&&!/\.(jpe?g|png)$/i.test(f.name)){r.role='skip';return res(r)}var fr=new FileReader();fr.onload=function(){r.comp=/\.jpe?g$/i.test(f.name)||f.type==='image/jpeg'?jpegComponents(fr.result):null;var url=URL.createObjectURL(f),img=new Image();img.onload=function(){r.w=img.naturalWidth;r.h=img.naturalHeight;r.role=role(name,r.w,r.h);if(r.role==='thumb')r.gray=isGray(img);URL.revokeObjectURL(url);res(r)};img.onerror=function(){r.role='unknown';r.err=true;URL.revokeObjectURL(url);res(r)};img.src=url};fr.onerror=function(){r.role='unknown';r.err=true;res(r)};fr.readAsArrayBuffer(f.slice(0,Math.min(f.size,262144)))})}
+  var ROLE={header:'헤더',body:'본문',thumb:'썸네일',info:'작품정보',unknown:'확인 필요'},EXPECT={header:[1280,579],body:[1280,905],thumb:[600,424]};
+  function verdict(r){var out=[],ok=true,w=wantName(r);
+    if(r.role==='info')return exactName(r)?chip('ok','포함'):chip('bad',L2('파일명 → 작품정보.txt','文件名应为 작품정보.txt'));
+    if(r.err)return chip('bad','열 수 없는 파일');
+    if(!/\.jpe?g$/i.test(r.name)){out.push(chip('bad','JPG 아님'));ok=false}
+    if(w&&!exactName(r)){out.push(chip('bad',L2('파일명 → '+w,'文件名应为 '+w)));ok=false}
+    if(r.role==='thumb'&&/\.jpe?g$/i.test(r.name)&&!/\.jpg$/.test(bn(r.name))){out.push(chip('bad',L2('확장자 → .jpg','扩展名应为 .jpg')));ok=false}
+    var e=EXPECT[r.role];if(e){if(r.w!==e[0]||r.h!==e[1]){out.push(chip('bad',L2(e[0]+' × '+e[1]+'이어야 함','应为 '+e[0]+' × '+e[1])));ok=false}}else{out.push(chip('warn','파일명을 01~08 또는 본인 이름으로'));ok=false}
+    if(r.size>MB){out.push(chip('bad','1MB 초과'));ok=false}if(r.comp===4){out.push(chip('bad','CMYK → RGB로'));ok=false}if(r.role==='thumb'&&r.gray===false){out.push(chip('bad','흑백 아님'));ok=false}
+    if(ok)out.unshift(chip('ok','통과'));return out.join('')}
+  function renderResults(){var list=files.filter(function(r){return r.role!=='skip'});document.getElementById('checkerOut').hidden=!list.length;list.sort(function(a,b){return a.name.localeCompare(b.name,'ko',{numeric:true})});tbody.innerHTML=list.map(function(r){return '<tr><td class="f">'+esc(r.name)+'</td><td>'+t(ROLE[r.role]||'')+'</td><td class="num">'+(r.w?r.w+' × '+r.h:'—')+'</td><td class="num">'+kb(r.size)+'</td><td>'+verdict(r)+'</td></tr>'}).join('');var total=list.reduce(function(s,r){return s+r.size},0),have={};list.forEach(function(r){var b=bn(r.name).match(/^(\d{2})\.jpg$/);if(b)have[parseInt(b[1],10)]=1});var miss=[];for(var i=1;i<=8;i++)if(!have[i])miss.push(('0'+i).slice(-2)+'.jpg');var hasThumb=list.some(function(r){return r.role==='thumb'}),hasInfo=list.some(function(r){return r.role==='info'&&exactName(r)}),s=[];s.push(chip('',L2(list.length+'개 파일',list.length+' 个文件')));s.push(total>8*MB?chip('bad',L2('합계 '+kb(total)+' · 8MB 초과','合计 '+kb(total)+' · 超过 8MB')):chip('ok',L2('합계 '+kb(total)+' · 8MB 이하','合计 '+kb(total)+' · 8MB 以下')));s.push(miss.length?chip('bad',L2('정확한 파일명 없음: ','缺少（文件名须完全一致）：')+miss.join(', ')):chip('ok','01~08 모두 있음'));s.push(hasThumb?chip('ok','썸네일 있음'):chip('bad','썸네일 없음'));s.push(hasInfo?chip('ok','작품정보.txt 있음'):chip('bad','작품정보.txt 없음'));document.getElementById('summary').innerHTML=s.join('')}
+  function addFiles(fl){var arr=[].slice.call(fl).filter(function(f){return !/^\./.test(f.name)});Promise.all(arr.map(analyze)).then(function(rs){rs.forEach(function(r){files=files.filter(function(o){return o.name!==r.name});files.push(r)});renderResults()})}
+  document.getElementById('fileInput').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+  document.getElementById('dirInput').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+  document.getElementById('clearFiles').addEventListener('click',function(){files=[];renderResults()});
+  ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)addFiles(e.dataTransfer.files)});
+
+  /* language */
+  var orig=new WeakMap(),SKIP='script,style,#chart,#summary,#results tbody,.title .en';
+  var META={ko:{title:document.title,desc:document.querySelector('meta[name=description]').content},zh:{title:'SPACE LAB 网页作品集规格',desc:'2026学年第2学期 毕业研究 · 湖西大学 室内设计系 SPACE LAB 网页作品集规格：页眉 1280×579，正文 1280×905，缩略图 600×424，每张 1MB。'}};
+  function applyLang(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;return p&&!p.closest(SKIP)?1:2}}),n;
+    while(n=w.nextNode()){var o=orig.get(n);if(o==null){if(!/[가-힣]/.test(n.nodeValue))continue;o=n.nodeValue;orig.set(n,o)}
+      var k=o.trim(),m=o.match(/^\s*/)[0],e=o.match(/\s*$/)[0];var z=ZH[k];if(LANG==='zh'&&z!=null&&/^[。，、：；）]/.test(z))m='';n.nodeValue=(LANG==='zh'&&z!=null)?m+z+e:o}
+    document.querySelectorAll('[aria-label]').forEach(function(el){var o=el.getAttribute('data-ko-aria');if(o==null){o=el.getAttribute('aria-label');if(!/[가-힣]/.test(o))return;el.setAttribute('data-ko-aria',o)}var z=ZH['@'+o];el.setAttribute('aria-label',LANG==='zh'&&z?z:o)});
+    document.documentElement.lang=LANG==='zh'?'zh-CN':'ko';body.dataset.lang=LANG;
+    document.title=META[LANG].title;document.querySelector('meta[name=description]').content=META[LANG].desc;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
+    buildChart();renderResults();
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
+    if(LANG===b.dataset.lang)return;LANG=b.dataset.lang;try{localStorage.setItem('spacelab-lang',LANG)}catch(_){}
+    try{var u=new URL(location.href);if(LANG==='zh')u.searchParams.set('lang','zh');else u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(_){}
+    applyLang()})});
+  applyLang();
+})();
+</script>
+</body>
+</html>
