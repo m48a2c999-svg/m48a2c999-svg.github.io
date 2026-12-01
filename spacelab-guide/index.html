@@ -1162,6 +1162,7 @@ const ZH = {
 "01~08.jpg·썸네일 검사 → 학번_이름.zip": "检查 01~08.jpg · 缩略图 → 学号_姓名.zip",
 "PDF를 올리면 내 웹사이트로 → GitHub": "上传 PDF 生成我的网站 → GitHub",
 "규격표 · 샘플 일러스트 · 폰트 받기": "规格表 · 样本 Illustrator 文件 · 下载字体",
+"zip의 작품정보.txt에는 「성, 이름」 형식으로 고쳐 씁니다": "zip 里的 작품정보.txt 会改写成「姓, 名」格式",
 "호서대학교 실내디자인학과 · 졸업연구": "湖西大学 室内设计系 · 毕业研究",
 "자료 올리기": "上传资料",
 "내용 적기": "填写内容",
@@ -3928,7 +3929,7 @@ const SLX = (() => {
     const m = meta.get(f.id); if (!m) return [];
     if (m.err) return [{ k: t('파일'), ok: false, auto: false, cur: m.type || t('알 수 없음'), want: 'JPG', tip: m.err === 'heic' ? t('아이폰 사진(HEIC)은 읽을 수 없습니다. JPG로 바꿔 올리세요') : t('그림으로 읽을 수 없는 파일입니다. JPG로 다시 저장해 올리세요') }];
     const [W, H] = target(f), L = [];
-    const sizeOk = m.w === W && Math.abs(m.h - H) <= 2;
+    const sizeOk = m.w === W && m.h === H;
     let tip = '';
     if (!sizeOk) {
       if (m.w === 1191) tip = t('1191px = 대지를 1x 그대로 내보낸 크기입니다.') + ' ';
@@ -3972,12 +3973,26 @@ const SLX = (() => {
     const inf = st.info;
     add(inf.title.trim() ? 'ok' : 'bad', t('작품명'), inf.title.trim() || t('비어 있음'), inf.title.trim() ? '' : t('작품정보.txt와 목록 카드에 들어갑니다'));
     add(inf.subtitle.trim() ? 'ok' : 'warn', t('부제'), inf.subtitle.trim() || t('비어 있음'), inf.subtitle.trim() ? '' : t('부제 한 줄을 적으세요'));
-    const en = inf.nameEn.trim(), enOk = /^[A-Za-z][A-Za-z'\- ]*,\s*[A-Za-z][A-Za-z'\- ]*$/.test(en);
-    add(en ? (enOk ? 'ok' : 'warn') : 'bad', t('영문 이름'), en || t('비어 있음'), en ? (enOk ? '' : t('「성, 이름」 형식으로 적으세요. 예: Hong, Gil-Dong')) : t('목록 카드에 들어갑니다. 예: Hong, Gil-Dong'));
+    const en = inf.nameEn.trim(), enN = normEn(en), enOk = /^[A-Za-z][A-Za-z'\- ]*,\s*[A-Za-z][A-Za-z'\- ]*$/.test(enN);
+    if (!en) add('bad', t('영문 이름'), t('비어 있음'), t('목록 카드에 들어갑니다. 예: Hong, Gil-Dong'));
+    else if (!enOk) add('warn', t('영문 이름'), en, t('「성, 이름」 형식으로 적으세요. 예: Hong, Gil-Dong'));
+    else if (enN !== en) add('info', t('영문 이름'), en + ' → ' + enN, t('zip의 작품정보.txt에는 「성, 이름」 형식으로 고쳐 씁니다'));
+    else add('ok', t('영문 이름'), en);
     const yt = inf.youtube.trim(), ytOk = /youtu\.?be/i.test(yt);
     if (yt) add(ytOk ? 'ok' : 'warn', t('유튜브 주소'), yt, ytOk ? '' : t('유튜브 주소가 맞는지 확인하세요'));
     else add('info', t('유튜브 주소'), t('비어 있음 (선택)'), t('영상이 있으면 적으세요'));
     return I;
+  }
+  // 영문 이름을 「성, 이름」 꼴로: LI JUN → Li, Jun · Lee, jung-yong → Lee, Jung-Yong · Gu,Yuan-Yuan → Gu, Yuan-Yuan (대소문자가 섞인 MinChae 등은 그대로)
+  function normEn(v) {
+    let s = String(v || '').trim().replace(/\s+/g, ' ');
+    if (!s || /[^A-Za-z'\-,. ]/.test(s)) return s;
+    const cw = w => w.split('-').map(x => (x === x.toLowerCase() || x === x.toUpperCase()) ? x.charAt(0).toUpperCase() + x.slice(1).toLowerCase() : x).join('-');
+    let sur, giv;
+    if (s.includes(',')) { const i = s.indexOf(','); sur = s.slice(0, i).trim(); giv = s.slice(i + 1).trim(); }
+    else { const p = s.split(' '); if (p.length < 2) return cw(s); sur = p[0]; giv = p.slice(1).join(' '); }
+    if (!sur || !giv) return s;
+    return cw(sur) + ', ' + giv.split(' ').map(cw).join(' ');
   }
   function blockers() {
     const B = [], nums = st.files.filter(f => f.role === 'n');
@@ -4142,7 +4157,7 @@ const SLX = (() => {
     let ok = ftype(u) === 'JPG' && (await comps(r.blob)) !== 4 && jfif(u) === 72 && r.blob.size <= SPEC.per;
     try {
       const b = await createImageBitmap(r.blob);
-      ok = ok && b.width === W && Math.abs(b.height - H) <= 2;
+      ok = ok && b.width === W && b.height === H;
       if (r.f.role === 'thumb') { const c = document.createElement('canvas'); c.width = 64; c.height = 45; c.getContext('2d').drawImage(b, 0, 0, 64, 45); ok = ok && REC.imageStats(c).sat <= 0.035; }
       if (b.close) b.close();
     } catch (e) { ok = false; }
@@ -4174,7 +4189,7 @@ const SLX = (() => {
   }
   function infoTxt() {
     const i = st.info;
-    return '﻿' + [t2('작품명') + ': ' + i.title.trim(), t2('부제') + ': ' + i.subtitle.trim(), t2('영문 이름') + ': ' + i.nameEn.trim(), t2('유튜브') + ': ' + i.youtube.trim()].join('\r\n') + '\r\n';
+    return '﻿' + [t2('작품명') + ': ' + i.title.trim(), t2('부제') + ': ' + i.subtitle.trim(), t2('영문 이름') + ': ' + normEn(i.nameEn), t2('유튜브') + ': ' + i.youtube.trim()].join('\r\n') + '\r\n';
   }
   const t2 = k => k; // 작품정보.txt는 학과 양식대로 한국어 항목명
   function zipName() { return safe(st.sid) + '_' + safe(st.name) + '.zip'; }
