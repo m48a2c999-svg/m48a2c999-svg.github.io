@@ -502,6 +502,8 @@ body:not(.mode-web) .top .top-r{margin-left:auto}
 .sl-plan .fail{color:var(--bad);font-weight:700}
 .sl-tree{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#F7F6F3;border-radius:8px;padding:10px 12px;margin-bottom:14px;line-height:1.7;white-space:pre-wrap;word-break:break-all}
 .sl-done{background:#E6F3EC;color:var(--ok);border-radius:10px;padding:12px 14px;font-weight:600;margin-bottom:14px}
+.sl-keep{margin-top:12px;background:#FFF4E5;color:#7A4300;border:1px solid #F3D3A6;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.6}
+.sl-keep b{display:block;font-size:13.5px;margin-bottom:2px}
 .sl-dl{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.6;display:none}
 .sl-dl code{background:#F2F1EE;padding:1px 6px;border-radius:4px;color:var(--ink)}
 @media (max-width:860px){
@@ -1136,6 +1138,9 @@ const ZH = {
 "제출하면 학과 Drive 「스페이스 랩 - 개인별 제출」 폴더에 저장됩니다. 로그인은 필요 없습니다.": "提交后会保存到系里 Drive「스페이스 랩 - 개인별 제출」文件夹。不需要登录。",
 "zip 내려받기": "下载 zip",
 "제출 폴더를 열고 받은 zip을 끌어다 놓기": "打开提交文件夹，把下载的 zip 拖进去",
+"제출 폴더를 열고 받은 zip을 풀지 말고 그대로 끌어다 놓기": "打开提交文件夹，把下载的 zip 不要解压，直接拖进去",
+"받은 zip은 압축을 풀지 말고 그대로 올리세요": "下载的 zip 请不要解压，直接上传",
+"풀었다가 폴더째 다시 압축하면 zip 안에 폴더가 한 겹 더 생기고, 고친 사진 대신 원본 사진이 들어갈 수 있습니다. 직접 묶어야 한다면 폴더 안으로 들어가 「이름 폴더 · 이름.jpg · 작품정보.txt」 세 개를 함께 선택해 압축하세요.": "如果解压后把整个文件夹重新压缩，zip 里会多套一层文件夹，而且可能放进原图而不是修正后的图片。如果必须自己打包，请进入文件夹，同时选中「姓名文件夹 · 姓名.jpg · 작품정보.txt」三项再压缩。",
 "학과 제출 폴더 열기 (Google Drive)": "打开系里的提交文件夹（Google Drive）",
 "링크가 있으면 누구나 올릴 수 있는 폴더입니다(구글 계정 로그인 상태에서). 같은 이름으로 다시 올리면 파일이 하나 더 생기니, 다시 낼 때는 내가 올린 이전 파일을 지우고 올리세요.": "这是有链接的人都能上传的文件夹（需登录 Google 账号）。用同名再次上传会多出一个文件，重新提交时请先删除自己以前上传的文件。",
 "01 헤더 색": "01 页眉颜色",
@@ -4474,10 +4479,11 @@ const SLX = (() => {
         if (st.submitErr) html += `<p class="sl-why">${esc(st.submitErr)} · <a href="${FOLDER_URL}" target="_blank" rel="noopener">${esc(t('zip을 받아 제출 폴더에 직접 올리기'))}</a></p>`;
         html += `<p class="sl-empty" style="padding:8px 0 0">${esc(t('제출하면 학과 Drive 「스페이스 랩 - 개인별 제출」 폴더에 저장됩니다. 로그인은 필요 없습니다.'))}</p>`;
       } else {
-        html += `<div class="sl-steps"><div><b>1</b><span>${esc(t('zip 내려받기'))}</span></div><div><b>2</b><span>${esc(t('제출 폴더를 열고 받은 zip을 끌어다 놓기'))}</span></div></div>`;
+        html += `<div class="sl-steps"><div><b>1</b><span>${esc(t('zip 내려받기'))}</span></div><div><b>2</b><span>${esc(t('제출 폴더를 열고 받은 zip을 풀지 말고 그대로 끌어다 놓기'))}</span></div></div>`;
         html += `<div class="sl-act"><button class="btn acc lg" type="button" id="slDown">① ${esc(zipName())} ${esc(t('내려받기'))}</button><a class="btn dark lg" id="slFolder" href="${FOLDER_URL}" target="_blank" rel="noopener">② ${esc(t('학과 제출 폴더 열기 (Google Drive)'))}</a></div>`;
         html += `<p class="sl-empty" style="padding:8px 0 0">${esc(t('링크가 있으면 누구나 올릴 수 있는 폴더입니다(구글 계정 로그인 상태에서). 같은 이름으로 다시 올리면 파일이 하나 더 생기니, 다시 낼 때는 내가 올린 이전 파일을 지우고 올리세요.'))}</p>`;
       }
+      html += `<div class="sl-keep"><b>⚠ ${esc(t('받은 zip은 압축을 풀지 말고 그대로 올리세요'))}</b>${esc(t('풀었다가 폴더째 다시 압축하면 zip 안에 폴더가 한 겹 더 생기고, 고친 사진 대신 원본 사진이 들어갈 수 있습니다. 직접 묶어야 한다면 폴더 안으로 들어가 「이름 폴더 · 이름.jpg · 작품정보.txt」 세 개를 함께 선택해 압축하세요.'))}</div>`;
       html += `<div class="sl-dl" id="slDl">${esc(t('다운로드 폴더에서 이 파일을 찾아 LMS 과제방에 올리세요:'))} <code></code><br>${esc(t('안 보이면 카톡·인스타 안이 아닌 크롬·사파리에서 열었는지 확인하세요.'))}</div>`;
     } else {
       const todo = active().filter(f => !(meta.get(f.id) || {}).err && (checks(f).some(c => !c.ok) || needHead(f) || needLine(f)));
