@@ -618,6 +618,25 @@ h2{line-height:1.18}
 }
 .page:focus:not(:focus-visible){outline:none}
 .page.band::after{z-index:0}.page.band>.wrap{position:relative;z-index:1}
+
+/* fullscreen button + presentation mode */
+.fsbtn{display:inline-flex;align-items:center;gap:8px;margin-left:18px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font:400 12px/1 var(--latin);letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:background .3s,border-color .3s,color .3s}
+.fsbtn:hover{border-color:#9aa0a8}
+.fsbtn:focus-visible,.fsmini:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fsbtn svg,.fsmini svg{width:14px;height:14px;display:block}
+.fsmini{display:grid;place-items:center}
+.fsbtn .ic-out,.fsmini .ic-out{display:none}
+.isfull .fsbtn .ic-in,.isfull .fsmini .ic-in{display:none}.isfull .fsbtn .ic-out,.isfull .fsmini .ic-out{display:block}
+.isfull .fsbtn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav:not(.solid) .fsbtn{background:rgba(255,255,255,.85)}
+body.present .nav{transform:translateY(-100%);opacity:0;transition:transform .5s var(--ease),opacity .5s}
+body.present .nav:hover,body.present .nav:focus-within{transform:none;opacity:1}
+body.present::before{content:"";position:fixed;left:0;right:0;top:0;height:18px;z-index:19}
+body.present .page.band{padding-top:36px;padding-bottom:40px}
+body.present .pager{opacity:.25;transition:opacity .4s}
+body.present .pager:hover,body.present .pager:focus-within{opacity:1}
+body.present .hint{display:none}
+@media(max-width:600px){.fsbtn span{display:none}.fsbtn{margin-left:auto;padding:0 11px}}
 </style>
 </head>
 <body>
@@ -626,6 +645,7 @@ h2{line-height:1.18}
   <div class="links">
     <a href="#rq">1 서론</a><a href="#artpav">2 개념</a><a href="#theory">3 이론</a><a href="#refimg">4 사례</a><a href="#process">5 설계</a><a href="#living">6 검증</a><a href="#concl">7 결론</a><a href="#bib">참고문헌</a>
   </div>
+  <button type="button" class="fsbtn" id="fs2" aria-pressed="false"><svg class="ic-in" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg class="ic-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>전체 화면</span></button>
 </nav>
 
 <section class="page band on" id="intro" data-group="intro">
@@ -1142,7 +1162,7 @@ h2{line-height:1.18}
     </div>
   </div>
 </section>
-<nav class="pager" aria-label="페이지 넘기기"><button type="button" id="prev" aria-label="이전">←</button><span class="count" id="count">1 / 8</span><button type="button" id="next" aria-label="다음">→</button><button type="button" id="fs" aria-label="전체 화면">⤢</button></nav>
+<nav class="pager" aria-label="페이지 넘기기"><button type="button" id="prev" aria-label="이전">←</button><span class="count" id="count">1 / 8</span><button type="button" id="next" aria-label="다음">→</button><button type="button" id="fs" class="fsmini" aria-label="전체 화면"><svg class="ic-in" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg class="ic-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></nav>
 <div class="bar" id="bar"></div>
 
 <script>
@@ -1509,7 +1529,24 @@ function next(){ if (si < nSteps[pi] - 1) show(pi, si + 1); else if (pi < pages.
 function prev(){ if (si > 0) show(pi, si - 1); else if (pi > 0) show(pi - 1, nSteps[pi - 1] - 1); }
 prevB.addEventListener('click', e => { e.stopPropagation(); prev(); });
 nextB.addEventListener('click', e => { e.stopPropagation(); next(); });
-fsB.addEventListener('click', e => { e.stopPropagation(); const d = document; try { if (!d.fullscreenElement) d.documentElement.requestFullscreen(); else d.exitFullscreen(); } catch (err) {} });
+const fs2 = document.getElementById('fs2');
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function setFsUi(){ const on = !!fsEl() || document.body.classList.contains('present');
+  document.body.classList.toggle('isfull', on);
+  for (const b of [fsB, fs2]){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? '전체 화면 끄기' : '전체 화면'); }
+  fs2.querySelector('span').textContent = on ? '전체 화면 끄기' : '전체 화면'; }
+function present(on){ document.body.classList.toggle('present', on); if (on && document.activeElement) document.activeElement.blur(); setFsUi(); }
+function toggleFS(){
+  if (document.body.classList.contains('present')){ present(false); return; }
+  if (fsEl()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  const can = req && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled);
+  if (!can){ present(true); return; }
+  try { const pr = req.call(el); if (pr && pr.catch) pr.catch(() => present(true)); } catch (err) { present(true); }
+}
+document.addEventListener('fullscreenchange', setFsUi); document.addEventListener('webkitfullscreenchange', setFsUi);
+fsB.addEventListener('click', e => { e.stopPropagation(); toggleFS(); });
+fs2.addEventListener('click', e => { e.stopPropagation(); toggleFS(); });
 navLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const i = pages.findIndex(p => '#' + p.id === a.getAttribute('href')); if (i >= 0) show(i, 0); }));
 document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); show(0, 0); });
 bLi.forEach((li, i) => li.addEventListener('click', e => { e.stopPropagation(); show(pi, i); }));
@@ -1527,7 +1564,8 @@ document.addEventListener('keydown', e => {
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)){ e.preventDefault(); prev(); }
   else if (k === 'Home'){ show(0, 0); }
   else if (k === 'End'){ show(pages.length - 1, 0); }
-  else if (k === 'f' || k === 'F'){ fsB.click(); }
+  else if (k === 'f' || k === 'F'){ toggleFS(); }
+  else if (k === 'Escape' && document.body.classList.contains('present')){ present(false); }
 });
 let tx = null, ty = null;
 addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
