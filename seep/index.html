@@ -637,6 +637,21 @@ body.present .pager{opacity:.25;transition:opacity .4s}
 body.present .pager:hover,body.present .pager:focus-within{opacity:1}
 body.present .hint{display:none}
 @media(max-width:600px){.fsbtn span{display:none}.fsbtn{margin-left:auto;padding:0 11px}}
+
+.badge{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:8px;border-radius:50%;border:1px solid;font:400 12px/1 var(--latin);font-style:normal;vertical-align:4px}
+.badge.ok{color:#2f7a4a;border-color:rgba(47,122,74,.4)}.badge.cond{color:#b5651d;border-color:rgba(181,101,29,.4)}
+#concl2 .skins.simple h3{margin-top:2px}
+.lim2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.lim2 ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:14px;color:var(--mute);line-height:1.6}
+#concl .bigq{margin-top:14px}#concl .bigq b{margin-top:0}
+@media(max-width:900px){.lim2{grid-template-columns:minmax(0,1fr)}}
+
+.nav:not(.solid){background:linear-gradient(rgba(8,9,11,.55),rgba(8,9,11,0))}
+.nav:not(.solid) .brand,.nav:not(.solid) .links a,.nav:not(.solid) .links a.on{color:#fff}
+.nav:not(.solid) .links a{color:rgba(255,255,255,.75)}
+.nav:not(.solid) .links a::after{background:#fff}
+.nav:not(.solid) .fsbtn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+#concl .bigq b{font-size:clamp(19px,1.7vw,24px)}
 </style>
 </head>
 <body>
@@ -1059,16 +1074,17 @@ body.present .hint{display:none}
   <div class="wrap">
     <p class="kick">7. 결론 — 7.1 연구 질문에 대한 답</p>
     <h2>지우고, 드러내고, 잇는다</h2>
+    <p class="bigq"><b>보이지 않는 파빌리온은 하나의 형태가 아니라, 세 전략의 수직 배치로 성립한다.</b></p>
     <dl class="pqs ans">
-      <div><dt>RQ1</dt><dd>아트 파빌리온은 한시적으로 세우는, 건축과 조각 사이의, 지각 경험을 목적으로 하는 구조물이다. ‘보이지 않음’은 그 지각성을 끝까지 밀어붙인 경우다. 형태를 보여 주는 대신 보는 행위 자체를 대상으로 삼는다.</dd></div>
-      <div><dt>RQ2</dt><dd>반사는 덩어리를 지우지만 조류 충돌과 반사광을, 투명은 땅을 드러내지만 지하의 불안을, 매몰은 높이를 낮추지만 갇힌 느낌을 남긴다. 세 전략은 각자의 조건(버드세이프 패턴, 반사광 검토, 하늘로 열린 지하)을 갖출 때만 성립한다.</dd></div>
-      <div><dt>RQ3</dt><dd>성립한다. 다만 하나의 형태가 아니라 배치로, 그리고 아래 표의 조건 안에서다.</dd></div>
+      <div><dt>RQ1 정의</dt><dd>아트 파빌리온은 임시성 · 혼성성 · 지각성으로 정의된다. ‘보이지 않음’은 지각성을 끝까지 민 경우로, 형태 대신 보는 행위를 대상으로 삼는다.</dd></div>
+      <div><dt>RQ2 전략</dt><dd>반사는 지우고, 투명은 드러내고, 매몰은 낮춘다. 각각 조류 충돌 · 반사광, 지하의 불안, 갇힌 느낌을 남기므로 버드세이프 패턴, 반사광 검토, 하늘로 열린 지하가 조건이다.</dd></div>
+      <div><dt>RQ3 설계</dt><dd>세 전략을 위 · 아래 · 사이에 배치한 THE INVISIBLE에서 지움과 드러냄이 동시에 성립했다. 단, 아래층은 지하수위 조건이 붙는다.</dd></div>
     </dl>
     <div class="vtab">
-      <div class="vhead"><span>RQ3 · 가설</span><span>설계에서 확인한 것</span><span>성립 조건</span><span>판정</span></div>
-      <div class="vrow"><span class="vk">위 · 반사로 지운다</span><span>지면 2,200 위의 거울 큐브가 숲과 하늘을 비춰 상자가 풍경의 이미지가 된다. (5.4, 5.6)</span><span>버드세이프 점 패턴, 남쪽 반사광의 보행로 검토 (4.3)</span><em class="ok">성립</em></div>
-      <div class="vrow"><span class="vk">아래 · 투명으로 드러낸다</span><span>땅속 6,000 유리 큐브와 1,500 토층 틈이 흙의 단면을 사방에 세운다. (6.4)</span><span>지하수위가 지면 아래 3.76 m보다 낮을 것 — 지반조사로 확인, 집수정·배수 (6.3)</span><em class="cond">조건부 성립</em></div>
-      <div class="vrow"><span class="vk">사이 · 기둥과 빛으로 잇는다</span><span>□1,000 기둥 하나가 큐브를 매달고, 65단 계단이 −6,000에서 +5,200까지 잇는다. GL은 유리 없이 네 면이 열려 바람과 사람이 지난다. (6.1, 6.2)</span><span>기둥 사용률 8%, 지붕보 18% — 계획 단계 개략치 (6.3)</span><em class="ok">성립</em></div>
+      <div class="vhead"><span>자리 · 전략</span><span>설계에서 확인한 것</span><span>성립 조건</span><span>판정</span></div>
+      <div class="vrow"><span class="vk">위 · 반사로 지운다</span><span>지면 2,200 위의 거울 큐브가 숲과 하늘을 비춘다 (5.4, 5.6)</span><span>버드세이프 점 패턴 · 남쪽 반사광 검토 (4.3)</span><em class="ok">성립</em></div>
+      <div class="vrow"><span class="vk">아래 · 투명으로 드러낸다</span><span>6,000 유리 큐브와 1,500 토층 틈이 흙의 단면을 세운다 (6.4)</span><span>지하수위가 GL−3.76 m보다 낮을 것 — 지반조사로 확인 (6.3)</span><em class="cond">조건부 성립</em></div>
+      <div class="vrow"><span class="vk">사이 · 기둥과 빛으로 잇는다</span><span>□1,000 기둥이 큐브를 매달고, 계단이 −6,000에서 +5,200까지 잇는다 (6.1, 6.2)</span><span>기둥 8% · 지붕보 18% 사용 — 개략치 (6.3)</span><em class="ok">성립</em></div>
     </div>
   </div>
 </section>
@@ -1076,34 +1092,42 @@ body.present .hint{display:none}
   <div class="wrap">
     <p class="kick">7. 결론 — 7.2 정의에 비춘 평가 · 7.3 한계와 후속 과제</p>
     <h2>이것은 아트 파빌리온인가</h2>
-    <div class="skins">
+    <div class="skins simple">
       <div>
-        <h3><span class="cn">기준 ①</span> 임시성</h3>
-        <p>지상부인 기둥, 지붕보, 거울 큐브, 조명판은 강재 조립식이라 해체와 이설을 전제로 계획할 수 있다. 그러나 6m 굴착과 기초는 남는다.</p>
-        <p class="take">부분 충족 — 전시 뒤 지하를 되메우는 안과, 공원의 ‘흙 전망대’로 남기는 안을 함께 제시한다.</p>
+        <span class="cn">기준 ① · 임시성</span><h3>부분 충족 <em class="badge cond">△</em></h3>
+        <p class="one">지상부는 강재 조립식이라 해체 · 이설할 수 있지만, 6m 굴착과 기초는 남는다.</p>
+        <p class="take">전시 뒤 되메우거나, 공원의 ‘흙 전망대’로 남긴다.</p>
       </div>
       <div>
-        <h3><span class="cn">기준 ②</span> 혼성성</h3>
-        <p>거울 큐브는 비와 빛을 다루는 지붕이면서, 공원을 비추는 조각으로 먼저 보인다. 조명판은 구조물의 머리이자 밤의 광원이다.</p>
-        <p class="take">충족 — 방이면서 그 자체로 보이는 대상이다.</p>
+        <span class="cn">기준 ② · 혼성성</span><h3>충족 <em class="badge ok">○</em></h3>
+        <p class="one">거울 큐브는 지붕이면서 공원을 비추는 조각이고, 조명판은 구조의 머리이자 밤의 광원이다.</p>
+        <p class="take">방이면서 그 자체로 보이는 대상</p>
       </div>
       <div>
-        <h3><span class="cn">기준 ③</span> 지각성</h3>
-        <p>상자의 사라짐과 땅의 드러남은 멀리서 보는 것만으로는 반쯤만 일어난다. 유리 위에 서고, 땅속으로 내려가고, 빛 속으로 올라야 완성된다.</p>
-        <p class="take">충족 — 관람자의 몸이 마지막 재료다.</p>
+        <span class="cn">기준 ③ · 지각성</span><h3>충족 <em class="badge ok">○</em></h3>
+        <p class="one">유리 위에 서고, 땅속으로 내려가고, 빛 속으로 올라야 완성된다.</p>
+        <p class="take">관람자의 몸이 마지막 재료다.</p>
       </div>
     </div>
-    <div class="limits">
-      <p class="lh">한계</p>
-      <ol>
-        <li>구조·환기 수치는 계획 단계의 개략 계산이며, 실시설계 전 구조기술사가 확정해야 한다.</li>
-        <li>지반조사 전이라 지하수위와 부력 대책이 미정이다. 서울숲은 한강 · 중랑천에 맞닿아 있어 지하수위가 높을 수 있고, 지하수위가 지면 아래 3.76 m보다 높으면 영구앵커와 배수가 필요하다.</li>
-        <li>승강기가 없어 지하와 상부 전망참의 무장애 접근을 풀지 못했다. 지상 조망과 영상으로 보완한다.</li>
-        <li>렌더 이미지와 영상은 GL 계단실 유리가 있던 초기안 기준이다. 도면과 다이어그램(v9)이 최종안이다.</li>
-        <li>흙 틈을 지나는 공기의 냉각 효과는 선행 모의실험에 기댄 추정이며, 직접 모의실험으로 확인해야 한다.</li>
-      </ol>
-      <p class="lh" style="margin-top:16px">후속 과제</p>
-      <p class="note" style="max-width:60em">실제 대지를 정해 반사면에 비친 하늘 · 녹지 비율과 지하 채광을 수치로 검증하고, 반사 외피로 덩어리를 지우는 전략을 기존 건물의 파사드 리모델링에 적용하는 연구로 잇는다.</p>
+    <div class="lim2">
+      <div>
+        <p class="lh">7.3 한계</p>
+        <ol>
+          <li>구조 · 환기 수치는 계획 단계 개략치 — 실시설계 전 구조기술사 확정 필요</li>
+          <li>지반조사 전 — 서울숲 지하수위가 GL−3.76 m보다 높으면 영구앵커 · 배수 필요</li>
+          <li>승강기 없음 — 지하 · 전망참 무장애 접근 미해결, 지상 조망과 영상으로 보완</li>
+          <li>흙 틈의 냉각 효과는 선행 모의실험(Morales-Morales 외, 2026)에 기댄 추정</li>
+          <li>렌더 · 영상은 초기안(GL 계단실 유리) 기준 — 도면 v9가 최종안</li>
+        </ol>
+      </div>
+      <div>
+        <p class="lh">후속 과제</p>
+        <ol>
+          <li>서울숲 문화예술공원 시추 자료로 부력 · 배수 대책 확정</li>
+          <li>반사면에 비친 하늘 · 녹지 비율과 지하 채광을 수치 모의실험으로 검증</li>
+          <li>반사 외피로 덩어리를 지우는 전략을 기존 건물의 파사드 리모델링으로 확장</li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -1111,7 +1135,7 @@ body.present .hint{display:none}
   <img src="img/night0.jpg" alt="밤의 파빌리온, 조명판 아래 빛나는 지면 유리">
   <div class="veil"></div>
   <div class="endtext">
-    <p class="kick" style="color:#111317">7. 결론 — 7.4 남은 질문</p>
+    <p class="kick">7. 결론 — 7.4 남은 질문</p>
     <h2>이 파빌리온은 보이지 않던 땅을 보이게 하고, 보이던 상자를 지운다.</h2>
     <div class="qs">
       <p>땅을 드러내는 투명과 풍경을 지우는 거울, 어느 쪽이 더 '안 보이는' 것일까?</p>
@@ -1522,7 +1546,7 @@ function show(p, st){
   prevB.disabled = beat === 0; nextB.disabled = beat === total - 1;
   const grp = pages[pi].dataset.group;
   navLinks.forEach(a => { const t = document.querySelector(a.getAttribute('href')); a.classList.toggle('on', a.getAttribute('href') === '#' + id || !!(grp && t && t.dataset.group === grp)); });
-  nav.classList.toggle('solid', id !== 'render' && id !== 'end' && id !== 'film');
+  nav.classList.toggle('solid', id !== 'render' && id !== 'end');
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
 }
 function next(){ if (si < nSteps[pi] - 1) show(pi, si + 1); else if (pi < pages.length - 1) show(pi + 1, 0); }
