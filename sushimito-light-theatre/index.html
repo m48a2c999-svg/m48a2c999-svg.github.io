@@ -96,10 +96,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nav .t{font-family:var(--fh);font-weight:400;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .c{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .nav .arrows{display:flex;gap:8px}
-.rcpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.rcpgrid h2{font-size:clamp(26px,2.6vw,36px)}
-.rcpgrid .btns{margin-top:12px}
-@media(max-width:860px){.rcpgrid{grid-template-columns:minmax(0,1fr)}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair);margin-top:14px}
 .stats div{padding:9px 8px 9px 0;border-bottom:1px solid var(--hair);display:grid;gap:2px}
 .stats span{font-size:12.5px;color:var(--mute)}
@@ -435,23 +431,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </div>
 </section>
 
-<section class="slide" data-title="부록 · 천장 조명 데이터">
-  <div class="inner one" style="align-content:start;gap:16px">
-    <figure style="margin:0"><img id="rcpImg" src="img/rcp_q3.jpg" alt="완공 천장 조명 배치와 평가면 조도 분포 — Q3 절정" style="background:#0c0f15;width:100%;max-height:min(46svh,540px);object-fit:contain"><figcaption class="cap" id="rcpCap">Q3 절정 · 카운터 할로겐 100% · 사각등 30% · 홀 45% — 평가면 높이 850, 직접광</figcaption></figure>
-    <div class="rcpgrid">
-      <div><span class="no">부록 · 근거 데이터</span>
-      <h2>천장 조명 배치와 조도</h2>
-      <p>완공된 천장 그대로 — 카운터 할로겐 정면 5·측면 3, 등박스 3등분 사각등 3, 조형등 1, 홀 4 — 를 리눅스에서 다시 계산했습니다. 큐마다 디밍 값을 넣으면 밝기 지도가 바뀝니다.</p>
-      <div class="btns" style="margin-top:10px" id="rcpBtn"><button class="btn" data-q="q1" aria-pressed="false">Q1 웰컴</button><button class="btn" data-q="q3" aria-pressed="true">Q3 절정</button><button class="btn" data-q="q6" aria-pressed="false">Q6 커튼콜</button></div></div>
-      <div><div class="scroll"><table style="font-size:14px">
-        <thead><tr><th>평가면 (lx, 평균)</th><th>Q1</th><th>Q3</th><th>Q6</th><th>전부 100%</th></tr></thead>
-        <tbody><tr><td>정면 7석 접시</td><td class="n">397</td><td class="n">725</td><td class="n">313</td><td class="n">846</td></tr><tr><td>측면 3석 접시</td><td class="n">425</td><td class="n">860</td><td class="n">307</td><td class="n">915</td></tr><tr><td>작업대(셰프 손)</td><td class="n">222</td><td class="n">312</td><td class="n">207</td><td class="n">464</td></tr><tr><td>셰프 얼굴 · 손님 쪽 수직</td><td class="n">85</td><td class="n">51</td><td class="n">103</td><td class="n">171</td></tr><tr><td>좌석 뒤 통로</td><td class="n">168</td><td class="n">124</td><td class="n">174</td><td class="n">294</td></tr></tbody>
-      </table></div></div>
-      <div><div class="cue"><h3>계산 조건</h3><dl><dt>방법</dt><dd>점광원 역제곱·코사인 법칙, 직접광만(벽·천장 반사 제외 — 실제는 이보다 밝다)</dd><dt>기구</dt><dd>할로겐 560 lm · 빔 24° · 3,000K / 사각등 1,350 lm · 넓은 배광 (R3와 같은 가정)</dd><dt>평가면</dt><dd>높이 850, 정면 7석·측면 3석은 접시 위치</dd><dt>참고</dt><dd>반사까지 넣은 R3(10.15) 정면 7석 1,397 lx</dd></dl></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="slide" data-title="조명 큐 시트">
   <div class="inner one" style="align-items:start">
     <div>
@@ -587,9 +566,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   $('cueBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stopPlay(true); setCue(+b.dataset.i); });
   $('play').addEventListener('click', () => { if (playing) stopPlay(true); else { playing = true; $('play').textContent = '자동 재생 멈춤'; $('play').setAttribute('aria-pressed', 'true'); setCue((ci + 1) % CUES.length); startPlay(); } });
   setCue(0);
-  { const im = $('rcpImg'), cap = $('rcpCap'), bw = $('rcpBtn');
-    const RC = {q1:'Q1 웰컴 · 카운터 할로겐 46% · 사각등 50% · 홀 60%', q3:'Q3 절정 · 카운터 할로겐 100% · 사각등 30% · 홀 45%', q6:'Q6 커튼콜 · 카운터 할로겐 31% · 사각등 60% · 홀 60%'};
-    bw.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; im.src = `img/rcp_${b.dataset.q}.jpg`; im.alt = '완공 천장 조명 배치와 평가면 조도 분포 — ' + RC[b.dataset.q]; cap.textContent = RC[b.dataset.q] + ' — 평가면 높이 850, 직접광'; bw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }); }
   document.querySelectorAll('[data-cue]').forEach(bt => bt.addEventListener('click', () => { stopPlay(true); setCue(CUES.findIndex(c => c.id === bt.dataset.cue)); go(slides.indexOf(sim.closest('.slide'))); }));
 
   /* ---------- cue sheet ---------- */
