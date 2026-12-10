@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스시미토 빛의 연극</title>
+<meta name="claude:search" content="스시미토 스시 카운터의 조명을 한 편의 연극처럼 풀어낸 넘기는 슬라이드형 발표 사이트. 완공 사진, 큐별 밝기 변화 시뮬레이션, 내부 복도 3D 모델, 셰프 그림자 고민, 조명 큐 시트를 담았고 전체화면으로 발표할 수 있다. 어두운 바탕에 가는 고딕 서체.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Mulish:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed — 어두운 극장에서 한 장씩 넘기는 공연 프로그램북
+   IDEA 연극 프로그램북을 슬라이드로: 막마다 한 장, 조명 디테일·3D 동선·큐 변화는 따로 한 장씩
+   PICTURE 완공 사진과 시뮬레이션 렌더가 화면의 절반 이상, 코스 장면은 렌더가 큐마다 디밍으로 바뀐다
+   COLOUR 먹빛 밤 #0c0f15 바탕, 명판 금분 #c9a15a 강조, 3,000K 빛 #ffd19a 한 색
+   TYPE 엘모컴퍼니 홈페이지 체 — Josefin Sans(라틴·숫자, 라벨은 대문자 자간 넓게) + Mulish 본문, 한글은 Noto Sans KR 가는 굵기
+   LAYOUT 가로로 넘기는 전면 슬라이드, 넓은 화면은 그림·글 두 단, 휴대폰은 그림 위·글 아래로 슬라이드 안에서 세로 스크롤 */
+:root{--fh:"Josefin Sans","Noto Sans KR",sans-serif;--fb:"Mulish","Noto Sans KR",system-ui,sans-serif;color-scheme:dark;--bg:#0c0f15;--bg2:#141821;--ink:#ece6da;--mute:#a49c8e;--hair:#2a2f3a;--gold:#c9a15a;--warm:#ffd19a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--fb);font-weight:400;overflow:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{word-break:keep-all;font-family:var(--fh);font-weight:300;letter-spacing:.01em;line-height:1.3;text-wrap:balance;margin:0}
+.deck{display:flex;height:calc(100% - 56px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,3.6vw,52px) max(4vw,16px);display:flex;flex-direction:column}
+.inner{max-width:1280px;width:100%;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);align-items:center}
+.inner.flip>.pic{order:2}
+.inner.one{grid-template-columns:minmax(0,1fr)}
+.inner.wideL{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.no{color:var(--gold);font-family:var(--fh);font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:12px}
+h2{font-size:clamp(28px,3.6vw,46px);margin-bottom:16px}
+.stage{font-family:var(--fh);font-weight:300;font-size:18px;border-left:2px solid var(--gold);padding-left:14px;margin:0 0 16px}
+.txt p{margin:0 0 12px;max-width:36em}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.pic img{width:100%;max-height:min(70svh,640px);object-fit:cover;box-shadow:0 0 0 1px var(--hair)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pair img{aspect-ratio:9/15;max-height:min(66svh,620px)}
+.cue{border:1px solid var(--hair);background:var(--bg2);padding:14px 16px;margin:16px 0}
+.cue h3{font-size:15px;color:var(--gold);margin-bottom:6px}
+.cue dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+.cue dt{color:var(--mute);white-space:nowrap}
+.cue dd{margin:0}
+blockquote{margin:16px 0 0;font-family:var(--fh);font-weight:300;font-size:19px;letter-spacing:.02em;color:var(--gold)}
+.cover h1{font-size:clamp(44px,6.4vw,82px);margin-bottom:18px;font-weight:300;letter-spacing:.04em}
+.kick{font-family:var(--fh);font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+th{font-family:var(--fh);font-weight:600;letter-spacing:.08em}
+.cover .lede{font-size:18px;max-width:30em;margin:0 0 24px}
+.cast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;padding-top:18px;border-top:1px solid var(--hair);max-width:30em}
+.cast dt{color:var(--gold);font-family:var(--fh);font-weight:400;letter-spacing:.06em;white-space:nowrap}
+.cast dd{margin:0}
+.cover .pic img{aspect-ratio:9/14;max-height:min(76svh,700px);width:auto;margin-left:auto}
+.fig{position:relative;height:clamp(260px,46svh,420px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:start;max-width:1280px;width:100%;margin:auto}
+.detail .svgbox{background:var(--bg2);border:1px solid var(--hair);padding:10px}
+.detail .svgbox svg{width:100%;height:auto;display:block}
+.detail ol{margin:0;padding-left:20px}
+.detail li{margin-bottom:8px}
+.detail .pic img{aspect-ratio:9/16;max-height:min(70svh,620px)}
+.three{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);max-width:1280px;width:100%;margin:auto;align-items:stretch}
+.view3d{position:relative;height:min(68svh,600px);min-height:340px;background:#07090d;border:1px solid var(--hair);overflow:hidden;touch-action:none}
+.view3d canvas{display:block;width:100%;height:100%}
+.view3d .lab{position:absolute;transform:translate(-50%,-100%);pointer-events:none;font-size:12px;white-space:nowrap;color:#fff;background:rgba(12,15,21,.78);border:1px solid var(--gold);padding:2px 7px;border-radius:999px}
+.view3d .lab b{color:var(--gold);margin-right:4px}
+.view3d .hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mute)}
+.view3d .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--mute)}
+.legend{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.legend li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
+.legend b{color:var(--gold);font-family:var(--fh);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{min-height:40px;padding:6px 14px;border:1px solid var(--hair);background:var(--bg2);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;border-radius:4px}
+.btn:hover{border-color:var(--mute)}
+.btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.course{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);max-width:1280px;width:100%;margin:auto;align-items:center}
+.sim{position:relative;aspect-ratio:985/720;background:#000;box-shadow:0 0 0 1px var(--hair);overflow:hidden}
+.sim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.sim img.on{opacity:1}
+.sim.ev .tag{border-color:#5fb4e6;color:#bfe6ff}
+.sim .tag{position:absolute;left:12px;top:10px;font-size:13px;background:rgba(12,15,21,.8);padding:3px 9px;border:1px solid var(--hair)}
+.meter{display:grid;gap:10px;margin:12px 0}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.track{height:10px;background:#232835;border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--warm);width:0;transition:width .7s ease}
+.mrow .v{text-align:right;font-variant-numeric:tabular-nums}
+.lux{font-family:var(--fh);font-size:clamp(34px,4vw,52px);font-weight:300;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+.lux small{font-size:16px;color:var(--mute);font-weight:400;margin-left:8px}
+.story{min-height:5.2em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{word-break:keep-all;padding:9px 10px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+th{color:var(--gold);font-weight:500;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:0 max(4vw,16px);background:var(--bg2);border-top:1px solid var(--hair)}
+.nav .t{font-family:var(--fh);font-weight:400;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .c{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav .arrows{display:flex;gap:8px}
+.fsw{position:relative}
+.fsnote{position:absolute;right:0;bottom:52px;width:min(300px,80vw);background:var(--bg2);border:1px solid var(--hair);padding:8px 12px;font-size:13px;color:var(--ink);display:none}
+.fsnote.on{display:block}
+@media(max-width:480px){.nav .t{visibility:hidden}}
+.nav .btn{min-width:44px;min-height:40px}
+.prog{position:fixed;left:0;bottom:56px;height:2px;background:var(--gold);width:0;transition:width .4s}
+@media(max-width:860px){.inner,.inner.flip,.inner.wideL,.detail,.three,.course{grid-template-columns:minmax(0,1fr)}.inner.flip>.pic{order:0}.slide{display:block}.cover .pic img{margin:0 auto;max-height:52svh}.pic img{max-height:48svh}.pair img{max-height:44svh}.detail .pic img{max-height:50svh}.view3d{height:52svh}}
+@media(prefers-reduced-motion:reduce){.sim img,.fill,.prog{transition:none}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<section class="slide cover" data-title="표지">
+  <div class="inner">
+    <div>
+      <p class="kick">Sushi Mito — Center Place 2F · Light as Theatre</p>
+      <h1>스시미토,<br>빛의 연극</h1>
+      <p class="lede">셰프가 주인공, 손님이 관객인 한 편의 저녁. 상가 복도에서 시작해 카운터 위 초밥 한 점에서 가장 밝아지고, 다시 차분하게 내려와 문밖으로 돌려보냅니다. 내부의 빛은 모두 3,000K 한 색, 이야기는 밝기로만 흐릅니다.</p>
+      <dl class="cast">
+        <dt>주인공</dt><dd>셰프 — 손과 접시가 극의 중심</dd>
+        <dt>관객</dt><dd>손님 10석 (정면 7석 · 측면 3석)</dd>
+        <dt>무대</dt><dd>카운터 — 흰 천장 단(등박스), 테두리 간접광, 석재 상판</dd>
+        <dt>조명 감독</dt><dd>셰프 자신 — POS 벽 장면 버튼으로 디밍 큐를 넘김</dd>
+      </dl>
+      <p class="cap" style="margin-top:18px">공간이슈디자인세미나 I · 김상규 교수 · 국민대학교 대학원 조승완 · 2026. 11. · 검토용</p>
+    </div>
+    <figure class="pic" style="margin:0"><img src="img/vertical.jpg" alt="자동문이 열리고 정면에 세로로 긴 빛이 보이는 스시미토 입구"></figure>
+  </div>
+</section>
+
+<section class="slide" data-title="극의 구조">
+  <div class="inner one" style="align-items:start">
+    <div>
+      <span class="no">극의 구조</span>
+      <h2>빛은 문턱에서 낮게 시작해 초밥에서 정점, 커튼콜에서 내려옵니다</h2>
+      <p style="max-width:52em;margin:0 0 6px">서막과 1·2막은 진입 동선, 3–5막은 코스의 상승과 절정, 6막과 커튼콜·에필로그는 하강과 퇴장입니다. 색온도는 내부 전체 3,000K 고정. 셰프가 카운터 위 할로겐 · 카운터 간접 · 홀 할로겐 세 회로를 디밍해 곡선을 만듭니다.</p>
+      <div class="fig"><svg id="arcSvg" role="img" aria-label="장면별 조도 곡선"></svg></div>
+      <p class="cap">장면별 주시점 조도 · 1막은 자동문 안 바닥, 3막 이후는 카운터 상판 · 시뮬레이션 R3(2026.10.15) 계산값과 가설 목표값, 실측 아님</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="서막 · 상가 복도">
+  <div class="inner">
+    <figure class="pic" style="margin:0"><img src="img/lobby.jpg" alt="밝은 상가 복도 사이에 어둡게 남은 스시미토 전면"><figcaption class="cap">극장 로비 — 옆 매장의 밝고 색이 많은 빛 사이, 어두운 전면</figcaption></figure>
+    <div class="txt">
+      <span class="no">서막</span>
+      <h2>극장 로비는 상가 복도</h2>
+      <p class="stage">장식 조명과 메뉴 배너 사이, 검은 벽 하나만 어둡게 남아 있다.</p>
+      <p>스시미토는 간판으로 소리치지 않습니다. 밝은 몰 안에 일부러 어둠을 남겨, 그 자체가 다른 세계의 문이 되게 했습니다.</p>
+      <p>주인공은 보이지 않습니다. 극은 주인공의 부재로 시작합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="서막 · 객석 입구">
+  <div class="inner flip">
+    <figure class="pic" style="margin:0"><img src="img/entrance.jpg" alt="명판을 비추는 다운라이트와 자동문 측면의 세로 간접조명" style="aspect-ratio:9/14"><figcaption class="cap">명판만 비추는 다운라이트, 문틀을 따라 선 세로 빛 한 줄</figcaption></figure>
+    <div class="txt">
+      <span class="no">서막</span>
+      <h2>객석 입구, 빛은 두 줄기뿐</h2>
+      <p>위에서 아래로 명판만 비추는 좁은 다운라이트. 흑단색 오크 판에 금분으로 새긴 이름만 떠오릅니다.</p>
+      <p>그리고 자동문 측면을 따라 세로로 선 간접조명 한 줄. 광원은 숨고 빛의 선만 보입니다.</p>
+      <div class="cue"><h3>조명 큐 · 고정</h3><dl><dt>기구</dt><dd>명판 다운라이트 · 자동문 측면 세로 간접조명</dd><dt>색온도</dt><dd>3,000K</dd><dt>제안</dt><dd>명판 배광을 좁혀 아래 번짐을 줄임</dd></dl></div>
+      <blockquote>간판 대신, 이름 하나와 문틀의 빛 한 줄이 이 연극의 티켓입니다.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="1막 · 문이 열리면">
+  <div class="inner">
+    <figure class="pair" style="margin:0">
+      <img src="img/vertical.jpg" alt="검은 벽 두 장 사이에 세로로 긴 빛">
+      <img src="img/moon.jpg" alt="세로 빛 안의 황동 달 모빌">
+    </figure>
+    <div class="txt">
+      <span class="no">1막 · 발단</span>
+      <h2>문이 열리면, 세로의 빛</h2>
+      <p class="stage">자동문이 열린다. 검은 벽 두 장 사이로 세로로 길게 선 빛이 공간 전체를 압도한다.</p>
+      <p>밝은 복도에서 어둠으로, 다시 압도하는 빛 기둥으로. 눈이 적응하는 몇 초 동안 걸음이 멈춥니다. 막이 열리고 무대 장치가 먼저 관객을 압도하는 오프닝입니다.</p>
+      <div class="cue"><h3>조명 큐 · 고정</h3><dl><dt>바닥</dt><dd>약 290 lx (시뮬레이션)</dd><dt>색온도</dt><dd>3,000K</dd><dt>상세</dt><dd>다음 장 「세로 슬릿 양옆 간접조명」</dd></dl></div>
+      <blockquote>문이 열리는 순간, 빛 한 줄이 공간을 장악합니다.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="조명 디테일 · 세로 슬릿">
+  <div class="detail">
+    <div class="txt">
+      <span class="no">조명 디테일</span>
+      <h2 style="font-size:clamp(26px,3vw,38px)">세로 슬릿 양옆 간접조명 — 광원은 숨기고, 틈만 빛나게</h2>
+      <ol>
+        <li><b>구성</b> — 정면 검은 벽 두 장 사이의 좁은 세로 틈. 틈 안쪽에 거친 백색 미장벽을 한 겹 물려 세웠습니다. 슬릿 벽의 뒷면(홀 쪽)에는 벽 조명이 없고, POS 선반마다 위로 쏘는 간접 조명만 있습니다.</li>
+        <li><b>광원</b> — 양옆 검은 벽의 옆면(되돌림면)에 LED 바를 세로로 숨겼습니다. 정면에서는 기구가 보이지 않습니다.</li>
+        <li><b>원리</b> — 양쪽에서 벽을 스치듯 비추는 그레이징. 미장 요철이 음영으로 살아나고, 가장자리에서 가운데로 빛이 부드럽게 퍼집니다.</li>
+        <li><b>효과</b> — 문이 열리는 순간 시선이 한 줄로 모이는 소실점. 광원이 보이지 않아 밝아도 눈부시지 않고, 황동 달 모빌이 빛 속에 떠서 반짝입니다.</li>
+      </ol>
+      <div class="cue"><h3>사양 · 확인할 것</h3><dl><dt>색온도</dt><dd>3,000K, 바닥 풋라이트도 3,000K로 통일</dd><dt>범위</dt><dd>바닥에서 천장까지 끊김 없이 연속</dd><dt>확인</dt><dd>위·아래 끝 LED 점 노출 여부, 디밍 회로 여부</dd></dl></div>
+    </div>
+    <div class="svgbox" aria-label="세로 슬릿 평면 개념도">
+      <svg viewBox="0 0 300 520" role="img" aria-label="세로 슬릿 양옆 간접조명 평면 개념도">
+        <defs>
+          <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#ffd19a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd19a" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stop-color="#ffd19a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd19a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <text x="150" y="24" text-anchor="middle" fill="#c9a15a" font-size="14" font-family="Josefin Sans, Noto Sans KR, sans-serif">평면 개념도</text>
+        <rect x="110" y="56" width="80" height="22" fill="#efe9de"/>
+        <text x="150" y="40" text-anchor="middle" fill="#a49c8e" font-size="11">↑ 벽 뒷면(홀 쪽) — POS 선반 위로 쏘는 간접만</text><text x="150" y="53" text-anchor="middle" fill="#ece6da" font-size="11">거친 백색 미장벽</text>
+        <rect x="112" y="78" width="38" height="70" fill="url(#gL)"/>
+        <rect x="150" y="78" width="38" height="70" fill="url(#gR)"/>
+        <rect x="20" y="78" width="92" height="90" fill="#1a1a1c" stroke="#3a3f4a"/>
+        <rect x="188" y="78" width="92" height="90" fill="#1a1a1c" stroke="#3a3f4a"/>
+        <rect x="104" y="84" width="8" height="58" fill="#ffd19a"/>
+        <rect x="188" y="84" width="8" height="58" fill="#ffd19a"/>
+        <text x="66" y="128" text-anchor="middle" fill="#a49c8e" font-size="12">검은 벽</text>
+        <text x="234" y="128" text-anchor="middle" fill="#a49c8e" font-size="12">검은 벽</text>
+        <line x1="96" y1="196" x2="108" y2="146" stroke="#c9a15a"/><text x="70" y="210" text-anchor="middle" fill="#ece6da" font-size="12">숨긴 LED 바</text>
+        <line x1="204" y1="196" x2="192" y2="146" stroke="#c9a15a"/><text x="230" y="210" text-anchor="middle" fill="#ece6da" font-size="12">숨긴 LED 바</text>
+        <text x="150" y="250" text-anchor="middle" fill="#ece6da" font-size="12">세로 틈</text>
+        <line x1="150" y1="238" x2="150" y2="170" stroke="#5a6070" stroke-dasharray="3 3"/>
+        <path d="M150 470 L150 300" stroke="#c9a15a" stroke-width="2" marker-end="url(#ar)"/>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c9a15a"/></marker></defs>
+        <circle cx="150" cy="486" r="10" fill="none" stroke="#c9a15a" stroke-width="2"/>
+        <text x="150" y="512" text-anchor="middle" fill="#ece6da" font-size="12">자동문에서 본 시선</text>
+        <text x="150" y="290" text-anchor="middle" fill="#a49c8e" font-size="11">광원은 보이지 않고 밝은 면만</text>
+      </svg>
+      <p class="cap" style="padding:0 6px">치수 미기재 · 원리 설명용</p>
+    </div>
+    <figure class="pic" style="margin:0"><img src="img/foot.jpg" alt="세로 슬릿 양옆의 간접광과 바닥 풋라이트"><figcaption class="cap">양옆 가장자리가 가장 밝고, 가운데로 빛이 퍼진다</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-title="2막 · 조경 코너">
+  <div class="inner">
+    <figure class="pair" style="margin:0">
+      <div><img src="img/garden_off.jpg" alt="벽부등이 꺼진 조경 코너, 다운라이트가 바닥에 잎 그림자를 드리운다"><figcaption class="cap">벽부등 소등 — 다운라이트 하나, 바닥의 잎 그림자</figcaption></div>
+      <div><img src="img/garden_on.jpg" alt="벽부등이 켜진 조경 코너, 탄화목 벽의 결이 살아난다"><figcaption class="cap">벽부등 점등 — 탄화목 결과 나무가 떠오른다</figcaption></div>
+    </figure>
+    <div class="txt">
+      <span class="no">2막 · 전개</span>
+      <h2>우측으로, 조경과 벽부등</h2>
+      <p class="stage">세로 빛 앞에서 오른쪽으로 돌면, 검게 그을린 탄화목 벽 앞에 작은 정원이 나타난다.</p>
+      <p>천장 다운라이트 하나가 나무를 위에서 비춰 바닥 석재에 잎 그림자를 그립니다. 벽부등은 유백 확산판 사이에 원목 띠를 끼운 사각 기구로, 위아래로 빛을 퍼뜨려 탄화목 결을 세로로 드러냅니다.</p>
+      <p>압도당한 뒤 숨을 고르는 구간. 1막의 세로 빛이 강했다면, 여기서 처음 만나는 것은 살아 있는 나무와 그 그림자입니다.</p>
+      <div class="cue"><h3>조명 큐 · 고정</h3><dl><dt>조경</dt><dd>천장 다운라이트, 바닥에 잎 그림자</dd><dt>벽부등</dt><dd>상하 확산 · 주변보다 튀지 않게 디밍</dd><dt>색온도</dt><dd>3,000K</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="내부 복도 3D">
+  <div class="three">
+    <div class="view3d" id="v3d">
+      <canvas id="c3d" aria-label="스시미토 내부 동선 3D 개념 모델"></canvas>
+      <div id="labs"></div>
+      <div class="hint">드래그로 돌리기 · 휠로 확대</div>
+      <div class="fallback" id="fb3d">이 기기에서는 3D를 표시할 수 없습니다. 오른쪽 범례의 순서로 동선을 따라가 주세요.</div>
+    </div>
+    <div class="txt">
+      <span class="no">내부 동선 3D</span>
+      <h2 style="font-size:clamp(26px,3vw,38px)">문에서 자리까지, 빛을 따라 걷는 길</h2>
+      <ul class="legend" id="legend"></ul>
+      <div class="btns" id="views" aria-label="보기">
+        <button class="btn" data-view="all" aria-pressed="true">전체</button>
+        <button class="btn" data-view="entry" aria-pressed="false">입구·슬릿</button>
+        <button class="btn" data-view="garden" aria-pressed="false">조경 코너</button>
+        <button class="btn" data-view="counter" aria-pressed="false">카운터</button>
+      </div>
+      <div class="btns" id="cues3d" aria-label="조명 큐"></div>
+      <p class="cap">도면(2026.10.08) 평면을 바탕으로 만든 개념 모델 · 홀은 단상이 올라가 손님 쪽이 높음(단 높이 150) · 치수와 기구 위치는 근사 · 조명은 3,000K 한 색, 큐 버튼은 카운터 할로겐·카운터 간접·홀 할로겐 디밍만 바꿈</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="3막–커튼콜 · 빛의 변화">
+  <div class="course">
+    <div>
+      <div class="sim" id="sim"><span class="tag" id="simTag">Q1 · 웰컴</span></div>
+      <p class="cap">같은 카운터 렌더를 큐별 밝기로 보정한 느낌 비교 · 렌더 재계산 아님 · Q0·EV 화면은 기존 렌더를 보정해 만든 제안 이미지 · 사각등 %는 제안값</p>
+    </div>
+    <div class="txt">
+      <span class="no" id="cueAct">3막 · 막이 오른다</span>
+      <h2 id="cueName" style="margin-bottom:10px">착석, 웰컴</h2>
+      <div class="lux" id="cueLux">600<small>lx · 카운터 상판</small></div>
+      <div class="meter">
+        <div class="mrow"><span>카운터 할로겐</span><div class="track"><div class="fill" id="fH"></div></div><span class="v" id="vH">46%</span></div>
+        <div class="mrow"><span>카운터 간접</span><div class="track"><div class="fill" id="fI"></div></div><span class="v" id="vI">40%</span></div>
+        <div class="mrow"><span>홀 할로겐</span><div class="track"><div class="fill" id="fL"></div></div><span class="v" id="vL">60%</span></div>
+        <div class="mrow"><span>셰프 위 사각등</span><div class="track"><div class="fill" id="fG"></div></div><span class="v" id="vG">50%</span></div>
+      </div>
+      <p class="story" id="cueStory"></p>
+      <div class="btns" id="cueBtns" aria-label="큐 선택"></div>
+      <button class="btn" id="play" aria-pressed="true">자동 재생 멈춤</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="5막 · 절정의 조건">
+  <div class="inner">
+    <figure class="pic" style="margin:0"><img src="img/counter_ring.jpg" alt="카운터와 흰 등박스, 셰프 뒤 벽에서 사각등 하나가 비추는 링 조형"><figcaption class="cap">무대 — 흰 등박스 아래 카운터, 셰프 뒤 벽의 링 조형을 사각등 하나가 비춘다</figcaption></figure>
+    <div class="txt">
+      <span class="no">5막 · 절정</span>
+      <h2>초밥, 손과 생선의 순간</h2>
+      <p>카운터 할로겐 100%. 색은 그대로 3,000K, 밝기만으로 절정을 만듭니다. 정면 7석 접시 1,335–1,715 lx, 측면 3석은 할로겐 3개를 좌석 위에 두어 균제도 0.92 — 열 명이 같은 장면을 봅니다.</p>
+      <p>셰프의 손 그림자를 어떻게 다룰지는 다음 장에서. 홀 할로겐 45%, 카운터 간접 30%로 눌러 카운터 : 통로 약 2.5 : 1.</p>
+      <figure style="margin:12px 0 0"><img src="img/lux_plan.jpg" alt="카운터 조도 시뮬레이션 평면" style="max-height:min(36svh,300px);width:auto;max-width:100%;object-fit:contain"><figcaption class="cap">조도 시뮬레이션 평면(R3) — 카운터 위가 가장 밝고 통로로 갈수록 낮아진다. 기구 표시는 완공 기준으로 고침: 측면 3석 할로겐 3개, 왼쪽 첫 사각등 위 조형 사각등 1개 추가(등고선은 R3 계산 그대로, 추가 기구 미반영)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="5막 이면 · 셰프의 그림자">
+  <div class="inner wideL">
+    <div class="pic">
+      <div class="svgbox" style="background:var(--bg2);border:1px solid var(--hair);padding:10px">
+        <svg viewBox="0 0 930 330" role="img" aria-label="카운터 단면에서 비교한 세 가지 조명 방식: A 뒤에서, B 앞에서, C 섞기" style="width:100%;height:auto;display:block" font-family="Noto Sans KR, sans-serif">
+          <defs>
+            <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd19a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd19a" stop-opacity=".18"/></linearGradient>
+            <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <g id="base">
+              <line x1="0" y1="35" x2="290" y2="35" stroke="#5a6070"/>
+              <rect x="0" y="35" width="106" height="5" fill="#efe9de" opacity=".85"/>
+              <line x1="0" y1="250" x2="290" y2="250" stroke="#5a6070"/>
+              <circle cx="63" cy="115" r="10" fill="none" stroke="#ece6da" stroke-width="1.6"/>
+              <rect x="53" y="127" width="20" height="123" rx="10" fill="none" stroke="#ece6da" stroke-width="1.6"/>
+              <path d="M70 140 L98 166" stroke="#ece6da" stroke-width="5" stroke-linecap="round"/>
+              <rect x="79" y="182" width="56" height="68" fill="#3a3a3c" stroke="#6a6f7a"/>
+              <rect x="135" y="169" width="12" height="81" fill="#2a211b" stroke="#6a6f7a"/>
+              <rect x="147" y="238" width="143" height="12" fill="#26292f" stroke="#6a6f7a"/>
+              <text x="286" y="234" text-anchor="end" fill="#a49c8e" font-size="11">홀 단상 150</text>
+              <rect x="147" y="176" width="32" height="4" fill="#dcd4c6"/>
+              <rect x="149" y="180" width="28" height="58" fill="#2a211b" stroke="#6a6f7a"/>
+              <circle cx="212" cy="138" r="9" fill="none" stroke="#a49c8e" stroke-width="1.6"/>
+              <path d="M212 148 L212 202 L232 202 L232 238 M202 202 L232 202" fill="none" stroke="#a49c8e" stroke-width="1.6"/>
+              <text x="63" y="270" text-anchor="middle" fill="#a49c8e" font-size="14">셰프</text>
+                            <text x="212" y="270" text-anchor="middle" fill="#a49c8e" font-size="14">손님</text>
+              <text x="40" y="30" text-anchor="middle" fill="#a49c8e" font-size="12">등박스</text>
+            </g>
+          </defs>
+          <!-- A -->
+          <g transform="translate(10,0)">
+            <polygon points="73,40 79,40 114,182 90,182" fill="url(#bm)"/>
+            <rect x="70" y="38" width="12" height="4" fill="#ffd19a"/>
+            <use href="#base"/>
+            <ellipse cx="104" cy="182" rx="16" ry="3.5" fill="url(#sh)"/>
+            <text x="0" y="16" fill="#c9a15a" font-size="19" font-family="Josefin Sans, Noto Sans KR, sans-serif">A · 뒤에서</text>
+            <text x="0" y="298" fill="#ece6da" font-size="15">등박스 사각등 3 · 좁은 배광 · 극적</text>
+            <text x="0" y="318" fill="#e08a6a" font-size="15">손 그림자가 접시 위</text>
+          </g>
+          <!-- B -->
+          <g transform="translate(320,0)">
+            <polygon points="135,37 147,37 138,182 80,182" fill="url(#bm)"/>
+            <polygon points="147,37 159,37 132,182 92,182" fill="url(#bm)" opacity=".8"/>
+            <rect x="133" y="34" width="28" height="4" fill="#ffd19a"/>
+            <use href="#base"/>
+            <line x1="68" y1="113" x2="140" y2="40" stroke="#e08a6a" stroke-dasharray="4 3"/>
+            <text x="0" y="16" fill="#c9a15a" font-size="19" font-family="Josefin Sans, Noto Sans KR, sans-serif">B · 앞에서</text>
+            <text x="0" y="298" fill="#ece6da" font-size="15">손님 쪽 할로겐 · 넓은 배광 2방향</text>
+            <text x="0" y="318" fill="#e08a6a" font-size="15">그림자 없음 · 셰프 눈부심 확인</text>
+            <text x="78" y="78" fill="#e08a6a" font-size="13" text-anchor="end">셰프 시선</text>
+            <text x="78" y="92" fill="#e08a6a" font-size="13" text-anchor="end">눈부심?</text>
+          </g>
+          <!-- C -->
+          <g transform="translate(630,0)">
+            <polygon points="73,40 79,40 114,182 90,182" fill="url(#bm)" opacity=".38"/>
+            <polygon points="135,37 147,37 138,182 80,182" fill="url(#bm)" opacity=".85"/>
+            <rect x="70" y="38" width="12" height="4" fill="#ffd19a" opacity=".55"/>
+            <rect x="135" y="34" width="12" height="4" fill="#ffd19a"/>
+            <use href="#base"/>
+            <ellipse cx="104" cy="182" rx="15" ry="3" fill="url(#sh)" opacity=".35"/>
+            <text x="0" y="16" fill="#c9a15a" font-size="19" font-family="Josefin Sans, Noto Sans KR, sans-serif">C · 섞기</text>
+            <text x="0" y="298" fill="#ece6da" font-size="15">앞 약 70 : 뒤 약 30</text>
+            <text x="0" y="318" fill="#ece6da" font-size="15">그림자는 옅게, 윤곽은 남긴다</text>
+          </g>
+          <line x1="310" y1="10" x2="310" y2="315" stroke="#2a2f3a"/>
+          <line x1="620" y1="10" x2="620" y2="315" stroke="#2a2f3a"/>
+          
+        </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:end">
+        <figure style="margin:0"><img src="img/ceiling.jpg" alt="카운터 위 흰 등박스와 사각 짐벌 다운라이트" style="width:100%;aspect-ratio:9/13;object-fit:cover;box-shadow:0 0 0 1px var(--hair)"></figure>
+        <p class="cap" style="margin:0">단면 개념도 — 2026.10.08 평면의 위치, 높이는 비례 근사. 홀은 단상이 올라가 손님 쪽이 높다(단 150 · 손님 상판은 단 위 H750 · 서빙 턱은 손님 상판보다 90 높게 · 작업대 약 H850).<br><br>완공 현장 — 흰 등박스 안의 사각등 3개가 셰프 등 뒤 위에서 작업대를 비춘다(A의 위치). 1개는 셰프 뒤 벽의 조형을 비춘다. 정면 5개·측면 3개 할로겐은 손님 쪽 앞선에 있다(B의 위치).</p>
+      </div>
+    </div>
+    <div class="txt">
+      <span class="no">5막 이면 · 셰프의 고민</span>
+      <h2>그림자를 지울 것인가, 남길 것인가</h2>
+      <p>무대에서 그림자는 연출입니다. 그런데 셰프의 작업면에서는 결함입니다. 생선의 결과 칼끝이 손 그림자에 묻히면 셰프는 손을 비켜 일하고, 관객은 가장 중요한 순간을 놓칩니다.</p>
+      <div class="scroll"><table style="font-size:14px">
+        <thead><tr><th>안</th><th>얻는 것</th><th>잃는 것</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap">A 뒤에서</td><td>역광처럼 셰프의 윤곽이 산다</td><td>손 그림자가 접시 위에 떨어진다</td></tr>
+          <tr><td style="white-space:nowrap">B 앞에서</td><td>작업면에 그림자가 없다</td><td>셰프 눈부심, 장면이 평평해질 위험</td></tr>
+          <tr><td style="white-space:nowrap">C 섞기</td><td>그림자는 옅고 윤곽은 남는다</td><td>회로 2개를 현장에서 맞춰야 한다</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cue"><h3>제안 — C</h3><dl><dt>채움</dt><dd>앞선 할로겐(정면 5 · 측면 3)으로 작업면을 채운다</dd><dt>윤곽</dt><dd>등박스 사각등 3개는 낮게 디밍해 셰프 어깨와 손등만 남기고, 조형등은 그대로 둔다</dd><dt>빛</dt><dd>3,000K 한 색, 연색 Ra 90 이상</dd><dt>확정</dt><dd>70 : 30은 제안값 — 시연 때 셰프의 눈높이에서 맞춘다</dd></dl></div>
+      <blockquote>절정에서 관객이 봐야 하는 것은 셰프의 얼굴인가, 손끝인가.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="6막 · 커튼콜">
+  <div class="inner flip">
+    <figure class="pic" style="margin:0"><img src="img/hall.jpg" alt="카운터를 따라 통로 끝 창까지 이어지는 홀"><figcaption class="cap">커튼콜 — 카운터 빛이 낮아지고, 홀과 통로 쪽 빛이 퇴장 길을 연다</figcaption></figure>
+    <div class="txt">
+      <span class="no">6막 · 하강 → 커튼콜</span>
+      <h2>칼을 내려놓고, 한 발 물러나는 셰프</h2>
+      <p>마무리 식사에서 카운터 할로겐은 에피타이저와 같은 69%로 내려와 상승과 대칭을 이룹니다. 디저트와 차에서 54%, 마무리 인사에서 31%.</p>
+      <p>등박스 테두리의 간접광만 은은하게 남고, 홀 할로겐은 60%로 조금 올려 퇴장 동선을 엽니다. 셰프는 인사하고 낮아진 빛 속으로 물러납니다. 박수 대신 여운.</p>
+      <div class="cue"><h3>등장과 퇴장, 같은 빛으로</h3><dl><dt>등장 Q0</dt><dd>할로겐 0 · 홀 15%. 셰프 위 사각등 3개와 뒤 벽 조형등만 켠 채 셰프가 주방 문으로 들어와 빛 아래 선다. 인사와 함께 할로겐이 올라 Q1</dd><dt>퇴장 Q6</dt><dd>할로겐이 먼저 31%로 내려가고 사각등 60%가 셰프를 남긴다 — 등장의 역순</dd><dt>기구</dt><dd>새 기구 없음. 사각등 회로만 따로 디밍하면 된다(제안)</dd></dl></div>
+      <div class="btns" style="margin-top:12px"><button class="btn" data-cue="Q0">9장에서 Q0 셰프 등장 보기</button><button class="btn" data-cue="Q6">Q6 커튼콜 보기</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="에필로그 · 퇴장">
+  <div class="inner">
+    <figure class="pic" style="margin:0"><img src="img/exit.jpg" alt="퇴장할 때 마지막으로 남는 세로 빛과 명판" style="aspect-ratio:9/14"><figcaption class="cap">문틀의 세로 빛과 명판 위 빛 하나</figcaption></figure>
+    <div class="txt">
+      <span class="no">에필로그</span>
+      <h2>퇴장, 역순의 길</h2>
+      <p>복도 → 조경·벽부등 → 세로 슬릿 → 자동문 → 명판 → 상가 복도. 빛은 바꾸지 않습니다. 같은 3,000K의 복도가 자연스럽게 이어지고, 자동문을 지나 상가의 밝기로 천천히 돌아갑니다.</p>
+      <p>자동문이 닫히며 세로 빛이 문틈으로 가늘어지고, 마지막엔 명판 위의 빛 하나만 남습니다.</p>
+      <blockquote>들어올 때 길을 열었던 빛이, 나갈 때는 기억이 됩니다.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="조명 큐 시트">
+  <div class="inner one" style="align-items:start">
+    <div>
+      <span class="no">부록</span>
+      <h2 style="font-size:clamp(26px,3vw,38px)">조명 큐 시트 — 3,000K 한 색, 밝기만 움직인다 (이벤트 씬만 예외)</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>큐</th><th>막 · 장면</th><th>카운터 조도</th><th>카운터 할로겐</th><th>카운터 간접</th><th>홀 할로겐</th><th>사각등</th><th>그 밖</th></tr></thead>
+        <tbody id="cueBody"></tbody>
+      </table></div>
+      <p class="cap">카운터 할로겐 %는 시뮬레이션 R3 기준 가설값(목표 조도 600·900·1,300·700·400 lx). 카운터 간접·홀 할로겐·사각등 %는 제안값으로 현장 조정 필요. Q0 셰프 등장은 지금 기구로 가능, EV 이벤트 씬은 회로·기구 추가가 필요한 제안. 사진은 점등 시험 기간 촬영.</p>
+      <p style="margin-top:22px;font-family:var(--fh);font-weight:300;font-size:19px;max-width:46em">이 공간의 조명은 밝기를 공급하는 일보다 어둠을 설계하는 일입니다. 색을 하나로 묶고 밝기만 움직여, 셰프의 손과 초밥 한 점이 주인공이 되게 했습니다.</p>
+      <p class="cap">토의 질문 — 어둠의 몰입과 작업 조명의 정확성은 어디서 타협해야 할까요?</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="prog" id="prog"></div>
+<nav class="nav" aria-label="슬라이드 이동">
+  <span class="c" id="count">1 / 13</span>
+  <span class="t" id="ttl">표지</span>
+  <span class="fsw"><button class="btn" id="fs" aria-pressed="false" title="전체화면 (F 키)">전체화면</button><span class="fsnote" id="fsNote" role="status"></span></span>
+  <span class="arrows"><button class="btn" id="prev" aria-label="이전 슬라이드">‹</button><button class="btn" id="next" aria-label="다음 슬라이드">›</button></span>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const CUES = [
+    {id:'Q0',act:'3막 직전 · 주인공 등장',name:'셰프 등장',lx:null,lxText:'작업대 위만',h:0,i:10,l:15,g:100,k:3000,img:'render_entry',note:'사각등 3 + 조형등만 켠 채 셰프 입장',story:'손님이 다 앉으면 카운터 할로겐을 끄고 홀을 낮춥니다. 셰프 머리 위 사각등 3개와 뒤 벽의 조형등만 남은 채, 셰프가 주방 문으로 들어와 그 빛 아래 섭니다. 인사와 함께 할로겐이 올라오며 Q1로 넘어갑니다. 새 기구 없이 지금 있는 조명만으로 만드는 등장입니다.'},
+    {id:'Q1',act:'3막 · 막이 오른다',name:'착석, 웰컴',lx:600,h:46,i:40,l:60,g:50,k:3000,img:'render_600',note:'백바 60% 이하',story:'검은 천장 한가운데 카운터 위만 흰 천장 단이 떠 있습니다. 셰프가 처음으로 빛 안에 서고, 낮은 빛에 관객은 긴장을 풉니다.'},
+    {id:'Q2',act:'4막 · 상승',name:'에피타이저',lx:900,h:69,i:35,l:50,g:40,k:3000,img:'render_900',note:'—',story:'첫 접시. 홀은 낮추고 카운터만 한 단계 올립니다. 손의 움직임이 보이기 시작하고 시선이 상판으로 모입니다.'},
+    {id:'Q3',act:'5막 · 절정',name:'초밥',lx:1300,h:100,i:30,l:45,g:30,k:3000,img:'render_1300',note:'대비 약 2.5 : 1 · 앞 70 : 뒤 30',story:'카운터 할로겐 100%. 쥐고, 올리고, 내미는 손 — 생선의 색과 윤기가 가장 또렷한 순간, 주인공의 독백입니다.'},
+    {id:'Q4',act:'6막 · 하강',name:'마무리 식사',lx:900,h:69,i:35,l:50,g:40,k:3000,img:'render_900',note:'—',story:'국과 마키. 에피타이저와 같은 높이로 내려와 상승과 대칭을 이룹니다. 긴장이 풀리기 시작합니다.'},
+    {id:'Q5',act:'6막 · 하강',name:'디저트와 차',lx:700,h:54,i:40,l:55,g:40,k:3000,img:'render_700',note:'—',story:'셰프는 칼을 내려놓고 손님과 대화합니다. 무대에서 객석 쪽으로 반걸음.'},
+    {id:'EV',act:'6막 · 특별 장면 (제안)',name:'몰디브의 바다',lx:700,h:54,i:40,l:55,g:40,k:5700,ev:true,img:'render_event',note:'밝기는 Q5 그대로, 색만 5,700K 푸른빛 — 할로겐·테두리 간접을 색온도 조절형으로(제안)',story:'기념일·생일 디저트 때 한 번만 쓰는 이벤트 씬. 밝기는 디저트(Q5) 그대로 두고 빛의 색만 3,000K에서 5,700K의 맑고 푸른빛으로 바꿉니다. 같은 공간이 잠깐 몰디브의 바다처럼 서늘해졌다가 다시 따뜻하게 돌아옵니다. 지금의 3,000K 고정 기구로는 안 되고, 카운터 할로겐과 등박스 테두리 간접을 색온도 조절형(3,000–5,700K)으로 바꿔야 하는 제안입니다.'},
+    {id:'Q6',act:'커튼콜',name:'마무리 인사',lx:400,h:31,i:40,l:60,g:60,k:3000,img:'render_400',note:'퇴장 동선 쪽으로 홀을 남김 · 사각등이 셰프를 남김',story:'테두리 간접광만 은은히 남고 홀이 조금 열립니다. 할로겐이 먼저 내려가고 사각등이 셰프를 남깁니다 — 등장 때의 빛을 거꾸로. 셰프가 인사하고 한 발 물러납니다.'}
+  ];
+  const lxOf = c => c.lx ? `약 ${c.lx.toLocaleString('en-US')} lx` : c.lxText;
+
+  /* ---------- deck navigation ---------- */
+  const deck = $('deck'), slides = [...deck.querySelectorAll('.slide')];
+  slides.forEach((s, i) => s.id = 's' + (i + 1));
+  let cur = 0;
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); deck.scrollTo({left: i * deck.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  $('prev').addEventListener('click', () => go(cur - 1));
+  $('next').addEventListener('click', () => go(cur + 1));
+  /* ---------- fullscreen ---------- */
+  const fsBtn = $('fs'), fsNote = $('fsNote'), root = document.documentElement;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  let fsT = null;
+  async function toggleFs() {
+    try {
+      if (fsEl()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else { const r = root.requestFullscreen || root.webkitRequestFullscreen; if (!r) throw new Error('none'); await r.call(root); }
+    } catch (err) {
+      fsNote.textContent = '이 화면에서는 전체화면이 막혀 있습니다. 사이트를 새 탭에서 열고 다시 누르거나, 브라우저 전체 화면(Windows F11 · Mac ⌃⌘F)을 쓰세요.';
+      fsNote.classList.add('on'); clearTimeout(fsT); fsT = setTimeout(() => fsNote.classList.remove('on'), 6000);
+    }
+  }
+  function fsSync() {
+    const on = !!fsEl(); fsBtn.textContent = on ? '전체화면 닫기' : '전체화면'; fsBtn.setAttribute('aria-pressed', String(on));
+    setTimeout(() => deck.scrollTo({left: cur * deck.clientWidth, behavior: 'auto'}), 80);
+  }
+  fsBtn.addEventListener('click', toggleFs);
+  document.addEventListener('fullscreenchange', fsSync); document.addEventListener('webkitfullscreenchange', fsSync);
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); toggleFs(); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+  const onSlide = i => {
+    if (i === cur && $('count').dataset.init) return;
+    cur = i; $('count').dataset.init = 1;
+    $('count').textContent = `${i + 1} / ${slides.length}`;
+    $('ttl').textContent = slides[i].dataset.title;
+    $('prog').style.width = ((i + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
+    $('prev').disabled = i === 0; $('next').disabled = i === slides.length - 1;
+    if (slides[i].querySelector('#sim')) startPlay(); else stopPlay(false);
+    active3d = !!slides[i].querySelector('#v3d');
+    if (active3d) { resize3d(); }
+  };
+  let st;
+  deck.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => onSlide(Math.round(deck.scrollLeft / deck.clientWidth)), 60); }, {passive:true});
+  addEventListener('resize', () => { deck.scrollLeft = cur * deck.clientWidth; });
+
+  /* ---------- arc chart ---------- */
+  const P = [{s:'서막',lx:null},{s:'1막',lx:290},{s:'2막',lx:null},{s:'3막',lx:600,d:46},{s:'4막',lx:900,d:69},{s:'5막',lx:1300,d:100},{s:'6막',lx:900,d:69},{s:'6막',lx:700,d:54},{s:'커튼콜',lx:400,d:31},{s:'에필로그',lx:null}];
+  const arcSvg = $('arcSvg');
+  function drawArc() {
+    const W = arcSvg.clientWidth, H = arcSvg.clientHeight; if (!W) return;
+    const pl = 34, pr = 34, top = 44, bot = 50, n = P.length;
+    const x = i => pl + i * (W - pl - pr) / (n - 1), y = v => H - bot - v / 1400 * (H - top - bot);
+    const pts = P.map((p, i) => ({p, i})).filter(o => o.p.lx !== null);
+    const narrow = W < 560;
+    let h = `<line x1="${pl}" x2="${W - pr}" y1="${H - bot}" y2="${H - bot}" stroke="#3a4050"/>`;
+    const sx = (x(2) + x(3)) / 2;
+    h += `<rect x="${x(0) - 18}" y="${top - 18}" width="${sx - x(0) + 18}" height="${H - bot - top + 18}" fill="#fff" opacity=".04"/>`;
+    h += `<text x="${x(0) - 10}" y="${top - 4}" fill="#a49c8e" font-size="13">진입 · 고정 조명</text><text x="${sx + 10}" y="${top - 4}" fill="#a49c8e" font-size="13">코스 · 셰프의 디밍 큐</text>`;
+    for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; h += `<line x1="${x(a.i)}" y1="${y(a.p.lx)}" x2="${x(b.i)}" y2="${y(b.p.lx)}" stroke="#6b6458" stroke-width="2" ${b.i - a.i > 1 ? 'stroke-dasharray="4 4"' : ''}/>`; }
+    pts.forEach(o => { const pk = o.p.lx === 1300; h += `<circle cx="${x(o.i)}" cy="${y(o.p.lx)}" r="${pk ? 8 : 5}" fill="${pk ? '#c9a15a' : '#ffd19a'}"/><text x="${x(o.i)}" y="${y(o.p.lx) - 14}" text-anchor="middle" fill="${pk ? '#c9a15a' : '#ece6da'}" font-size="14" font-weight="${pk ? 700 : 400}">${o.p.lx.toLocaleString('en-US')}</text>`; });
+    P.forEach((p, i) => { if (narrow && i % 2 === 1 && i !== 5) return; h += `<text x="${x(i)}" y="${H - bot + 22}" text-anchor="middle" fill="#ece6da" font-size="13">${esc(p.s)}</text>`; if (!narrow) h += `<text x="${x(i)}" y="${H - bot + 40}" text-anchor="middle" fill="#a49c8e" font-size="12">${p.d ? '할로겐 ' + p.d + '%' : '고정'}</text>`; });
+    arcSvg.innerHTML = h;
+  }
+  const roArc = new ResizeObserver(drawArc); roArc.observe(arcSvg);
+
+  /* ---------- course simulator ---------- */
+  const sim = $('sim');
+  [...new Set(CUES.map(c => c.img))].forEach(n => { const im = new Image(); im.src = `img/${n}.jpg`; im.alt = ''; im.dataset.k = n; sim.insertBefore(im, $('simTag')); });
+  $('cueBtns').innerHTML = CUES.map((c, i) => `<button class="btn" data-i="${i}" aria-pressed="false">${c.id} ${esc(c.name)}</button>`).join('');
+  let ci = 0, timer = null, playing = true;
+  function setCue(i) {
+    ci = i; const c = CUES[i];
+    sim.querySelectorAll('img').forEach(im => im.classList.toggle('on', im.dataset.k === c.img));
+    $('simTag').textContent = `${c.id} · ${c.name} · ${lxOf(c)} · ${c.k.toLocaleString('en-US')}K`; sim.classList.toggle('ev', !!c.ev);
+    $('cueAct').textContent = c.act; $('cueName').textContent = c.name;
+    $('cueLux').innerHTML = c.lx ? `${c.lx.toLocaleString('en-US')}<small>lx · 카운터 상판 · ${c.k.toLocaleString('en-US')}K</small>` : `${c.k.toLocaleString('en-US')}K<small>${esc(c.lxText) + ' · 사각등 3 + 조형등'}</small>`;
+    $('fG').style.width = c.g + '%'; $('vG').textContent = c.g + '%';
+    $('fH').style.width = c.h + '%'; $('vH').textContent = c.h + '%';
+    $('fI').style.width = c.i + '%'; $('vI').textContent = c.i + '%';
+    $('fL').style.width = c.l + '%'; $('vL').textContent = c.l + '%';
+    $('cueStory').textContent = c.story;
+    $('cueBtns').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  }
+  function startPlay() { if (!playing) return; clearInterval(timer); timer = setInterval(() => setCue((ci + 1) % CUES.length), 2400); }
+  function stopPlay(user) { clearInterval(timer); timer = null; if (user) { playing = false; $('play').textContent = '자동 재생'; $('play').setAttribute('aria-pressed', 'false'); } }
+  $('cueBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stopPlay(true); setCue(+b.dataset.i); });
+  $('play').addEventListener('click', () => { if (playing) stopPlay(true); else { playing = true; $('play').textContent = '자동 재생 멈춤'; $('play').setAttribute('aria-pressed', 'true'); setCue((ci + 1) % CUES.length); startPlay(); } });
+  setCue(0);
+  document.querySelectorAll('[data-cue]').forEach(bt => bt.addEventListener('click', () => { stopPlay(true); setCue(CUES.findIndex(c => c.id === bt.dataset.cue)); go(slides.indexOf(sim.closest('.slide'))); }));
+
+  /* ---------- cue sheet ---------- */
+  const rows = [
+    ['고정','서막 객석 입구','—','—','—','—','—','명판 다운라이트 · 자동문 측면 세로 간접조명'],
+    ['고정','1막 자동문 개방 · 세로 슬릿','바닥 약 290 lx','—','—','—','—','슬릿 양옆 숨긴 LED · 풋라이트'],
+    ['고정','2막 조경 코너','—','—','—','—','—','조경 다운라이트(잎 그림자) · 벽부등 디밍']
+  ].concat(CUES.map(c => [c.id, `${c.act.split(' · ')[0]} ${c.name}`, lxOf(c), c.h + '%', c.i + '%' + (c.ev ? ' (5,700K)' : ''), c.l + '%', c.g + '%', c.note]));
+  $('cueBody').innerHTML = rows.map(r => `<tr>${r.map((v, k) => `<td${k >= 2 && k <= 6 ? ' class="n"' : ''}>${esc(v)}</td>`).join('')}</tr>`).join('');
+
+  /* ---------- 3D model ---------- */
+  let active3d = false, resize3d = () => {};
+  const LEG = [
+    ['1','상가 복도에서 자동문으로 — 명판 다운라이트, 문틀 세로 간접'],
+    ['2','문이 열리면 정면의 세로 슬릿 — 양옆 숨긴 LED. 벽 뒷면은 POS 선반마다 위로 쏘는 간접만'],
+    ['3','오른쪽으로 돌아 내려간다 — 슬릿 벽 아래 풋라이트 하나'],
+    ['4','조경 코너 — 나무 위 다운라이트의 잎 그림자, 탄화목 벽부등'],
+    ['5','왼쪽으로 꺾어 홀로 — 벽 상부장 하부 간접광만'],
+    ['6','카운터 — 흰 등박스, 사각등 3(작업대) + 1(뒤 벽 조형), 할로겐'],
+    ['7','주방 — 홀에서 보이지 않게']
+  ];
+  $('legend').innerHTML = LEG.map(l => `<li><b>${l[0]}</b><span>${esc(l[1])}</span></li>`).join('');
+  $('cues3d').innerHTML = CUES.map((c, i) => `<button class="btn" data-i="${i}" aria-pressed="${c.id === 'Q3'}">${c.id}</button>`).join('');
+
+  function build3d() {
+    const T = window.THREE;
+    if (!T || !T.WebGLRenderer) { $('fb3d').style.display = 'flex'; return; }
+    const box = $('v3d'), cv = $('c3d');
+    let rnd;
+    try { rnd = new T.WebGLRenderer({canvas:cv, antialias:true}); } catch (e) { $('fb3d').style.display = 'flex'; return; }
+    rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
+    rnd.outputEncoding = T.sRGBEncoding;
+    rnd.shadowMap.enabled = true; rnd.shadowMap.type = T.PCFSoftShadowMap;
+    rnd.toneMapping = T.ACESFilmicToneMapping; rnd.toneMappingExposure = 1.2;
+    const sc = new T.Scene(); sc.background = new T.Color(0x07090d);
+    /* plan coordinates in metres: X along the 12.91 m length (0 = mall facade), Z across the 3.68 m width (0 = north wall), Y up */
+    const OX = 6.45, OZ = 1.84, CH = 2.69, BOXY = 2.62;
+    const P3 = (x, y, z) => new T.Vector3(x - OX, y, z - OZ);
+    const cam = new T.PerspectiveCamera(38, 1, 0.05, 100);
+    const ctl = T.OrbitControls ? new T.OrbitControls(cam, cv) : null;
+    if (ctl) { ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 1.2; ctl.maxDistance = 22; }
+    const M = (c, o) => new T.MeshStandardMaterial(Object.assign({color:c, roughness:.85, metalness:0}, o || {}));
+    const add = (geo, mat, x, y, z, cast, recv) => { const m = new T.Mesh(geo, mat); m.position.copy(P3(x, y, z)); m.castShadow = !!cast; m.receiveShadow = recv !== false; sc.add(m); return m; };
+    const B = (w, h, d) => new T.BoxGeometry(w, h, d);
+    const glow = (c, k) => new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k || 1)});
+    /* walls are single-sided planes facing into the room, so the outside view sees straight in (dollhouse) */
+    const wall = (x0, z0, x1, z1, y0, y1, mat) => {
+      const len = Math.hypot(x1 - x0, z1 - z0), h = y1 - y0;
+      const m = new T.Mesh(new T.PlaneGeometry(len, h), mat);
+      m.position.copy(P3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
+      m.rotation.y = Math.atan2(-(z1 - z0), x1 - x0) + Math.PI; m.receiveShadow = true; sc.add(m); return m;
+    };
+    const mFloor = M(0x2e2e30, {roughness:.7}), mPlaster = M(0x38332e), mBlack = M(0x111113), mWood = M(0x231912), mOak = M(0xa8743f), mStone = M(0xdcd4c6, {roughness:.55}), mBody = M(0x2a211b), mCeil = M(0x141416);
+    add(B(12.91, .02, 3.68), mFloor, 6.455, -.01, 1.84);
+    /* raised hall platform (단상): guests sit higher than the chef. PH = assumed riser height */
+    const PH = .15, mDais = M(0x34322f, {roughness:.65});
+    add(B(7.15, PH, 1.29), mDais, 5.175, PH / 2, 3.035, true);
+    add(B(1.83, PH, 2.39), mDais, 3.115, PH / 2, 1.195, true);
+    add(B(2.6, .02, 3.68), M(0x9a9a9e, {roughness:.5}), -1.3, -.01, 1.84);
+    const ceil = new T.Mesh(new T.PlaneGeometry(12.91, 3.68), mCeil); ceil.rotation.x = Math.PI / 2; ceil.position.copy(P3(6.455, CH, 1.84)); sc.add(ceil);
+    wall(12.91, 0, 0, 0, 0, CH, mPlaster);
+    wall(0, 3.68, 12.91, 3.68, 0, CH, mPlaster);
+    wall(12.91, 3.68, 12.91, 0, 0, CH, mPlaster);
+    wall(0, 0, 0, .165, 0, CH, mPlaster); wall(0, 1.4, 0, 3.68, 0, CH, mPlaster); wall(0, .165, 0, 1.4, 2.4, CH, mPlaster);
+    add(B(1.2, .02, .02), mBlack, .6, 0, 3.15);
+    wall(0, 3.13, 1.2, 3.13, 0, CH, mWood);
+    add(B(1.2, .03, .55), mFloor, .6, .012, 3.4);
+    /* entrance: oak portal, vertical LED in the jamb, nameplate with its downlight */
+    add(B(.06, 2.45, .06), mOak, -.08, 1.225, .14); add(B(.06, 2.45, .06), mOak, -.08, 1.225, 1.43); add(B(.06, .06, 1.35), mOak, -.08, 2.45, .78);
+    add(B(.02, 2.3, .02), glow(0xffd19a, 1.3), -.05, 1.17, 1.4);
+    add(B(.03, .3, .12), mBlack, -.03, 1.5, 1.72);
+    const nameL = new T.SpotLight(0xffd19a, .8, 1.2, .5, .6, 2); nameL.position.copy(P3(-.08, 1.85, 1.72)); nameL.target.position.copy(P3(-.02, 1.2, 1.72)); sc.add(nameL, nameL.target);
+    /* slit wall (x 1.4–1.6): two black panels, recessed white plaster lit only from the two side returns; the hall side carries only the back-bar shelves */
+    add(B(.2, CH, .66), mBlack, 1.5, CH / 2, .33, true);
+    add(B(.2, CH, 1.25), mBlack, 1.5, CH / 2, 1.515, true);
+    const slitFace = add(new T.PlaneGeometry(.23, CH), glow(0xfff1dc, 1.1), 1.58, CH / 2, .775); slitFace.rotation.y = -Math.PI / 2;
+    add(B(.02, CH, .23), mBlack, 1.595, CH / 2, .775);
+    add(B(.02, CH - .05, .015), glow(0xffd19a, 1.5), 1.5, CH / 2, .668); add(B(.02, CH - .05, .015), glow(0xffd19a, 1.5), 1.5, CH / 2, .882);
+    for (let k = 0; k < 7; k++) { const d = add(new T.CylinderGeometry(.035, .035, .006, 20), M(0x4a3f33, {metalness:.6, roughness:.4}), 1.56, 1.05 + k * .09, .775, false, false); d.rotation.z = Math.PI / 2; }
+    const slitL = new T.PointLight(0xffd19a, .8, 2.4, 2); slitL.position.copy(P3(1.3, 1.3, .78)); sc.add(slitL);
+    add(B(.02, .05, .08), glow(0xffd19a, 1.4), 1.39, .18, 2.0);
+    const footL = new T.SpotLight(0xffd19a, .7, 1.4, .9, .6, 2); footL.position.copy(P3(1.37, .18, 2.0)); footL.target.position.copy(P3(.9, 0, 2.1)); sc.add(footL, footL.target);
+    add(B(.6, .9, 1.0), mWood, 1.9, .45, 1.55, true);
+    const wc = document.createElement('canvas'); wc.width = 4; wc.height = 64; const wx = wc.getContext('2d'); const wg = wx.createLinearGradient(0, 64, 0, 0); wg.addColorStop(0, 'rgba(255,209,154,.95)'); wg.addColorStop(1, 'rgba(255,209,154,0)'); wx.fillStyle = wg; wx.fillRect(0, 0, 4, 64);
+    const washTex = new T.CanvasTexture(wc), washM = new T.MeshBasicMaterial({map:washTex, transparent:true, opacity:.55, depthWrite:false, blending:T.AdditiveBlending});
+    [1.5, 1.7, 1.95, 2.15].forEach((y, k, a) => {
+      add(B(.35, .04, 1.0), mBlack, 1.775, y, 1.55, true);
+      add(B(.015, .012, .96), glow(0xffd19a, 1.5), 1.615, y + .027, 1.55);
+      const h = (a[k + 1] || 2.5) - y - .03, wp = new T.Mesh(new T.PlaneGeometry(.96, h), washM); wp.position.copy(P3(1.603, y + .02 + h / 2, 1.55)); wp.rotation.y = Math.PI / 2; sc.add(wp);
+    });
+    const shelfL = new T.PointLight(0xffd19a, .35, 1.4, 2); shelfL.position.copy(P3(1.75, 2.0, 1.55)); sc.add(shelfL);
+    add(B(.6, 1.8, .6), M(0x2b2b2e), 1.9, .9, .35, true);
+    /* garden nook (SW corner, charred-wood wall at z 3.13) */
+    add(new T.CylinderGeometry(.018, .03, 1.3, 8), M(0x5a4636), .33, .65, 2.86, true);
+    const leafM = M(0x6fae3d, {roughness:.7}), leafG = new T.SphereGeometry(1, 6, 4);
+    let s = 7; const r01 = () => (s = s * 16807 % 2147483647) / 2147483647;
+    for (let k = 0; k < 150; k++) { const a = r01() * 6.28, r = .05 + r01() * .3, yy = .7 + r01() * .8; const lf = add(leafG, leafM, .38 + Math.cos(a) * r * .8, yy, 2.86 + Math.sin(a) * r * .5, true); const q = .018 + r01() * .012; lf.scale.set(q * 1.9, q * .35, q); lf.rotation.set(r01() * .8, r01() * 6.28, r01() * .8); }
+    add(new T.SphereGeometry(.22, 10, 8), M(0x6c8a2a), .32, .02, 2.98).scale.set(1.1, .25, .6);
+    const gSpot = new T.SpotLight(0xffd19a, 2.4, 5, .45, .5, 1.6); gSpot.position.copy(P3(.42, CH - .05, 2.72)); gSpot.target.position.copy(P3(.36, 0, 2.9)); gSpot.castShadow = true; gSpot.shadow.mapSize.set(1024, 1024); gSpot.shadow.bias = -.0005; sc.add(gSpot, gSpot.target);
+    add(new T.CylinderGeometry(.045, .045, .015, 16), glow(0xfff1dc, 1.1), .42, CH - .01, 2.72);
+    add(B(.16, .3, .03), glow(0xfff1dc, 1.2), .78, 1.55, 3.115); add(B(.17, .03, .035), mOak, .78, 1.55, 3.11);
+    const wl = new T.PointLight(0xffd19a, .6, 1.6, 2); wl.position.copy(P3(.78, 1.55, 3.0)); sc.add(wl);
+    /* south wall: distribution box + coat storage, then upper cabinets with LED washing the wall; linear cove along the corridor */
+    add(B(.4, 2.0, .54), M(0x2b2b2e), 1.8, PH + 1.0, 3.41, true);
+    add(B(1.35, 2.0, .54), mWood, 2.68, PH + 1.0, 3.41, true);
+    add(B(3.5, .6, .35), mWood, 6.08, 2.25, 3.505, true);
+    add(B(3.46, .012, .02), glow(0xffd19a, 1.4), 6.08, 1.945, 3.4);
+    [4.9, 6.08, 7.26].forEach(x => { const p = new T.PointLight(0xffd19a, .4, 1.8, 2); p.position.copy(P3(x, 1.85, 3.55)); sc.add(p); });
+    const cabWash = new T.Mesh(new T.PlaneGeometry(3.46, 1.1), new T.MeshBasicMaterial({map:washTex, transparent:true, opacity:.4, depthWrite:false, blending:T.AdditiveBlending})); cabWash.rotation.set(0, Math.PI, Math.PI); cabWash.position.copy(P3(6.08, 1.38, 3.675)); sc.add(cabWash);
+    /* counter (plan 2026.10.08): guest top 400 at h 750 on the south and west arms, 150 serving ledge, chef work counter 700 at h 900 with two under-counter fridges */
+    const CX0 = 4.03, CX1 = 8.71;
+    const GT = PH + .75;
+    add(B(CX1 - CX0, .05, .4), mStone, (CX0 + CX1) / 2, GT, 2.19, true);
+    add(B(CX1 - CX0, GT - .03, .36), mBody, (CX0 + CX1) / 2, (GT - .03) / 2, 2.19, true);
+    add(B(.4, .05, 1.99), mStone, CX0 + .2, GT, .995, true);
+    add(B(.36, GT - .03, 1.99), mBody, CX0 + .2, (GT - .03) / 2, .995, true);
+    const LT = GT + .025 + .09;
+    add(B(CX1 - CX0 - .4, .03, .15), mStone, (CX0 + .4 + CX1) / 2, LT - .015, 1.915, true);
+    add(B(CX1 - CX0 - .4, LT - .03, .14), mBody, (CX0 + .4 + CX1) / 2, (LT - .03) / 2, 1.915, true);
+    add(B(.15, .03, 1.84), mStone, CX0 + .475, LT - .015, .92, true);
+    add(B(.14, LT - .03, 1.84), mBody, CX0 + .475, (LT - .03) / 2, .92, true);
+    add(B(CX1 - 4.97, .04, .7), M(0xbfb6a6, {roughness:.5}), (4.97 + CX1) / 2, .83, 1.49, true);
+    add(B(CX1 - 4.97, .81, .7), M(0x3a3a3c, {metalness:.4, roughness:.45}), (4.97 + CX1) / 2, .405, 1.49, true);
+    add(B(.37, .04, 1.84), M(0xbfb6a6, {roughness:.5}), 4.78, .83, .92, true);
+    add(B(.37, .81, 1.84), mBody, 4.78, .405, .92, true);
+    add(B(3.0, .9, .35), mBody, 6.5, .45, .175, true);
+    add(B(3.0, .03, .36), M(0xbfb6a6), 6.5, .915, .18);
+    add(B(.46, .9, .35), M(0x8f9296, {metalness:.6, roughness:.35}), 8.25, .45, .175, true);
+    const ring = add(new T.TorusGeometry(.15, .022, 10, 40), M(0x9a5a3a, {metalness:.7, roughness:.35}), 4.785 + 3.77 / 6, 1.45, .03, true);
+    add(B(.12, .02, .12), glow(0xfff1dc, .9), 4.785 + 3.77 / 6, BOXY - .01, .38);
+    const ringL = new T.SpotLight(0xffd19a, 1.4, 3, .22, .4, 2); ringL.position.copy(P3(4.785 + 3.77 / 6, BOXY - .02, .38)); ringL.target.position.copy(P3(4.785 + 3.77 / 6, 1.45, 0)); ringL.castShadow = true; ringL.shadow.mapSize.set(512, 512); sc.add(ringL, ringL.target);
+    /* chairs: 7 facing north along the south arm, 3 facing east along the west arm */
+    const chairM = M(0x7b4a2c, {roughness:.6});
+    const chair = (x, z, rot) => {
+      const g = new T.Group();
+      const seat = new T.Mesh(B(.42, .05, .42), chairM); seat.position.y = .46; seat.castShadow = true;
+      const back = new T.Mesh(B(.42, .34, .04), chairM); back.position.set(0, .66, .2); back.castShadow = true;
+      g.add(seat, back);
+      [[-.18, -.18], [.18, -.18], [-.18, .18], [.18, .18]].forEach(([a, b]) => { const l = new T.Mesh(B(.03, .45, .03), M(0x1a1512)); l.position.set(a, .225, b); g.add(l); });
+      g.position.copy(P3(x, PH, z)); g.rotation.y = rot; sc.add(g);
+    };
+    [4.85, 5.39, 5.95, 6.5, 7.04, 7.59, 8.14].forEach(x => chair(x, 2.7, 0));
+    [.52, 1.07, 1.62].forEach(z => chair(3.62, z, -Math.PI / 2));
+    const chef = new T.Group(); const cm = M(0xf2efe8);
+    const body = new T.Mesh(new T.CylinderGeometry(.17, .2, 1.15, 14), cm); body.position.y = .575; body.castShadow = true;
+    const head = new T.Mesh(new T.SphereGeometry(.12, 14, 12), M(0xd9b48f)); head.position.y = 1.29; head.castShadow = true;
+    const arm = new T.Mesh(B(.5, .08, .1), cm); arm.position.set(0, 1.0, .2); arm.castShadow = true;
+    chef.add(body, head, arm); chef.position.copy(P3(6.5, 0, .9)); sc.add(chef);
+    /* ceiling light box (RCP: 3.7 × 1.55, underside h ≈ 2.62) with a 150 rim channel of indirect light */
+    const lb = new T.Mesh(new T.PlaneGeometry(3.77, 1.51), M(0xf4f1ea)); lb.rotation.x = Math.PI / 2; lb.position.copy(P3(6.67, BOXY, .925)); sc.add(lb);
+    const rimM = new T.MeshBasicMaterial({color:0xffd19a, side:T.DoubleSide});
+    const rim = (x, z, w, d) => { const m = new T.Mesh(new T.PlaneGeometry(w, d), rimM); m.rotation.x = Math.PI / 2; m.position.copy(P3(x, BOXY + .06, z)); sc.add(m); };
+    rim(6.67, .1, 4.07, .12); rim(6.67, 1.75, 4.07, .12); rim(4.69, .925, .12, 1.77); rim(8.65, .925, .12, 1.77);
+    const rimL = new T.PointLight(0xffd19a, .6, 3.2, 2); rimL.position.copy(P3(6.67, BOXY - .2, .925)); sc.add(rimL);
+    /* square lights at the centre of each third of the light box (x 4.785–8.555) */
+    const SQ = [0, 1, 2].map(k => 4.785 + 3.77 * (2 * k + 1) / 6);
+    const sqL = [];
+    SQ.map(x => [x, 1.41]).forEach(([x, z]) => { add(B(.12, .02, .12), glow(0xfff1dc, .9), x, BOXY - .01, z); const sp = new T.SpotLight(0xffd19a, .9, 3, .3, .5, 2); sqL.push(sp); sp.position.copy(P3(x, BOXY - .02, z)); sp.target.position.copy(P3(x + .05, .85, z + .08)); sc.add(sp, sp.target); });
+    /* dimmable circuits: counter halogens (5 front + 3 side), hall halogens */
+    const hal = [];
+    [[4.88, 1.99], [5.79, 1.99], [6.71, 1.99], [7.63, 1.99], [8.55, 1.99], [4.45, .47], [4.45, .96], [4.45, 1.39]].forEach(([x, z], k) => {
+      const sp = new T.SpotLight(0xffd19a, 2, 4, .42, .55, 1.6); sp.position.copy(P3(x, CH - .02, z)); sp.target.position.copy(P3(x, GT, k < 5 ? z + .1 : z)); sc.add(sp, sp.target); hal.push(sp);
+      add(new T.CylinderGeometry(.035, .035, .015, 12), glow(0xffd19a), x, CH - .01, z);
+    });
+    hal[2].castShadow = true; hal[2].shadow.mapSize.set(512, 512);
+    const hall = [];
+    [[3.12, .6], [3.12, 1.8], [4.19, 3.05], [7.99, 3.05], [.71, .2], [.7, 1.6]].forEach(([x, z]) => {
+      const sp = new T.SpotLight(0xffd19a, 1.2, 4, .5, .6, 1.6); sp.position.copy(P3(x, CH - .02, z)); sp.target.position.copy(P3(x, x > 1.6 ? PH : 0, z)); sc.add(sp, sp.target); hall.push(sp);
+      add(new T.CylinderGeometry(.035, .035, .015, 12), glow(0xffd19a, .9), x, CH - .01, z);
+    });
+    /* kitchen wall (x 8.75–8.95) with the chef pass and the corridor door, kitchen beyond */
+    add(B(.2, CH, .3), mPlaster, 8.85, CH / 2, .15); add(B(.2, CH, 1.55), mPlaster, 8.85, CH / 2, 1.85); add(B(.2, CH, .03), mPlaster, 8.85, CH / 2, 3.665);
+    add(B(.2, CH - 2.1, .7), mPlaster, 8.85, 2.1 + (CH - 2.1) / 2, .65); add(B(.2, CH - 2.1, 1.0), mPlaster, 8.85, 2.1 + (CH - 2.1) / 2, 3.15);
+    add(B(3.8, .9, .7), M(0xb9bcc2, {metalness:.5, roughness:.4}), 10.9, .45, .4);
+    add(B(.7, .9, 2.4), M(0xb9bcc2, {metalness:.5, roughness:.4}), 12.4, .45, 1.9);
+    const kit = new T.PointLight(0xeef2ff, 1.0, 5, 2); kit.position.copy(P3(10.9, 2.3, 1.8)); sc.add(kit);
+    sc.add(new T.HemisphereLight(0x9aa3b8, 0x1a1612, .18));
+    const mall = new T.PointLight(0xe8eefc, 1.4, 6, 2); mall.position.copy(P3(-1.4, 2.4, .8)); sc.add(mall);
+    /* guest path */
+    const pathPts = [[-1.1, .78], [1.0, .78], [.75, 1.6], [.65, 2.45], [1.35, 2.75], [1.75, 2.85], [3.2, 3.05], [5.2, 3.08]].map(([x, z]) => P3(x, x >= 1.6 ? PH + .03 : .03, z));
+    const curve = new T.CatmullRomCurve3(pathPts, false, 'catmullrom', .25);
+    const pathLine = new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(160)), new T.LineDashedMaterial({color:0xc9a15a, dashSize:.12, gapSize:.08}));
+    pathLine.computeLineDistances(); sc.add(pathLine);
+    const dot = new T.Mesh(new T.SphereGeometry(.06, 12, 10), new T.MeshBasicMaterial({color:0xc9a15a})); sc.add(dot);
+    const labs = [['1', -.08, 2.62, .78], ['2', 1.45, 2.85, .3], ['3', 1.15, 1.0, 1.6], ['4', .4, 1.9, 2.95], ['5', 3.6, 2.45, 3.62], ['6', 6.67, 2.85, .925], ['7', 10.9, 1.8, 1.8]];
+    const labWrap = $('labs');
+    labWrap.innerHTML = labs.map(l => `<div class="lab" data-n="${l[0]}"><b>${l[0]}</b>${esc(['자동문','세로 슬릿','우측으로','조경 코너','상부장 간접','카운터','주방'][+l[0] - 1])}</div>`).join('');
+    const labEls = [...labWrap.children];
+    const VIEWS = {
+      all:{p:[5.4, 13.6, -6.4], t:[5.2, 0, 2.0]},
+      entry:{p:[-2.4, 1.7, .78], t:[1.5, 1.35, .78]},
+      garden:{p:[1.05, 1.8, 1.05], t:[.4, .45, 3.0]},
+      counter:{p:[3.25, 1.95, 3.3], t:[6.3, 1.0, 1.0]}
+    };
+    let tw = null;
+    function view(k, instant) {
+      const v = VIEWS[k], tp = P3(...v.p), tt = P3(...v.t);
+      if (instant || !ctl) { cam.position.copy(tp); if (ctl) ctl.target.copy(tt); cam.lookAt(tt); tw = null; return; }
+      tw = {p0:cam.position.clone(), t0:ctl.target.clone(), p1:tp, t1:tt, t:0};
+    }
+    $('views').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('views').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); view(b.dataset.view); });
+    let tgt = {h:1, i:.3, l:.45, g:.3, c:0}; const now = {h:1, i:.3, l:.45, g:.3, c:0};
+    function cue3d(i) { const c = CUES[i]; tgt = {h:c.h / 100, i:c.i / 100, l:c.l / 100, g:c.g / 100, c:c.ev ? 1 : 0}; $('cues3d').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i))); }
+    $('cues3d').addEventListener('click', e => { const b = e.target.closest('button'); if (b) cue3d(+b.dataset.i); });
+    cue3d(CUES.findIndex(c => c.id === 'Q3'));
+    view('all', true);
+    resize3d = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; rnd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const ro3 = new ResizeObserver(resize3d); ro3.observe(box);
+    const v = new T.Vector3(), ray = new T.Raycaster(), occl = sc.children.filter(o => (o.isMesh || o.isGroup) && o !== dot);
+    let tt0 = performance.now(), fc = 0; const hidden = labs.map(() => false);
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!active3d) return;
+      const dt = Math.min(.05, (t - tt0) / 1000); tt0 = t;
+      ['h', 'i', 'l', 'g', 'c'].forEach(k => now[k] += (tgt[k] - now[k]) * Math.min(1, dt * 2.5));
+      const cw = now.c; hal.forEach(sp => { sp.intensity = 2.4 * now.h; sp.color.setRGB(1 - .07 * cw, .82 + .14 * cw, .6 + .4 * cw); });
+      sqL.forEach(sp => sp.intensity = 1.8 * now.g);
+      hall.forEach(sp => sp.intensity = 1.5 * now.l);
+      const g = .25 + now.i * 1.4; rimM.color.setRGB(g * (1 - .78 * cw), g * (.82 - .12 * cw), g * (.6 + .4 * cw));
+      rimL.intensity = .9 * now.i; rimL.color.setRGB(1 - .75 * cw, .82 - .1 * cw, .6 + .4 * cw);
+      if (tw) { tw.t = Math.min(1, tw.t + dt / 1.2); const e = tw.t < .5 ? 2 * tw.t * tw.t : 1 - (-2 * tw.t + 2) ** 2 / 2; cam.position.lerpVectors(tw.p0, tw.p1, e); ctl.target.lerpVectors(tw.t0, tw.t1, e); if (tw.t >= 1) tw = null; }
+      dot.position.copy(curve.getPoint((t / 9000) % 1));
+      if (ctl) ctl.update();
+      rnd.render(sc, cam);
+      const w = box.clientWidth, h = box.clientHeight;
+      if (fc++ % 8 === 0) labs.forEach((l, k) => { const q = P3(l[1], l[2], l[3]), d = q.distanceTo(cam.position); ray.set(cam.position, q.clone().sub(cam.position).normalize()); ray.far = d; const hit = ray.intersectObjects(occl, true)[0]; hidden[k] = !!hit && hit.distance < d - .3; });
+      labs.forEach((l, k) => { v.copy(P3(l[1], l[2], l[3])).project(cam); const vis = !hidden[k] && v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05; labEls[k].style.display = vis ? '' : 'none'; labEls[k].style.left = ((v.x + 1) / 2 * w) + 'px'; labEls[k].style.top = ((1 - v.y) / 2 * h - 4) + 'px'; });
+    }
+    requestAnimationFrame(frame);
+  }
+  try { build3d(); } catch (e) { $('fb3d').style.display = 'flex'; }
+
+  const start = parseInt((location.hash || '').replace('#s', ''), 10);
+  if (start > 1 && start <= slides.length) requestAnimationFrame(() => { deck.scrollLeft = (start - 1) * deck.clientWidth; onSlide(start - 1); });
+  else onSlide(0);
+}
+</script>
+</body>
+</html>
