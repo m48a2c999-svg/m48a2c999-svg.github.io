@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3b6e">
+<meta name="robots" content="noindex">
+<title>30일 실전 영어 회화 코스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1c1d21; --sub:#5f6470; --line:#e4e2dc;
+  --accent:#1f4fbf; --accent-soft:#e8eefc; --good:#1d8a55; --warn:#b5651d;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121317; --card:#1c1e24; --ink:#eceef2; --sub:#a3a8b4; --line:#2e3139;
+         --accent:#7da2ff; --accent-soft:#1f2a44; --good:#4fc28a; --warn:#e0a060; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.65;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.hero{padding:28px 0 18px}
+.hero .kicker{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.hero h1{font-size:26px;line-height:1.3;margin:6px 0 8px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--sub);font-size:15px}
+.progress{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.progress .row{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
+.progress .row b{color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:8px 0;margin:0 -16px;padding-left:16px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{display:inline-block;padding:7px 13px;margin-right:6px;border-radius:99px;font-size:14px;font-weight:600;
+  color:var(--sub);text-decoration:none;background:var(--card);border:1px solid var(--line)}
+nav.tabs a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{padding-top:22px;scroll-margin-top:56px}
+h2{font-size:21px;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 8px}
+p{margin:0 0 10px}
+.lead{color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:10px 0}
+.stages{display:grid;gap:10px;margin:12px 0}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;position:relative}
+.stage.biz{border:2px solid var(--accent);background:var(--accent-soft)}
+.stage .name{font-weight:700;font-size:16px}
+.stage .days{font-size:13px;color:var(--sub)}
+.stage .story{margin-top:8px;font-size:14.5px}
+.stage .gram{margin-top:6px;font-size:13.5px;color:var(--sub)}
+.stage .gate{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px}
+.stage .gate b{color:var(--accent)}
+.arrow{text-align:center;color:var(--sub);font-size:14px;margin:-4px 0}
+ul.tight{margin:6px 0 10px;padding-left:20px}
+ul.tight li{margin:3px 0}
+.routine{display:grid;gap:8px}
+.routine .step{display:grid;grid-template-columns:84px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.routine .t{font-weight:700;font-size:13.5px;color:var(--accent)}
+.routine .n{font-weight:700;font-size:15px}
+.routine .d{font-size:14px;color:var(--sub)}
+.en{font-family:inherit;font-weight:600}
+.rule{margin:10px 0;padding:12px 14px;background:var(--card);border-left:4px solid var(--accent);border-radius:8px}
+.rule .ex{display:block;margin-top:4px;font-size:14.5px;color:var(--sub)}
+.wrong{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+.wrong td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.wrong tr:last-child td{border-bottom:0}
+.wrong .x{color:#c0392b;text-decoration:line-through}
+.wrong .o{color:var(--good);font-weight:600}
+.wrong .why{color:var(--sub);font-size:13px}
+ol.pat{padding-left:22px;margin:6px 0}
+ol.pat li{margin:7px 0}
+ol.pat .ko{display:block;font-size:13.5px;color:var(--sub)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"▾";margin-left:auto;color:var(--sub);transition:transform .2s}
+details[open]>summary::after{transform:rotate(180deg)}
+details .body{padding:0 14px 14px}
+.answer summary{color:var(--accent);font-size:14px}
+.quiz{padding-left:22px;margin:6px 0}
+.quiz li{margin:5px 0}
+.dialog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.dialog p{margin:8px 0;font-size:15px}
+.dialog b{display:inline-block;min-width:52px}
+.dialog .m b{color:var(--warn)}
+.dialog .e b{color:var(--accent)}
+pre.tpl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;margin:8px 0}
+.day summary .num{flex:none;width:52px;font-size:12.5px;font-weight:700;color:var(--accent)}
+.day summary .ttl{flex:1}
+.day.done summary .ttl{color:var(--sub);text-decoration:line-through}
+.day .lbl{font-size:12.5px;font-weight:700;color:var(--sub);margin-top:10px;display:block}
+.day .pats{margin:4px 0 0;padding-left:18px}
+.day .pats li{margin:3px 0;font-size:14.5px}
+.done-btn{margin-top:12px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:15px;font-family:inherit}
+.day.done .done-btn{background:var(--good);border-color:var(--good);color:#fff}
+.test{border:2px solid var(--accent)}
+.songs{display:grid;gap:8px}
+.song{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.song .when{font-size:12.5px;font-weight:700;color:var(--accent)}
+.song .what{font-weight:700}
+.song .find{font-size:14px;color:var(--sub)}
+.check{display:flex;align-items:flex-start;gap:10px;margin:7px 0;font-size:15px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+footer{color:var(--sub);font-size:13px;text-align:center;padding:30px 0 40px}
+.stagehead{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">ELMO · 30 DAYS · 하루 2시간</div>
+  <h1>엘모의 30일 실전 영어 회화 코스</h1>
+  <p>서울에서 밀라노 출장까지 이어지는 이야기로 배우는 문법과 회화. 기초 회화에서 비즈니스 회화까지.</p>
+  <div class="progress">
+    <div class="row"><span>진도</span><span><b id="doneCount">0</b> / 30일 완료</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <a href="#overview">개요</a>
+  <a href="#routine">2시간 루틴</a>
+  <a href="#day1">Day 1 (오늘)</a>
+  <a href="#stage1">Stage 1</a>
+  <a href="#stage2">Stage 2</a>
+  <a href="#stage3">Stage 3</a>
+  <a href="#songs">팝송</a>
+  <a href="#claude">Claude 활용</a>
+</nav>
+
+<section id="overview">
+  <h2>코스 개요</h2>
+  <p>30일 뒤 목표는 <b>영어로 1분 자기소개, 해외 출장 생활, 10분 비즈니스 미팅을 혼자 해내는 것</b>입니다. 하루 2시간씩 총 60시간이며, 10일마다 졸업 테스트를 통과하면 다음 단계로 넘어갑니다.</p>
+  <p><b>스토리:</b> 엘모가 서울에서 이탈리아 밀라노로 출장을 떠납니다. Day 1 인천공항 라운지에서 시작해 현지 생활에 적응하고, 거래처 미팅과 협상을 거쳐 Day 30 계약 축하 디너로 끝납니다. 매일 장면 하나 = 문법 하나 = 그 장면에서 바로 쓰는 실전 표현입니다.</p>
+
+  <div class="stages">
+    <div class="stage">
+      <div class="name">Stage 1 · Beginner</div>
+      <div class="days">Day 1–10 · 기초 회화</div>
+      <div class="story">인천공항에서 밀라노 도착까지<br>호텔 · 카페 · 쇼핑 · 식당 · 길 찾기</div>
+      <div class="gram">현재·과거·미래 시제, 의문문, can · would like, There is, 명령문, 빈도부사</div>
+      <div class="gate"><b>Day 10 졸업 테스트</b> · 1분 자기소개 + 하루 일과</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="stage">
+      <div class="name">Stage 2 · Middle</div>
+      <div class="days">Day 11–20 · 중급 회화</div>
+      <div class="story">현지 사람들과 관계 쌓기<br>경험 · 비교 · 조언 · 의견 말하기</div>
+      <div class="gram">현재완료, 비교급, 조동사, to부정사·동명사, 접속사, 관계대명사, 조건문, 수동태</div>
+      <div class="gate"><b>Day 20 졸업 테스트</b> · 3분 스토리텔링</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="stage biz">
+      <div class="name">Stage 3 · High and Business</div>
+      <div class="days">Day 21–30 · 비즈니스 회화</div>
+      <div class="story">거래처 미팅에서 계약까지<br>이메일 · 발표 · 협상 · 디너</div>
+      <div class="gram">공손 표현, 간접의문문, 전달 화법, 가정법, 협상·회의·이메일 패턴</div>
+      <div class="gate"><b>Day 30 최종 테스트</b> · 10분 비즈니스 롤플레이</div>
+    </div>
+  </div>
+
+  <h3>공부 원칙 3가지</h3>
+  <ul class="tight">
+    <li>문법은 '말하기 위한 틀'로만 배웁니다. 규칙 설명은 짧게, 소리 내어 말하는 시간은 길게.</li>
+    <li>매일 최소 3문장은 '내 이야기'로 바꿔 말합니다. 남의 예문보다 내 문장이 훨씬 오래 남습니다.</li>
+    <li>막히는 날은 진도를 나가지 말고 그날을 한 번 더 합니다. 30일이 35일이 되어도 괜찮습니다.</li>
+  </ul>
+</section>
+
+<section id="routine">
+  <h2>하루 2시간 루틴</h2>
+  <p class="lead">매일 같은 6단계로 진행하며, 소리 내어 말하는 시간이 절반 이상입니다. 타이머를 켜고 순서대로 하세요.</p>
+  <div class="routine">
+    <div class="step"><div class="t">0:00–0:10</div><div><div class="n">복습</div><div class="d">어제 핵심 패턴 5개를 보지 않고 소리 내어 말하기. 막힌 것만 다시 보기</div></div></div>
+    <div class="step"><div class="t">0:10–0:35</div><div><div class="n">문법 핵심</div><div class="d">오늘의 규칙 읽기 → 예문 3번 소리 내어 읽기 → 틀리기 쉬운 포인트 확인</div></div></div>
+    <div class="step"><div class="t">0:35–1:05</div><div><div class="n">패턴 드릴</div><div class="d">핵심 패턴에 단어를 바꿔 끼워 문장 20개 말하기 + 연습문제</div></div></div>
+    <div class="step"><div class="t">1:05–1:30</div><div><div class="n">스토리 장면</div><div class="d">대화문 역할 바꿔 읽기 → 보지 않고 재현 → Claude와 롤플레이</div></div></div>
+    <div class="step"><div class="t">1:30–1:45</div><div><div class="n">팝송 쉐도잉</div><div class="d">애플 뮤직 실시간 가사를 켜고 한 줄씩 따라 말하기, Sing으로 보컬 줄이고 부르기</div></div></div>
+    <div class="step"><div class="t">1:45–2:00</div><div><div class="n">아웃풋</div><div class="d">오늘 문법으로 내 이야기 5문장 쓰기 → 녹음 → Claude에게 보내 첨삭</div></div></div>
+  </div>
+  <p style="margin-top:12px">시간이 없는 날은 <b>30분 최소 버전</b>(복습 5분 + 패턴 드릴 15분 + 아웃풋 10분)만 하고, 하루도 비우지 않는 것을 우선합니다.</p>
+</section>
+
+<section id="day1">
+  <h2>Day 1 (오늘) · 인천공항 라운지에서 나를 소개하기</h2>
+  <p>오늘 목표는 이름·하는 일·사는 곳·출장 목적을 영어로 막힘없이 말하는 것입니다. 문법은 <b>be동사와 일반동사 현재형</b> 하나만 확실히 잡습니다.</p>
+  <p class="lead"><b>장면:</b> 출국 전 라운지. 옆자리 이탈리아 사업가 Marco가 말을 겁니다. 그는 밀라노 사람이고, 앞으로 30일 스토리에 계속 등장합니다.</p>
+
+  <h3>1. 문법 핵심 (25분) · be동사 vs 일반동사</h3>
+  <p>한국인이 가장 많이 틀리는 지점은 be동사와 일반동사를 한 문장에 같이 쓰는 것입니다. 규칙은 4개뿐입니다.</p>
+  <div class="rule"><b>① be동사(am·is·are) = ~이다, ~에 있다, ~한 상태다.</b> 뒤에 명사·형용사·장소가 옵니다.<span class="ex">I'm a CEO. / I'm from Seoul. / I'm busy these days.</span></div>
+  <div class="rule"><b>② 일반동사 = 행동·습관·사실.</b> be동사 없이 바로 씁니다.<span class="ex">I work in construction. / I teach at a university. / I live in Seoul.</span></div>
+  <div class="rule"><b>③ 주어가 he·she·it·회사 이름이면 동사에 -s.</b><span class="ex">My company designs interiors. / Marco works in Milan.</span></div>
+  <div class="rule"><b>④ 부정문:</b> be동사는 not만 붙이고, 일반동사는 don't·doesn't + 동사원형.<span class="ex">I'm not a designer. / I don't live in Busan. / He doesn't speak Korean.</span></div>
+
+  <h3>틀리기 쉬운 문장</h3>
+  <table class="wrong">
+    <tr><td><span class="x">I am work in Seoul.</span><br><span class="o">I work in Seoul.</span></td><td class="why">일반동사 앞에 am을 붙이지 않음</td></tr>
+    <tr><td><span class="x">I am agree.</span><br><span class="o">I agree.</span></td><td class="why">agree 자체가 동사</td></tr>
+    <tr><td><span class="x">He work at a bank.</span><br><span class="o">He works at a bank.</span></td><td class="why">3인칭 단수는 -s</td></tr>
+    <tr><td><span class="x">My company is make furniture.</span><br><span class="o">My company makes furniture.</span></td><td class="why">be동사 + 동사원형은 불가</td></tr>
+    <tr><td><span class="x">She don't like coffee.</span><br><span class="o">She doesn't like coffee.</span></td><td class="why">3인칭 부정은 doesn't</td></tr>
+    <tr><td><span class="x">I'm interesting in art.</span><br><span class="o">I'm interested in art.</span></td><td class="why">내가 관심을 느끼는 상태 = -ed</td></tr>
+  </table>
+
+  <h3>2. 회화 패턴 10개 (통째로 외우기)</h3>
+  <ol class="pat">
+    <li><span class="en">I'm ___.</span><span class="ko">I'm Elmo. I'm the CEO of a design company.</span></li>
+    <li><span class="en">I'm from ___.</span><span class="ko">I'm from Seoul, Korea.</span></li>
+    <li><span class="en">I work in ___.</span> (업계)<span class="ko">I work in construction and interior design.</span></li>
+    <li><span class="en">I run a ___ company.</span><span class="ko">I run a small interior design company.</span></li>
+    <li><span class="en">I'm in charge of ___.</span><span class="ko">I'm in charge of design and sales.</span></li>
+    <li><span class="en">I also ___.</span><span class="ko">I also teach at a university.</span></li>
+    <li><span class="en">I live in ___.</span><span class="ko">I live in Seoul.</span></li>
+    <li><span class="en">I'm going to ___ on business.</span><span class="ko">I'm going to Milan on business.</span></li>
+    <li><span class="en">I'm interested in ___.</span><span class="ko">I'm interested in Italian design.</span></li>
+    <li><span class="en">What do you do? / Nice to meet you.</span><span class="ko">상대에게 되묻고 마무리하기</span></li>
+  </ol>
+
+  <h3>3. 연습문제 (30분)</h3>
+  <div class="card">
+    <b>A. am·is·are 또는 do·does 넣기</b>
+    <ol class="quiz">
+      <li>I ___ a designer.</li><li>___ you from Korea?</li><li>Where ___ you live?</li><li>My company ___ in Seoul.</li><li>___ he work in Milan?</li>
+      <li>We ___ not busy today.</li><li>What ___ your company do?</li><li>I ___ not like long meetings.</li><li>Marco ___ an engineer.</li><li>___ they speak English?</li>
+    </ol>
+    <details class="answer"><summary>A 정답 보기</summary><div class="body">1 am · 2 Are · 3 do · 4 is · 5 Does · 6 are · 7 does · 8 do · 9 is · 10 Do</div></details>
+  </div>
+  <div class="card">
+    <b>B. 틀린 곳 고치기</b>
+    <ol class="quiz">
+      <li>I am live in Seoul.</li><li>She work for a fashion brand.</li><li>I'm interesting in architecture.</li><li>He don't drink coffee.</li><li>Are you work here?</li>
+    </ol>
+    <details class="answer"><summary>B 정답 보기</summary><div class="body">1 I live in Seoul. · 2 She works for a fashion brand. · 3 I'm interested in architecture. · 4 He doesn't drink coffee. · 5 Do you work here?</div></details>
+  </div>
+  <div class="card">
+    <b>C. 한국어를 보고 입으로 먼저 말한 뒤 쓰기</b>
+    <ol class="quiz">
+      <li>저는 서울에서 왔어요.</li><li>저는 인테리어 회사를 운영합니다.</li><li>저는 대학교에서 강의도 합니다.</li><li>저희 회사는 건물 외벽을 리모델링합니다.</li><li>저는 디자인과 영업을 담당합니다.</li>
+      <li>저는 출장으로 밀라노에 가요.</li><li>저는 이탈리아 디자인에 관심이 있어요.</li><li>무슨 일 하세요?</li><li>어디 사세요?</li><li>만나서 반가워요.</li>
+    </ol>
+    <details class="answer"><summary>C 정답 보기</summary><div class="body">1 I'm from Seoul. · 2 I run an interior design company. · 3 I also teach at a university. · 4 My company remodels building facades. · 5 I'm in charge of design and sales. · 6 I'm going to Milan on business. · 7 I'm interested in Italian design. · 8 What do you do? · 9 Where do you live? · 10 Nice to meet you.</div></details>
+  </div>
+
+  <h3>4. 오늘의 장면 대화 (25분)</h3>
+  <p class="lead">역할을 바꿔 두 번 읽고, 세 번째는 대본 없이 Elmo 역할을 해 보세요.</p>
+  <div class="dialog">
+    <p class="m"><b>Marco</b> Excuse me, is this seat taken?</p>
+    <p class="e"><b>Elmo</b> No, go ahead.</p>
+    <p class="m"><b>Marco</b> Thanks. Are you going to Milan too?</p>
+    <p class="e"><b>Elmo</b> Yes, I am. I'm going there on business.</p>
+    <p class="m"><b>Marco</b> Oh, really? What do you do?</p>
+    <p class="e"><b>Elmo</b> I run an interior design company in Seoul. I also teach at a university.</p>
+    <p class="m"><b>Marco</b> That's interesting. I'm Marco, by the way. I'm from Milan.</p>
+    <p class="e"><b>Elmo</b> I'm Elmo. Nice to meet you, Marco.</p>
+    <p class="m"><b>Marco</b> Nice to meet you too. What kind of projects do you work on?</p>
+    <p class="e"><b>Elmo</b> Mostly building facades and interiors. I'm very interested in Italian design.</p>
+    <p class="m"><b>Marco</b> Then you're going to the right city!</p>
+  </div>
+  <p style="margin-top:10px"><b>롤플레이:</b> Claude에게 "Day 1 롤플레이"라고 보내면 Claude가 Marco가 되어 질문합니다. 대본 없이 답하세요.</p>
+
+  <h3>5. 팝송 쉐도잉 (15분) · Top of the World — Carpenters</h3>
+  <p>애플 뮤직 실시간 가사를 켜고 현재형 동사(be동사 포함)를 찾아 노트에 적습니다. 그다음 후렴을 한 줄씩 멈추며 3번 따라 부르세요.</p>
+
+  <h3>6. 아웃풋 미션 (15분) · 1분 자기소개</h3>
+  <p>아래 틀을 채워 6~8문장으로 완성하고, 3번 소리 내어 읽은 뒤 휴대폰으로 녹음합니다. 쓴 문장은 Claude에게 보내 첨삭을 받으세요.</p>
+<pre class="tpl">Hi, I'm ___. I'm from ___.
+I run / I work at ___.
+I'm in charge of ___.
+I also ___.
+I'm interested in ___.
+Nice to meet you.</pre>
+
+  <h3>Day 1 체크리스트</h3>
+  <div id="d1checks"></div>
+  <button class="done-btn" data-day="1" id="day1done">Day 1 완료로 표시</button>
+</section>
+
+<section id="stage1">
+  <h2>Stage 1 · Beginner (Day 2–10)</h2>
+  <div class="stagehead">밀라노 도착과 현지 생활. 여행·출장 생활에 필요한 기본 문장을 시제 실수 없이 말하는 것이 목표입니다. 각 Day를 눌러 펼치세요.</div>
+  <div id="s1"></div>
+</section>
+
+<section id="stage2">
+  <h2>Stage 2 · Middle (Day 11–20)</h2>
+  <div class="stagehead">현지 사람들과 관계 쌓기. 경험·이유·비교·가정을 붙여 2~3문장 이상 이어 말하는 것이 목표입니다. Marco를 통해 밀라노의 디자이너, 공장, 쇼룸 사람들을 만납니다.</div>
+  <div id="s2"></div>
+</section>
+
+<section id="stage3">
+  <h2>Stage 3 · High and Business (Day 21–30)</h2>
+  <div class="stagehead">거래처 미팅에서 계약까지. 미팅 진행, 회사 소개, 협상, 이메일, 문제 대응을 영어로 혼자 처리하는 것이 목표입니다. Marco가 소개한 밀라노 디자인 회사의 구매 담당 Giulia와 거래를 성사시킵니다.</div>
+  <div id="s3"></div>
+</section>
+
+<section id="songs">
+  <h2>팝송 쉐도잉 배치표</h2>
+  <p class="lead">루틴의 15분 팝송 시간에는 그날 문법이 들어 있는 곡을 듣습니다. 애플 뮤직 실시간 가사를 켜고, 해당 문법이 나오는 줄에서 멈춰 따라 말하세요.</p>
+  <div class="songs" id="songList"></div>
+</section>
+
+<section id="claude">
+  <h2>Claude와 공부하는 법</h2>
+  <p>이 페이지는 지도이고, 매일의 수업은 Claude와 대화로 진행합니다.</p>
+  <div class="card"><b>"Day N 시작"</b><br>그날의 문법 설명, 연습문제 25개, 장면 대화문을 Day 1과 같은 형식으로 만들어 드립니다.</div>
+  <div class="card"><b>"Day N 롤플레이"</b><br>Claude가 장면 속 인물(입국심사관, Marco, Giulia)이 되어 대화합니다. 틀린 문장은 대화가 끝난 뒤 모아서 고쳐 드립니다.</div>
+  <div class="card"><b>아웃풋 첨삭</b><br>쓴 문장을 보내면 ① 틀린 곳 ② 더 자연스러운 표현 ③ 비즈니스용 표현 3단계로 돌려드립니다.</div>
+  <div class="card"><b>실전 문장 만들기</b><br>실제 보낼 이메일이나 미팅에서 할 말을 가져오면 그날 문법으로 바꿔 연습합니다.</div>
+</section>
+
+<footer>진도 체크는 이 휴대폰 브라우저에만 저장됩니다.</footer>
+</div>
+
+<script>
+const DAYS = [
+ {d:2,s:1,t:"밀라노 입국심사",g:"Yes/No 의문문과 부정문 (Are you…? / Do you…? / I don't…)",p:["Is this your first visit?","Are you here on business?","Do you have a return ticket?","Yes, I do. / No, I don't.","I'm not sure."],m:"입국심사관(Claude)의 질문 5개에 멈추지 않고 답하기",o:"나에 대한 Yes/No 질문 5개를 만들고 직접 답하기"},
+ {d:3,s:1,t:"호텔 체크인",g:"Wh-의문문 (What · Where · When · How long · How much)",p:["I have a reservation under the name Cho.","How long are you staying? — For five nights.","What time is breakfast?","Where is the elevator?","How much is the city tax?"],m:"체크인한 뒤 \"방 Wi-Fi가 안 돼요\"를 프런트에 말하고 해결하기",o:"내가 호텔에서 쓸 Wh-질문 5개 만들기"},
+ {d:4,s:1,t:"아침 카페 주문",g:"부탁과 주문의 조동사 (can · could · would like · I'll have)",p:["Can I get a cappuccino?","I'd like a croissant, please.","Could I have the Wi-Fi password?","I'll have the same.","For here, please."],m:"주문 → 메뉴 변경 → 계산까지 한 번에 하기",o:"같은 부탁을 can → could → would 순서로 점점 공손하게 3가지 버전 말하기"},
+ {d:5,s:1,t:"가죽 매장 시장조사",g:"현재진행(지금 하는 중) vs 현재(항상·습관)",p:["I'm looking for a leather bag.","I'm just looking, thanks.","Do you have this in black?","Where do you make these?","This brand is growing fast."],m:"점원에게 소재·생산지·가격·인기 제품을 묻기",o:"\"요즘 나는 ~하는 중이다\" 3문장 + \"나는 평소 ~한다\" 3문장"},
+ {d:6,s:1,t:"첫 주말 회고",g:"과거시제 (규칙 -ed + 불규칙 동사 20개)",x:"go-went · see-saw · take-took · have-had · make-made · buy-bought · meet-met · eat-ate · get-got · leave-left · come-came · say-said · tell-told · think-thought · find-found · give-gave · know-knew · send-sent · spend-spent · write-wrote",p:["I arrived on Monday.","I went to the Duomo.","I didn't sleep well.","Did you have a good weekend?","It was amazing."],m:"Marco에게 전화로 밀라노 첫 주 이야기하기",o:"어제 하루를 영어 일기 5문장으로 쓰기"},
+ {d:7,s:1,t:"다음 주 일정 세우기",g:"미래 (be going to = 이미 정한 계획 / will = 그 자리에서 정한 것·약속)",p:["I'm going to visit a showroom tomorrow.","I'll call you later.","I'll take this one.","What are you going to do this weekend?","It's going to rain."],m:"다음 주 월~금 일정을 Marco에게 설명하기",o:"이번 달 실제 계획 5개를 be going to로 말하기"},
+ {d:8,s:1,t:"길 찾기",g:"There is/are + 장소 전치사 (next to · across from · between · behind) + 길 안내 명령문",p:["Is there a pharmacy near here?","How do I get to the station?","Go straight and turn left at the corner.","It's across from the bank.","Is it within walking distance?"],m:"지도를 보며 Claude에게 길 묻기, 반대로 길 안내하기",o:"우리 회사 가는 길을 영어로 안내하기"},
+ {d:9,s:1,t:"Marco와 저녁 식사",g:"빈도부사 (always · usually · often · sometimes · never) + Let's · How about ~?",p:["Let's get a table outside.","What do you recommend?","How about the risotto?","I usually eat dinner late.","I never drink on weekdays."],m:"메뉴 추천 받기 → 주문 → 서로의 습관 물어보기",o:"내 하루 일과를 빈도부사 5개로 설명하기"},
+ {d:10,s:1,t:"Stage 1 졸업 테스트",test:true,steps:["1분 자기소개 (Day 1)","밀라노 첫 주 이야기 1분(과거) + 다음 주 계획 30초(미래)","롤플레이 3개: 입국심사, 호텔 문제 해결, 식당 주문"],pass:"3초 이상 멈추는 곳이 테스트당 3번 이하, be동사·do 혼동과 시제 실수 합계 3개 이하. 미통과하면 가장 많이 막힌 Day를 하루 더 한 뒤 다시 봅니다.",cmd:"Day 10 테스트"},
+ {d:11,s:2,t:"Marco의 디자인 스튜디오 방문",g:"현재완료 ① 경험 (Have you ever…? / I've been to… / I've never…)",p:["Have you ever been to Korea?","I've been to Milan twice.","I've never tried this before.","Have you ever worked with Asian clients?","How many times have you been here?"],m:"Marco의 동료와 서로의 경험 5개를 묻고 답하기",o:"내 경험 5문장 (가본 곳, 해본 일, 해보지 않은 일)"},
+ {d:12,s:2,t:"내 커리어 소개하기",g:"현재완료 ② 계속·완료 (for · since · just · already · yet)",p:["I've run my company since 2011.","I've been in this industry for over 20 years.","I've just finished the drawings.","Have you sent the samples yet?","I haven't decided yet."],m:"스튜디오 대표에게 내 경력을 1분 동안 설명하기",o:"과거형(I started…)과 현재완료(I've run…)를 섞어 경력 소개문 쓰기"},
+ {d:13,s:2,t:"쇼룸에서 제품 비교",g:"비교급 · 최상급 · as ~ as",p:["This one is lighter than that one.","It's much more expensive.","It's the most popular model this year.","It's not as durable as real leather.","Which one sells better?"],m:"제품 두 개를 비교한 뒤 하나를 골라 이유 말하기",o:"서울과 밀라노를 5가지 기준으로 비교하기"},
+ {d:14,s:2,t:"비 오는 날, 일정이 꼬였다",g:"조동사 should · have to · must · might · don't have to",p:["I have to leave by six.","We might be a little late.","You should book in advance.","You don't have to pay now.","Visitors must wear a helmet on site."],m:"늦을 것 같다고 전화하고, 바뀐 일정 다시 잡기",o:"우리 현장의 규칙 5개를 must · have to · don't have to로 말하기"},
+ {d:15,s:2,t:"취미와 하고 싶은 일",g:"to부정사 vs 동명사 (want to · plan to / enjoy -ing · good at -ing)",p:["I want to learn Italian.","I'm planning to open a showroom.","I enjoy working with designers.","I'm good at solving problems on site.","Would you mind sending me the file?"],m:"저녁 자리에서 취미와 앞으로의 목표 이야기하기",o:"올해 하고 싶은 일 3개 + 즐기는 일 3개"},
+ {d:16,s:2,t:"내 의견과 이유 말하기",g:"접속사 because · so · but · although · when · while",p:["I chose this supplier because the quality is consistent.","It was expensive, so we changed the material.","Although it's small, the studio is very efficient.","When I visit a site, I always check the details first."],m:"\"어떤 디자인이 좋은가\"를 두고 Marco와 의견 나누기",o:"짧은 문장 6개를 접속사로 이어 긴 문장 3개 만들기"},
+ {d:17,s:2,t:"사람과 물건 설명하기",g:"관계대명사 who · which · that · where",p:["He's the architect who designed this building.","This is the bag that I told you about.","Milan is a city where design is everything.","I'm looking for someone who speaks Korean."],m:"스무고개 — 관계대명사로 사람이나 물건을 설명하면 Claude가 맞히기",o:"우리 회사 팀원 3명을 who로 소개하기"},
+ {d:18,s:2,t:"\"만약에\" 이야기",g:"조건문 1형 (If you…, we'll…) · 2형 (If I were you, I'd…)",p:["If you order 100 units, we'll give you a discount.","If it rains, we'll meet inside.","If I had more time, I'd learn Italian.","If I were you, I'd take the train.","What would you do if…?"],m:"가게 주인과 수량에 따른 가격을 묻고 조건 바꿔 보기",o:"\"만약 내가 밀라노에 산다면\" 5문장"},
+ {d:19,s:2,t:"우리 회사와 제품 설명하기",g:"수동태 (be + p.p.)",p:["These bags are made in Italy.","The building was designed in the 1960s.","The samples will be sent next week.","It's made of recycled leather.","This panel is used for exterior walls."],m:"쇼룸 직원에게 우리 회사가 하는 일을 1분 동안 소개하기",o:"회사 소개문 6문장, 그중 수동태 3문장 이상"},
+ {d:20,s:2,t:"Stage 2 졸업 테스트",test:true,steps:["3분 스토리텔링: \"밀라노에서 보낸 2주\" — 현재완료·비교급·접속사·관계대명사를 각각 2번 이상 사용","롤플레이 2개: 스튜디오 대표에게 경력 소개, 쇼룸에서 제품 비교 후 추천","즉석 질문 5개에 2문장 이상으로 답하기"],pass:"3분 동안 이야기가 끊기지 않고 이어질 것, 답마다 이유나 예시를 하나 이상 붙일 것. 미통과하면 가장 약한 문법 Day를 하루 더 합니다.",cmd:"Day 20 테스트"},
+ {d:21,s:3,t:"거래처 첫 미팅",g:"공손 표현 + 간접의문문 (Could you tell me where… / I was wondering if…)",p:["Thank you for taking the time to meet us.","Could you tell me when the samples will be ready?","Would it be possible to visit the factory?","I was wondering if you could send us a catalog.","Shall we get started?"],m:"미팅 오프닝 2분 (인사 → 스몰토크 → 미팅 목적)",o:"직설적인 문장 5개를 공손한 문장으로 바꾸기"},
+ {d:22,s:3,t:"회사 소개 프레젠테이션",g:"강조 구문 (What makes us different is… / The key point is that…) + 발표 시그널",p:["Let me start with a quick overview.","What makes us different is our on-site experience.","Moving on to our recent projects, …","As you can see on this slide, …","To sum up, …"],m:"회사 소개 3분 발표 후 Giulia(Claude)의 질문 2개에 답하기",o:"발표 스크립트 초안 작성 (오프닝 · 본론 3개 · 마무리)"},
+ {d:23,s:3,t:"회의 내용 전달하기",g:"전달 화법 (said that · asked if · told me to) + 시제 한 칸 뒤로",p:["Giulia said that the price included shipping.","She asked if we could deliver by March.","She told me to send the final drawings.","According to Marco, …","Let me recap what we agreed."],m:"미팅에 없었던 팀원(Claude)에게 회의 결과를 1분 동안 영어로 보고하기",o:"오늘 들은 말 5개를 전달 화법으로 바꾸기"},
+ {d:24,s:3,t:"회의에서 동의하고 반대하기",g:"완화 표현 (might · seem · a bit · to some extent)",p:["I see your point, but…","I agree to some extent.","That might be difficult for us.","Could we look at it from a different angle?","Let's put that aside for now."],m:"디자인 수정안에 대해 관계를 해치지 않고 반대 의견 말하기",o:"같은 반대 의견을 날것 → 정중 → 아주 정중 3단계로 말하기"},
+ {d:25,s:3,t:"가격 협상",g:"조건문 응용 (If you could…, we would… / provided that…)",p:["What's your best price for 500 units?","That's above our budget.","If you could lower the price by 5%, we would increase the order.","Is there any flexibility on the lead time?","Let's meet halfway."],m:"Giulia(Claude)와 단가·수량·납기를 두고 10분 협상",o:"협상에서 쓸 나만의 양보 카드 3개를 If 문장으로 준비"},
+ {d:26,s:3,t:"비즈니스 이메일",g:"이메일 구조 (목적 → 본문 → 요청 → 마무리)",p:["I'm writing to follow up on our meeting.","Please find attached the revised quotation.","Could you confirm by Friday?","Please let me know if you have any questions.","I look forward to hearing from you."],m:"협상 내용을 정리한 후속 이메일 1통 쓰기",o:"쓴 이메일을 Claude에게 보내 첨삭 받고, 고친 표현 외우기"},
+ {d:27,s:3,t:"샘플 불량, 문제 대응",g:"가정법 과거완료 + should have p.p. (지난 실수 말하기)",p:["I'm afraid there's a problem with the samples.","We should have checked the specs earlier.","If we had known, we would have changed the schedule.","I apologize for the inconvenience.","Here's what we'll do to fix it."],m:"불량 건으로 전화 → 사실 확인 → 사과 → 해결책 제시",o:"실제로 겪었던 현장 문제 1개를 영어로 설명하고 교훈 말하기"},
+ {d:28,s:3,t:"계약 조건 확인",g:"기한 전치사 (by · until · within) + 숫자·날짜 읽기",x:"quotation(견적서) · invoice(청구서) · deposit(선금) · lead time(납기) · MOQ(최소 주문수량) · terms and conditions(거래 조건)",xl:"계약 용어",p:["Payment is due within 30 days.","The price is valid until the end of March.","We need delivery by April 15.","Let me read back the numbers.","Just to clarify, does that include VAT?"],m:"계약서 핵심 조건 5개를 읽고 확인 질문하기",o:"금액·날짜·수량이 들어간 문장 10개를 빠르게 소리 내어 읽기"},
+ {d:29,s:3,t:"계약 축하 디너",g:"비즈니스 구동사 (follow up · set up · figure out · look into · come up with · get back to)",p:["How did you get into this business?","I'll get back to you on that.","Let's keep in touch.","I'm looking forward to working with you.","It's been a real pleasure."],m:"Giulia·Marco와 20분 디너 대화 (일 → 여행 → 음식 → 다음 만남으로 화제 전환)",o:"구동사 6개로 내 업무 이야기 6문장"},
+ {d:30,s:3,t:"최종 테스트 · 10분 비즈니스 롤플레이",test:true,steps:["회사 소개 2분","가격·수량·납기 협상 5분","회의 결과를 팀에게 보고 1분 (전달 화법)","후속 이메일 1통 작성 (15분)"],pass:"상대 질문에 바로 반응할 것, 숫자·날짜를 정확히 말할 것, 반대할 때도 정중한 표현을 유지할 것.",cmd:"Day 30 최종 테스트"}
+];
+const SONGS = [
+ ["Day 1–3","Top of the World — Carpenters","현재형 동사와 be동사"],
+ ["Day 4–5","Tom's Diner — Suzanne Vega","현재형으로 장면을 묘사하는 방식"],
+ ["Day 6","Yesterday — The Beatles","과거형 동사"],
+ ["Day 7","Let It Be — The Beatles","will로 말하는 미래"],
+ ["Day 8","What a Wonderful World — Louis Armstrong","I see + 명사, 기초 명사·색깔"],
+ ["Day 9–10","Every Breath You Take — The Police","every + 명사 반복"],
+ ["Day 11–13","Yesterday Once More — Carpenters","과거를 회상하는 표현"],
+ ["Day 14–15","I Just Called to Say I Love You — Stevie Wonder","달·계절 이름, 부정 표현"],
+ ["Day 16–18","Stand By Me — Ben E. King","if · as long as 조건 표현"],
+ ["Day 19–20","(Sittin' On) The Dock of the Bay — Otis Redding","구어체 발음과 연음"],
+ ["Day 21–30","위 10곡 중 가장 좋아하는 2곡","Sing으로 보컬을 끄고 끝까지 부르기"]
+];
+const D1CHECKS = ["문법 규칙 4개를 소리 내어 설명할 수 있다","패턴 10개를 보지 않고 말할 수 있다","연습문제 A·B·C를 풀고 정답을 확인했다","장면 대화를 대본 없이 재현했다","1분 자기소개를 녹음했다"];
+
+const KEY = "elmo-english30-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function dayCard(x){
+  let inner = "";
+  if (x.test){
+    inner += `<p style="margin-top:4px">Claude에게 <b>"${esc(x.cmd)}"</b>라고 보내면 아래 순서로 진행합니다.</p><ol class="quiz">` +
+      x.steps.map(s=>`<li>${esc(s)}</li>`).join("") + `</ol><p><b>통과 기준:</b> ${esc(x.pass)}</p>`;
+  } else {
+    inner += `<span class="lbl">문법</span>${esc(x.g)}`;
+    if (x.x) inner += `<span class="lbl">${esc(x.xl || "불규칙 동사 20개")}</span><span style="font-size:14.5px">${esc(x.x)}</span>`;
+    inner += `<span class="lbl">핵심 패턴</span><ul class="pats">` + x.p.map(p=>`<li class="en">${esc(p)}</li>`).join("") + `</ul>`;
+    inner += `<span class="lbl">장면 미션</span>${esc(x.m)}`;
+    inner += `<span class="lbl">아웃풋</span>${esc(x.o)}`;
+    inner += `<p style="margin-top:10px;font-size:14px;color:var(--sub)">Claude에게 "Day ${x.d} 시작"이라고 보내면 연습문제와 대화문을 만들어 드립니다.</p>`;
+  }
+  return `<details class="day${x.test?" test":""}" id="day${x.d}"><summary><span class="num">Day ${x.d}</span><span class="ttl">${esc(x.t)}</span></summary><div class="body">${inner}<button class="done-btn" data-day="${x.d}">완료로 표시</button></div></details>`;
+}
+
+["s1","s2","s3"].forEach((id,i)=>{
+  document.getElementById(id).innerHTML = DAYS.filter(x=>x.s===i+1).map(dayCard).join("");
+});
+document.getElementById("songList").innerHTML = SONGS.map(s=>`<div class="song"><div class="when">${esc(s[0])}</div><div class="what">${esc(s[1])}</div><div class="find">들으며 찾을 것 · ${esc(s[2])}</div></div>`).join("");
+
+const c = state.c1 || {};
+document.getElementById("d1checks").innerHTML = D1CHECKS.map((t,i)=>`<label class="check"><input type="checkbox" data-c="${i}" ${c[i]?"checked":""}><span>${esc(t)}</span></label>`).join("");
+document.querySelectorAll("#d1checks input").forEach(el=>el.addEventListener("change",()=>{
+  state.c1 = state.c1 || {}; state.c1[el.dataset.c] = el.checked; save();
+}));
+
+function render(){
+  const done = state.done || {};
+  let n = 0;
+  for (let i=1;i<=30;i++) if (done[i]) n++;
+  document.getElementById("doneCount").textContent = n;
+  document.getElementById("barFill").style.width = (n/30*100) + "%";
+  document.querySelectorAll(".done-btn").forEach(b=>{
+    const d = b.dataset.day, on = !!done[d];
+    const card = b.closest(".day");
+    if (card) card.classList.toggle("done", on);
+    if (d === "1") b.textContent = on ? "Day 1 완료 ✓ (다시 누르면 취소)" : "Day 1 완료로 표시";
+    else b.textContent = on ? "완료 ✓ (다시 누르면 취소)" : "완료로 표시";
+    b.style.background = on ? "var(--good)" : ""; b.style.color = on ? "#fff" : ""; b.style.borderColor = on ? "var(--good)" : "";
+  });
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".done-btn"); if (!b) return;
+  state.done = state.done || {}; const d = b.dataset.day;
+  state.done[d] = !state.done[d]; save(); render();
+});
+render();
+
+// 탭 하이라이트
+const links = [...document.querySelectorAll("#tabs a")];
+const secs = links.map(a=>document.querySelector(a.getAttribute("href")));
+function onScroll(){
+  let cur = 0;
+  secs.forEach((s,i)=>{ if (s.getBoundingClientRect().top < 120) cur = i; });
+  links.forEach((a,i)=>a.classList.toggle("on", i===cur));
+  const on = links[cur]; if (on) { const nav = document.getElementById("tabs"); const l = on.offsetLeft - 16; if (Math.abs(nav.scrollLeft - l) > 60) nav.scrollTo({left:l,behavior:"smooth"}); }
+}
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+</script>
+</body>
+</html>
