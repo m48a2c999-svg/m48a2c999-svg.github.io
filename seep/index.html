@@ -655,13 +655,30 @@ body.present .hint{display:none}
 
 .skins.simple .cnd{margin-top:10px;font-size:13px;line-height:1.55;color:#4b5058}
 .skins.simple .cnd b{display:inline-block;margin-right:8px;font:400 11px/1 var(--latin);letter-spacing:.12em;color:#7b818a}
+
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:18px;padding-bottom:30px}
+.case{display:grid;grid-template-rows:auto 1fr;gap:14px}
+.cph{margin:0;position:relative}
+.cph img{width:100%;aspect-ratio:16/8.4;object-fit:cover;display:block;border-radius:2px;box-shadow:0 18px 40px -26px rgba(17,19,23,.45)}
+.cph figcaption{font-size:10.5px;color:#8a8f97;margin-top:5px;letter-spacing:.02em}
+.ctag{font-family:"Josefin Sans","Noto Sans KR",sans-serif;font-size:12px;letter-spacing:.1em;color:#4b5058;display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.case h3{font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:20px;line-height:1.3;margin:0}
+.case h3 em{font-style:normal;font-family:"Josefin Sans","Noto Sans KR",sans-serif;font-weight:400;color:#111317}
+.cwhere{font-size:12.5px;color:#7a8089;margin:4px 0 10px}
+.case dl{display:grid;grid-template-columns:96px 1fr;gap:5px 12px;margin:0;font-size:13.5px;line-height:1.55}
+.case dt{color:#7a8089;font-size:12px;padding-top:2px}
+.case dd{margin:0;color:#24272c}
+.case .our{color:#111317;font-weight:500}
+.case dt.our{border-top:1px solid #111317;padding-top:5px;margin-top:3px}.case dd.our{border-top:1px solid #111317;padding-top:5px;margin-top:3px}
+body.present .cases{gap:26px;margin-top:16px}body.present .cph img{aspect-ratio:16/9}
+@media(max-width:900px){.cases{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav class="nav" id="nav">
   <a class="brand" href="#intro"><b>THE INVISIBLE</b></a>
   <div class="links">
-    <a href="#rq">1 서론</a><a href="#artpav">2 개념</a><a href="#theory">3 이론</a><a href="#refs">4 사례</a><a href="#process">5 설계</a><a href="#living">6 검증</a><a href="#concl">7 결론</a><a href="#bib">참고문헌</a>
+    <a href="#rq">1 서론</a><a href="#artpav">2 개념</a><a href="#theory">3 이론</a><a href="#cases1">4 사례</a><a href="#process">5 설계</a><a href="#living">6 검증</a><a href="#concl">7 결론</a><a href="#bib">참고문헌</a>
   </div>
   <button type="button" class="fsbtn" id="fs2" aria-pressed="false"><svg class="ic-in" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg class="ic-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>전체 화면</span></button>
 </nav>
@@ -731,7 +748,7 @@ body.present .hint{display:none}
       <div><span>땅의 이력</span>왕실 사냥터 · 서울 첫 정수장(1908) · 경마장과 골프장 · 2005년 공원</div>
     </div>
     <ol class="toc">
-      <li><a href="#artpav">2 개념</a></li><li><a href="#theory">3 이론</a></li><li><a href="#refs">4 사례</a></li><li><a href="#process">5 설계</a></li><li><a href="#living">6 검증</a></li><li><a href="#concl">7 결론</a></li><li><a href="#bib">참고문헌</a></li>
+      <li><a href="#artpav">2 개념</a></li><li><a href="#theory">3 이론</a></li><li><a href="#cases1">4 사례</a></li><li><a href="#process">5 설계</a></li><li><a href="#living">6 검증</a></li><li><a href="#concl">7 결론</a></li><li><a href="#bib">참고문헌</a></li>
     </ol>
   </div>
 </section>
@@ -796,9 +813,53 @@ body.present .hint{display:none}
     </div>
   </div>
 </section>
+<section class="page band" id="cases1" data-group="prior">
+  <div class="wrap">
+    <p class="kick">4. 사례 분석 — 4.1 사례 1 · 2</p>
+    <h2>반사로 지운다</h2>
+    <div class="cases"><article class="case"><figure class="cph"><img src="img/cases/c1.jpg" alt="댄 그레이엄 Pavilion/Sculpture for Argonne" loading="eager"><figcaption>사진: Yuri Stone, 2015 (Daily Serving)</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">1</b>반사 + 투명 · 지면</p><h3>댄 그레이엄<br><em>Pavilion/Sculpture for Argonne</em></h3><p class="cwhere">1978–81 · 1982 설치 · 아르곤 국립연구소, 미국 일리노이</p>
+<dl><dt>무엇</dt><dd>잔디 위에 투웨이 미러 유리 상자를 세운 작품.</dd><dt>어떻게 사라지나</dt><dd>반은 비치고 반은 비추는 유리라, 안의 사람과 밖의 풍경이 한 면에 겹쳐 보인다.</dd><dt>한계</dt><dd>사람이 없으면 그냥 미니멀 조각으로 읽힌다.</dd><dt class="our">우리 설계로</dt><dd class="our">관람자가 완성한다 — 아래에서 올라와 거울 큐브 안으로 들어간다.</dd></dl></div></article><article class="case"><figure class="cph"><img src="img/cases/c2.jpg" alt="SANAA 서펜타인 파빌리온" loading="eager"><figcaption>사진: Cjc13, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">2</b>반사 · 위</p><h3>SANAA<br><em>서펜타인 파빌리온</em></h3><p class="cwhere">2009 · 켄싱턴 가든스, 영국 런던</p>
+<dl><dt>무엇</dt><dd>가는 기둥 위에 얇은 거울 알루미늄 지붕을 띄운 파빌리온.</dd><dt>어떻게 사라지나</dt><dd>지붕이 공원과 하늘을 비추고 사방이 열려 있어, 건물이 풍경 속으로 녹는다.</dd><dt>한계</dt><dd>얇게 들어 올린 면일 때만 작동한다 — 벽이 없다.</dd><dt class="our">우리 설계로</dt><dd class="our">거울 큐브를 지면 위 2,200에 띄우고, 지면 네 면은 연다.</dd></dl></div></article></div>
+  </div>
+</section>
+<section class="page band" id="cases2" data-group="prior">
+  <div class="wrap">
+    <p class="kick">4. 사례 분석 — 4.2 사례 3 · 4</p>
+    <h2>땅과 거울 — 아래와 위</h2>
+    <div class="cases"><article class="case"><figure class="cph"><img src="img/cases/c3.jpg" alt="헤르초크 & 드뫼롱 · 아이웨이웨이 서펜타인 파빌리온" loading="eager"><figcaption>사진: Loz Pycock, CC BY-SA 2.0, Wikimedia Commons</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">3</b>매몰 + 반사 · 아래 + 위</p><h3>헤르초크 & 드뫼롱 · 아이웨이웨이<br><em>서펜타인 파빌리온</em></h3><p class="cwhere">2012 · 켄싱턴 가든스, 영국 런던</p>
+<dl><dt>무엇</dt><dd>잔디를 파 내려가고 그 위에 물을 담은 얇은 지붕을 띄운 파빌리온.</dd><dt>어떻게 사라지나</dt><dd>지하수위까지 약 1.5 m를 파 옛 파빌리온들의 기초를 드러내고, 지붕의 물이 하늘을 비춘다.</dd><dt>한계</dt><dd>굴착 깊이가 지하수위에 묶인다.</dd><dt class="our">우리 설계로</dt><dd class="our">땅의 역사를 드러낸다 — 지하수위를 설계 조건으로 삼는다.</dd></dl></div></article><article class="case"><figure class="cph"><img src="img/cases/c4.jpg" alt="더그 에이트킨 Mirage" loading="eager"><figcaption>사진: designboom / Desert X 2017</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">4</b>반사 · 지면</p><h3>더그 에이트킨<br><em>Mirage</em></h3><p class="cwhere">2017 · Desert X, 미국 팜스프링스 (2019 스위스 그슈타드)</p>
+<dl><dt>무엇</dt><dd>교외 주택 모양의 집 전체를 거울로 덮은 설치 작품.</dd><dt>어떻게 사라지나</dt><dd>집이 사라지고 사막과 산의 이미지만 남는다 — 건물이 풍경의 이미지가 된다.</dd><dt>한계</dt><dd>눈부심, 그리고 반사 유리에 새가 부딪힌다.</dd><dt class="our">우리 설계로</dt><dd class="our">버드세이프 점 패턴과 반사광 검토를 넣었다.</dd></dl></div></article></div>
+  </div>
+</section>
+<section class="page band" id="cases3" data-group="prior">
+  <div class="wrap">
+    <p class="kick">4. 사례 분석 — 4.3 사례 5 · 6</p>
+    <h2>풍경이 된다 · 겹쳐서 흐린다</h2>
+    <div class="cases"><article class="case"><figure class="cph"><img src="img/cases/c5.jpg" alt="래리 벨 Pacific Red II" loading="eager"><figcaption>사진: Whitney Museum of American Art (Pacific Red 연작, 2017 테라스 설치)</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">5</b>투명(겹침) · 지면</p><h3>래리 벨<br><em>Pacific Red II</em></h3><p class="cwhere">2017 · 휘트니 비엔날레, 미국 뉴욕 휘트니 미술관 5층 테라스</p>
+<dl><dt>무엇</dt><dd>붉은 접합유리 큐브 안에 또 하나의 유리 상자를 넣은 작품.</dd><dt>어떻게 사라지나</dt><dd>유리가 겹치는 만큼 색 · 투명 · 반사가 포개져, 큐브가 보였다 안 보였다 한다.</dd><dt>한계</dt><dd>현상적 투명은 겹과 빛의 각도에 달려 있다.</dd><dt class="our">우리 설계로</dt><dd class="our">겹친 유리 바닥 — 위에서도 아래에서도 동시에 읽힌다.</dd></dl></div></article><article class="case"><figure class="cph"><img src="img/cases/c6.jpg" alt="안도 다다오 지중 미술관" loading="eager"><figcaption>사진: 663highland, CC BY 2.5, Wikimedia Commons</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">6</b>매몰 · 아래</p><h3>안도 다다오<br><em>지중 미술관</em></h3><p class="cwhere">2004 · 나오시마, 일본 가가와</p>
+<dl><dt>무엇</dt><dd>미술관의 대부분을 언덕 속에 묻은 건축.</dd><dt>어떻게 사라지나</dt><dd>밖에서는 콘크리트 벽과 숲만 보이고, 안에는 하늘에서 빛이 내려온다.</dd><dt>한계</dt><dd>지하의 불안 — 하늘로 난 개구부로 상쇄해야 한다.</dd><dt class="our">우리 설계로</dt><dd class="our">유리 바닥과 지붕으로 지하 큐브를 하늘까지 연다.</dd></dl></div></article></div>
+  </div>
+</section>
+<section class="page band" id="cases4" data-group="prior">
+  <div class="wrap">
+    <p class="kick">4. 사례 분석 — 4.4 사례 7 · 8</p>
+    <h2>덜어내고, 하늘을 들인다</h2>
+    <div class="cases"><article class="case"><figure class="cph"><img src="img/cases/c7.jpg" alt="마이클 하이저 Double Negative" loading="eager"><figcaption>사진: Clf23, CC BY 2.5, Wikimedia Commons</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">7</b>매몰(덜어냄) · 아래</p><h3>마이클 하이저<br><em>Double Negative</em></h3><p class="cwhere">1969–70 · 모먼 메사, 미국 네바다</p>
+<dl><dt>무엇</dt><dd>메사 가장자리를 두 갈래로 깊게 파낸 대지 미술.</dd><dt>어떻게 사라지나</dt><dd>무언가를 세우지 않고 덜어낸 빈자리 자체가 작품이 된다.</dd><dt>한계</dt><dd>영구적이다 — 되돌릴 수 없다.</dd><dt class="our">우리 설계로</dt><dd class="our">굴착을 경험으로 삼되, 임시 파빌리온과의 충돌을 기록한다.</dd></dl></div></article><article class="case"><figure class="cph"><img src="img/cases/c8.jpg" alt="제임스 터렐 Roden Crater · Skyspace" loading="eager"><figcaption>사진: Otheralex01, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
+<div class="ctx"><p class="ctag"><b class="cnum">8</b>빛(프레임) · 사이</p><h3>제임스 터렐<br><em>Roden Crater · Skyspace</em></h3><p class="cwhere">1979– · 사진은 Skyspace 「Three Gems」(2005), 샌프란시스코 드 영 미술관</p>
+<dl><dt>무엇</dt><dd>천장에 하늘로 뚫린 구멍 하나를 둔 방.</dd><dt>어떻게 사라지나</dt><dd>개구부가 하늘을 잘라 그림처럼 만들고, 그 빛을 방 안으로 들인다.</dd><dt>한계</dt><dd>통제된 개구부와 깊이가 필요하다.</dd><dt class="our">우리 설계로</dt><dd class="our">조명판의 빛을 기둥을 따라 땅속까지 내린다.</dd></dl></div></article></div>
+  </div>
+</section>
 <section class="page band" id="refs" data-group="prior">
   <div class="wrap">
-    <p class="kick">4. 사례 분석</p>
+    <p class="kick">4. 사례 분석 — 4.5 종합</p>
     <h2>8개 사례 — 전략, 자리, 조건</h2>
     <div class="reftab c8">
       <div class="rhead"><span>사례</span><span>전략 · 자리</span><span>작동</span><span>조건 · 한계</span><span>이 설계가 가져온 것</span></div>
