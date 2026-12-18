@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""ELMO 링크 동기화 — data/links.json 하나만 고치면 모든 곳이 같이 바뀝니다.
+
+사용법 (저장소들이 같은 폴더에 나란히 있을 때):
+  python3 tools/links_sync.py --root ..            # 반영
+  python3 tools/links_sync.py --root .. --check    # 바뀔 곳만 보여주고 파일은 그대로
+  python3 tools/links_sync.py --from-csv links.csv # 시트에서 내려받은 CSV로 links.json 갱신 후 반영
+
+반영 대상:
+  m48a2c999-svg.github.io : elmo/index.html 링크 목록, brands/index.html 푸터, elmo/blog/config.json 푸터
+  bombata-kr-site         : index.html 푸터 링크 줄, blog/config.json 푸터
+  yeonlink-site           : index.html 푸터 링크 줄, blog/config.json 푸터
+  ria-menorca-kr-site     : index.html 푸터 링크 줄
+  data/blogger-gadget.html: 구글 블로거 4곳 '브랜드 · 채널 Links' 위젯 HTML (바뀌면 블로거에 붙여 넣기)
+  data/links.csv          : 시트 '공개 링크 (마스터)' 탭과 같은 표
+블로그 config 푸터가 바뀌면 각 저장소에서 tools/blog_build.py 를 다시 돌려야 블로그 페이지에 반영됩니다(출력에 표시).
+"""
+import argparse, csv, html, io, json, os, re, sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+J = os.path.join(HERE, 'data', 'links.json')
+M = '<!--ELMO-LINKS:{k}-->'
+E = '<!--/ELMO-LINKS-->'
+CSV_HEAD = ['그룹(한)', '그룹(영)', 'id', '이름(한)', '설명(영)', '짧은 이름', '주소']
+
+
+def load():
+    with open(J, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def index(d):
+    out = {}
+    for g in d['groups']:
+        for l in g['links']:
+            out[l['id']] = dict(l, gko=g['ko'], gen=g['en'])
+    return out
+
+
+def a(l, style=''):
+    st = f' style="{style}"' if style else ''
+    return f'<a href="{html.escape(l["url"])}"{st}>{html.escape(l["short"])}</a>'
+
+
+def strip(d, ix, key, style=''):
+    return ' · '.join(a(ix[i], style) for i in d['strips'][key])
+
+
+def js_list(d):
+    rows = []
+    for g in d['groups']:
+        rows.append(f" [{json.dumps(g['ko'], ensure_ascii=False)},{json.dumps(g['en'], ensure_ascii=False)}]")
+        for l in g['links']:
+            rows.append(' [' + ','.join(json.dumps(l[k], ensure_ascii=False) for k in ('ko', 'en', 'url')) + ']')
+    return 'const L=[\n' + ',\n'.join(rows) + '\n];'
+
+
+def gadget(d, ix):
+    lis = []
+    for i, name, note in d['blogger_gadget']:
+        lis.append(f'<li><a href="{html.escape(ix[i]["url"])}">{name}</a>' + (f' · {html.escape(note)}' if note else '') + '</li>')
+    soc = ' · '.join(f'<a href="{html.escape(ix[i]["url"])}">{html.escape(ix[i]["short"] if ix[i]["short"] != "Instagram" else "Instagram " + ix[i]["en"])}</a>' for i in d['blogger_gadget_social'])
+    lis.append(f'<li>{soc}</li>')
+    return '<ul style="list-style:none;padding:0;margin:0;line-height:1.9">' + ''.join(lis) + '</ul>\n'
+
+
+def to_csv(d):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator='\n')
+    w.writerow(CSV_HEAD)
+    for g in d['groups']:
+        for l in g['links']:
+            w.writerow([g['ko'], g['en'], l['id'], l['ko'], l['en'], l['short'], l['url']])
+    return buf.getvalue()
+
+
+def from_csv(d, path):
+    """시트 표(CSV)를 읽어 groups를 다시 만든다. strips·위젯 설정은 그대로 둔다."""
+    with open(path, encoding='utf-8-sig') as f:
+        rows = list(csv.DictReader(f))
+    groups, order = {}, []
+    for r in rows:
+        if not (r.get('id') or '').strip() or not (r.get('주소') or '').strip().startswith('http'):
+            continue
+        key = (r['그룹(한)'].strip(), r['그룹(영)'].strip())
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append({'id': r['id'].strip(), 'ko': r['이름(한)'].strip(), 'en': r['설명(영)'].strip(),
+                            'short': (r.get('짧은 이름') or r['이름(한)']).strip(), 'url': r['주소'].strip()})
+    if not groups:
+        sys.exit('CSV에 링크가 없습니다 — 아무것도 바꾸지 않았습니다.')
+    d['groups'] = [{'ko': k[0], 'en': k[1], 'links': groups[k]} for k in order]
+    ids = {l['id'] for g in d['groups'] for l in g['links']}
+    missing = sorted({i for v in d['strips'].values() for i in v} | {g[0] for g in d['blogger_gadget']} | set(d['blogger_gadget_social']))
+    missing = [i for i in missing if i not in ids]
+    if missing:
+        sys.exit('CSV에서 빠진 id가 있습니다(푸터에서 쓰는 중): ' + ', '.join(missing) + ' — 아무것도 바꾸지 않았습니다.')
+    return d
+
+
+def dump_like(old, c):
+    m = re.search(r'\n( +)"', old)
+    return json.dumps(c, ensure_ascii=False, indent=len(m.group(1)) if m else 1) + '\n'
+
+
+def put_marked(text, key, inner):
+    pat = re.compile(re.escape(M.format(k=key)) + r'.*?' + re.escape(E), re.S)
+    if not pat.search(text):
+        raise KeyError(key)
+    return pat.sub(lambda _: M.format(k=key) + inner + E, text, count=1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default=os.path.dirname(HERE))
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--from-csv')
+    o = ap.parse_args()
+    d = load()
+    if o.from_csv:
+        d = from_csv(d, o.from_csv)
+    ix = index(d)
+    for v in d['strips'].values():
+        for i in v:
+            if i not in ix:
+                sys.exit(f'strips에 없는 id: {i}')
+    R = lambda *p: os.path.join(o.root, *p)
+    changes, rebuild = [], set()
+
+    def edit(path, fn, label):
+        if not os.path.exists(path):
+            print(f'  - 건너뜀(없음): {path}')
+            return
+        old = open(path, encoding='utf-8').read()
+        try:
+            new = fn(old)
+        except KeyError as k:
+            print(f'  ! 표시(marker) 없음 {k}: {path}')
+            return
+        if new != old:
+            changes.append(label)
+            if not o.check:
+                open(path, 'w', encoding='utf-8').write(new)
+
+    def cfg(path, lead, key, label, repo):
+        def fn(old):
+            c = json.loads(old)
+            c['footer'] = lead + strip(d, ix, key)
+            return dump_like(old, c)
+        before = len(changes)
+        edit(path, fn, label)
+        if len(changes) > before:
+            rebuild.add(repo)
+
+    G = R('m48a2c999-svg.github.io')
+    edit(os.path.join(G, 'elmo', 'index.html'), lambda t: re.sub(r'const L=\[\n.*?\n\];', lambda _: js_list(d), t, count=1, flags=re.S), 'ELMO 페이지 링크 목록')
+    edit(os.path.join(G, 'brands', 'index.html'), lambda t: put_marked(t, 'brands_footer', '운영 · ' + strip(d, ix, 'brands_footer', 'color:inherit')), '브랜드 모음 푸터')
+    ec = os.path.join(G, 'elmo', 'blog', 'config.json')
+    def elmo_cfg(old):
+        c = json.loads(old)
+        c['footer'] = 'ELMO | Space Director · <a href="/elmo/">소개 · About</a> · ' + strip(d, ix, 'elmo_blog_1') + '<br>' + strip(d, ix, 'elmo_blog_2')
+        return dump_like(old, c)
+    n = len(changes); edit(ec, elmo_cfg, 'ELMO 노트 푸터')
+    if len(changes) > n: rebuild.add('m48a2c999-svg.github.io/elmo')
+
+    B = R('bombata-kr-site')
+    edit(os.path.join(B, 'index.html'), lambda t: put_marked(t, 'bombata_home', strip(d, ix, 'bombata_home')), '봄바타 홈 푸터')
+    cfg(os.path.join(B, 'blog', 'config.json'), '엘모컴퍼니 · 봄바타 코리아 공식 수입원 · <a href="/policy.html">이용안내</a><br>', 'bombata_blog', '봄바타 저널 푸터', 'bombata-kr-site')
+    Y = R('yeonlink-site')
+    edit(os.path.join(Y, 'index.html'), lambda t: put_marked(t, 'yeonlink_home', strip(d, ix, 'yeonlink_home')), '연링크 홈 푸터')
+    cfg(os.path.join(Y, 'blog', 'config.json'), 'ELMO COMPANY · 연링크 · <a href="/privacy.html">개인정보처리방침</a><br>', 'yeonlink_blog', '연링크 매거진 푸터', 'yeonlink-site')
+    edit(os.path.join(R('ria-menorca-kr-site'), 'index.html'), lambda t: put_marked(t, 'ria_home', strip(d, ix, 'ria_home', 'color:inherit')), '리아 홈 푸터')
+
+    gpath = os.path.join(G, 'data', 'blogger-gadget.html')
+    edit(gpath if os.path.exists(gpath) else (open(gpath, 'w').close() or gpath), lambda t: gadget(d, ix), '구글 블로거 위젯 HTML (블로거 4곳에 다시 붙여 넣기 필요)')
+    cpath = os.path.join(G, 'data', 'links.csv')
+    edit(cpath if os.path.exists(cpath) else (open(cpath, 'w').close() or cpath), lambda t: to_csv(d), '링크 표 CSV')
+    if o.from_csv and not o.check:
+        with open(J, 'w', encoding='utf-8') as f:
+            json.dump(d, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+
+    print(('바뀔 곳' if o.check else '바뀐 곳') + f' {len(changes)}개')
+    for c in changes:
+        print('  -', c)
+    if rebuild:
+        print('블로그 다시 만들기 필요: ' + ', '.join(sorted(rebuild)) + ' (저장소에서 python3 tools/blog_build.py)')
+
+
+if __name__ == '__main__':
+    main()
