@@ -71,6 +71,27 @@ def widget_js(d, ix):
             'var els=document.querySelectorAll(".elmo-links");for(var i=0;i<els.length;i++){els[i].innerHTML=h;}})();\n')
 
 
+SW_TAG = '<script src="https://m48a2c999-svg.github.io/data/elmo-switcher.js" defer></script>'
+
+
+def switcher_js(d, ix):
+    s = d['switcher']
+    data = {
+        'hub': {'url': ix[s['hub']['id']]['url'], 'hosts': s['hub']['hosts']},
+        'nodes': [dict(n, url=ix[n['id']]['url']) for n in s['nodes']],
+        'footer': [{'url': ix[i]['url'], 'label': ('ELMO · 모든 링크 · All links' if i == 'elmo' else '브랜드 모음 · All brands' if i == 'brands' else ix[i]['short'])} for i in s['footer']],
+    }
+    tpl = open(os.path.join(HERE, 'tools', 'switcher.template.js'), encoding='utf-8').read()
+    return tpl.replace('__DATA__', json.dumps(data, ensure_ascii=False))
+
+
+def add_tag(text):
+    if 'elmo-switcher.js' in text or '</body>' not in text:
+        return text
+    i = text.rfind('</body>')
+    return text[:i] + SW_TAG + '\n' + text[i:]
+
+
 def to_csv(d):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator='\n')
@@ -183,6 +204,42 @@ def main():
     edit(gpath if os.path.exists(gpath) else (open(gpath, 'w').close() or gpath), lambda t: gadget(d, ix), '구글 블로거 위젯 HTML (블로거 4곳에 다시 붙여 넣기 필요)')
     jpath = os.path.join(G, 'data', 'links-widget.js')
     edit(jpath if os.path.exists(jpath) else (open(jpath, 'w').close() or jpath), lambda t: widget_js(d, ix), '블로거 위젯 자동 갱신 스크립트')
+    spath = os.path.join(G, 'data', 'elmo-switcher.js')
+    edit(spath if os.path.exists(spath) else (open(spath, 'w').close() or spath), lambda t: switcher_js(d, ix), '오른쪽 브랜드 버튼(ELMO NETWORK)')
+    # 버튼 넣기: 공개 홍보 페이지만 (결제·관리·인증·법적 페이지와 고객 제안서는 제외)
+    import fnmatch
+    include = {
+        'm48a2c999-svg.github.io': ['elmo/index.html', 'brands/index.html'],
+        'bombata-kr-site': ['index.html', 'policy.html', 'bags/index.html', 'bags/*/index.html'],
+        'yeonlink-site': ['index.html', 'en.html', '*/index.html', 'story/index.html'],
+        'ria-menorca-kr-site': ['index.html'],
+    }
+    exclude = ('blog/', 'en/child-safety', 'en/delete-account', 'admin', 'verify', 'delete-account', 'success', 'fail')
+    for repo, pats in include.items():
+        base = R(repo)
+        if not os.path.isdir(base):
+            continue
+        for dp, dn, fn in os.walk(base):
+            if os.sep + '.git' in dp + os.sep and (os.sep + '.git' + os.sep) in (dp + os.sep):
+                continue
+            for f in fn:
+                fp = os.path.join(dp, f)
+                rel = os.path.relpath(fp, base).replace(os.sep, '/')
+                if not any(fnmatch.fnmatch(rel, p) for p in pats) or any(x in rel for x in exclude):
+                    continue
+                if rel.count('/') > 2:
+                    continue
+                edit(fp, add_tag, f'버튼 넣기 {repo}/{rel}')
+        for cfgp in (os.path.join(base, 'blog', 'config.json'), os.path.join(base, 'elmo', 'blog', 'config.json')):
+            if os.path.exists(cfgp):
+                def addh(old):
+                    c = json.loads(old)
+                    if 'elmo-switcher.js' in c.get('head_extra', ''):
+                        return old
+                    c['head_extra'] = c.get('head_extra', '') + SW_TAG
+                    return dump_like(old, c)
+                n0 = len(changes); edit(cfgp, addh, f'블로그에 버튼 {repo}')
+                if len(changes) > n0: rebuild.add(repo + ('/elmo' if 'elmo' in cfgp.split(repo)[-1] else ''))
     cpath = os.path.join(G, 'data', 'links.csv')
     edit(cpath if os.path.exists(cpath) else (open(cpath, 'w').close() or cpath), lambda t: to_csv(d), '링크 표 CSV')
     if o.from_csv and not o.check:

@@ -172,6 +172,8 @@ const L=[
  ["SCALE","SCALE"],
  ["SCALE 건축","SCALE Architecture","https://scale.kr"],
  ["스케일빌드","SCALE BUILD","https://build.scale.kr"],
+ ["마이버스","MYVRS"],
+ ["홈페이지","Website","https://myvrs.io/kr"],
  ["모음","ALL BRANDS"],
  ["브랜드 모음 페이지","All brands on one page","https://m48a2c999-svg.github.io/brands/"]
 ];
@@ -188,5 +190,6 @@ const setL=l=>{document.body.classList.toggle('ko-only',l==='ko');document.body.
 document.querySelectorAll('nav .lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
 try{const s=localStorage.getItem('elmoLang')||new URLSearchParams(location.search).get('lang');if(s)setL(s)}catch(_){}
 </script>
+<script src="https://m48a2c999-svg.github.io/data/elmo-switcher.js" defer></script>
 </body>
 </html>
