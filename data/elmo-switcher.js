@@ -1,7 +1,7 @@
 /* ELMO NETWORK — 오른쪽 브랜드 버튼. tools/links_sync.py 가 data/links.json 으로 만듦. 직접 고치지 마세요. */
 (function () {
   if (window.__elmoNet) return; window.__elmoNet = 1;
-  var D = {"hub": {"url": "https://m48a2c999-svg.github.io/elmo/", "hosts": ["m48a2c999-svg.github.io"]}, "nodes": [{"id": "elmocompany", "ko": "엘모컴퍼니", "en": "ELMO COMPANY", "dko": "공간 디자인·설계·시공", "den": "Space design & build", "planet": "elmo", "hosts": ["elmocompany.com", "www.elmocompany.com"], "url": "https://elmocompany.com"}, {"id": "scalebuild", "ko": "스케일빌드", "en": "SCALE BUILD", "dko": "주소만으로 보는 외관 리모델링", "den": "Facade remodel preview", "planet": "scale", "hosts": ["build.scale.kr"], "url": "https://build.scale.kr"}, {"id": "myvrs", "ko": "마이버스", "en": "MYVRS", "dko": "헤드셋 없는 XR 스튜디오", "den": "Headset-free XR studio", "planet": "myvrs", "hosts": ["myvrs.io", "www.myvrs.io"], "url": "https://myvrs.io/kr"}, {"id": "bombata", "ko": "봄바타", "en": "BOMBATA", "dko": "이탈리아 노트북 가방", "den": "Italian laptop bags", "planet": "bombata", "hosts": ["www.bombata.kr", "bombata.kr", "bombatakorea.blogspot.com"], "url": "https://www.bombata.kr"}, {"id": "yeonlink", "ko": "연링크", "en": "YEONLINK", "dko": "답이 먼저인 만남 앱", "den": "Question-first dating app", "planet": "yeon", "hosts": ["yeonlink.com", "www.yeonlink.com", "yeonlinkmagazine.blogspot.com"], "url": "https://yeonlink.com"}, {"id": "ria", "ko": "리아 메노르카", "en": "RIA MENORCA", "dko": "스페인 메노르카 샌들", "den": "Menorcan sandals", "planet": "ria", "hosts": ["www.riamenorca.kr", "riamenorca.kr"], "url": "https://www.riamenorca.kr"}], "footer": [{"url": "https://m48a2c999-svg.github.io/elmo/", "label": "ELMO · 모든 링크 · All links"}, {"url": "https://m48a2c999-svg.github.io/brands/", "label": "브랜드 모음 · All brands"}]};
+  var D = {"hub": {"url": "https://m48a2c999-svg.github.io/elmo/", "hosts": ["m48a2c999-svg.github.io"]}, "nodes": [{"id": "elmocompany", "ko": "엘모컴퍼니", "en": "ELMO COMPANY", "dko": "공간 디자인·설계·시공", "den": "Space design & build", "planet": "elmo", "hosts": ["elmocompany.com", "www.elmocompany.com"], "img": "https://elmocompany.com/wp-content/uploads/2026/11/elmocompany-house-renovation-01.jpg", "url": "https://elmocompany.com"}, {"id": "scalebuild", "ko": "스케일빌드", "en": "SCALE BUILD", "dko": "주소만으로 보는 외관 리모델링", "den": "Facade remodel preview", "planet": "scale", "hosts": ["build.scale.kr"], "img": "https://scale-build-umber.vercel.app/assets/demo/facade51/hero-after.jpg", "url": "https://build.scale.kr"}, {"id": "myvrs", "ko": "마이버스", "en": "MYVRS", "dko": "헤드셋 없는 XR 스튜디오", "den": "Headset-free XR studio", "planet": "myvrs", "hosts": ["myvrs.io", "www.myvrs.io"], "img": "https://myvrs.io/og-image.jpg", "url": "https://myvrs.io/kr"}, {"id": "bombata", "ko": "봄바타", "en": "BOMBATA", "dko": "이탈리아 노트북 가방", "den": "Italian laptop bags", "planet": "bombata", "hosts": ["www.bombata.kr", "bombata.kr", "bombatakorea.blogspot.com"], "img": "https://www.bombata.kr/assets/og.jpg?v=2", "url": "https://www.bombata.kr"}, {"id": "yeonlink", "ko": "연링크", "en": "YEONLINK", "dko": "답이 먼저인 만남 앱", "den": "Question-first dating app", "planet": "yeon", "hosts": ["yeonlink.com", "www.yeonlink.com", "yeonlinkmagazine.blogspot.com"], "img": "https://yeonlink.com/img/og.jpg", "url": "https://yeonlink.com"}, {"id": "ria", "ko": "리아 메노르카", "en": "RIA MENORCA", "dko": "스페인 메노르카 샌들", "den": "Menorcan sandals", "planet": "ria", "hosts": ["www.riamenorca.kr", "riamenorca.kr"], "img": "https://www.riamenorca.kr/img/l3.webp", "url": "https://www.riamenorca.kr"}], "footer": [{"url": "https://m48a2c999-svg.github.io/elmo/", "label": "ELMO · 모든 링크 · All links"}, {"url": "https://m48a2c999-svg.github.io/brands/", "label": "브랜드 모음 · All brands"}]};
   var host = location.hostname, path = location.pathname;
   var here = null;
   D.nodes.forEach(function (n) { if (n.hosts.indexOf(host) > -1) here = n.id; });
@@ -37,17 +37,18 @@
   + '.net{display:block;width:100%;height:auto;flex:none}'
   + '.net text{font:400 9px Jost,sans-serif;letter-spacing:.14em;fill:#4b5058}'
   + '.net .nd{cursor:pointer}.net .nd:hover circle.o{stroke:#111}'
-  + '.ls{flex:1;overflow:auto;padding:4px 14px 10px}'
-  + '.it{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 8px;border-radius:12px;text-decoration:none;color:#111317;transition:background .2s}'
-  + '.it:hover{background:#f6f7f9}'
-  + '.it .k{font:400 15px/1.25 "Noto Sans KR",Jost,sans-serif}'
-  + '.it .e{font:300 10.5px/1 Jost,sans-serif;letter-spacing:.18em;color:#7b818a;margin-left:6px}'
-  + '.it .d{font:300 12.5px/1.4 "Noto Sans KR",Jost,sans-serif;color:#5b6068;margin-top:2px}'
-  + '.it .ar{font:300 16px Jost,sans-serif;color:#9aa0a8}'
-  + '.it.me{background:#fff;border:1px solid #111}'
-  + '.it.me .ar{font-size:9.5px;letter-spacing:.16em;color:#111}'
-  + '.pl{width:10px;height:10px;border-radius:50%;border:1px solid #111;margin-left:9px}'
-  + '.it.me .pl{background:#111}'
+  + '.ls{flex:1;overflow:auto;padding:6px 16px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;grid-auto-rows:max-content;min-height:0}'
+  + '.it>*{flex:none}'
+  + '.it{display:flex;flex-direction:column;border:1px solid #e1e4e8;border-radius:14px;overflow:hidden;text-decoration:none;color:#111317;background:#fff;transition:transform .2s,box-shadow .2s}'
+  + '.it:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,24,30,.08)}'
+  + '.it .ph{aspect-ratio:4/3;background:#f1f2f4 center/cover no-repeat}'
+  + '.it .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}'
+  + '.it .e{font:400 9.5px/1 Jost,sans-serif;letter-spacing:.2em;color:#7b818a}'
+  + '.it .k{font:500 14.5px/1.3 "Noto Sans KR",Jost,sans-serif}'
+  + '.it .d{font:300 11.5px/1.4 "Noto Sans KR",Jost,sans-serif;color:#5b6068}'
+  + '.it.me{border-color:#111}'
+  + '.it .hr{align-self:flex-start;margin-top:4px;font:500 9px/1 Jost,sans-serif;letter-spacing:.2em;background:#111;color:#fff;padding:4px 6px;border-radius:4px}'
+  + '@media(max-width:360px){.ls{grid-template-columns:1fr}}'
   + '.ft{display:flex;gap:16px;justify-content:space-between;padding:12px 22px 18px;border-top:1px solid #e1e4e8;font:300 11px/1.4 Jost,"Noto Sans KR",sans-serif;letter-spacing:.06em}'
   + '.ft a{color:#4b5058;text-decoration:none}.ft a:hover{color:#111;text-decoration:underline}'
   + '@media(max-width:600px){.tab{width:40px;padding:10px 0 12px}.tab svg{width:24px;height:24px}.tab b{font-size:9px}}'
@@ -81,14 +82,14 @@
   var x = el('button', { 'class': 'x', type: 'button', 'aria-label': '닫기 · Close', text: '×' }, hd);
 
   // 네트워크 그림
-  var W = 392, H = 270, cx = W / 2, cy = H / 2 + 4;
+  var W = 392, H = 240, cx = W / 2, cy = H / 2 + 4;
   var net = sv('svg', { 'class': 'net', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'ELMO와 6개 브랜드 네트워크 · ELMO and six brands' }, pn);
   for (i = 1; i <= 3; i++) sv('ellipse', { cx: cx, cy: cy, rx: 40 * i + 20, ry: 30 * i + 12, fill: 'none', stroke: 'rgba(17,19,23,.08)', 'stroke-dasharray': i === 2 ? '2 4' : '' }, net);
   var gL = sv('g', {}, net), gP = sv('g', {}, net), gN = sv('g', {}, net);
   var N = D.nodes.length, nodes = [];
   D.nodes.forEach(function (n, k) {
     var a = -Math.PI / 2 + k * 2 * Math.PI / N;
-    var o = { n: n, a: a, rx: 138, ry: 92, ph: k * 1.7 };
+    var o = { n: n, a: a, rx: 136, ry: 78, ph: k * 1.7 };
     o.line = sv('line', { stroke: 'rgba(17,19,23,.28)', 'stroke-width': .8 }, gL);
     o.pulse = sv('circle', { r: 2, fill: '#111' }, gP);
     var g = sv('a', { href: n.url, 'class': 'nd', target: '_top', 'aria-label': n.ko + ' ' + n.en }, gN);
@@ -108,14 +109,17 @@
 
   // 목록
   var ls = el('nav', { 'class': 'ls', 'aria-label': '브랜드 · Brands' }, pn);
+  var phs = [];
   D.nodes.forEach(function (n) {
-    var a = el('a', { 'class': 'it' + (n.id === here ? ' me' : ''), href: n.url, target: '_top' }, ls);
+    var a = el('a', { 'class': 'it' + (n.id === here ? ' me' : ''), href: n.url, target: '_top', 'aria-label': n.ko + ' ' + n.en + ' — ' + n.dko }, ls);
     if (n.id === here) a.setAttribute('aria-current', 'page');
-    el('span', { 'class': 'pl p-' + n.planet, 'aria-hidden': 'true' }, a);
-    var t = el('span', {}, a);
-    var k = el('span', { 'class': 'k', text: n.ko }, t); el('span', { 'class': 'e', text: n.en }, k);
-    el('span', { 'class': 'd', text: n.dko + ' · ' + n.den, style: 'display:block' }, t);
-    el('span', { 'class': 'ar', text: n.id === here ? 'HERE' : '↗', 'aria-hidden': 'true' }, a);
+    var ph = el('span', { 'class': 'ph', role: 'img', 'aria-label': n.ko }, a); ph.__src = n.img; phs.push(ph);
+    var b = el('span', { 'class': 'bd' }, a);
+    el('span', { 'class': 'e', text: n.en }, b);
+    el('span', { 'class': 'k', text: n.ko }, b);
+    el('span', { 'class': 'd', text: n.dko }, b);
+    el('span', { 'class': 'd', text: n.den }, b);
+    if (n.id === here) el('span', { 'class': 'hr', text: 'HERE · 지금 여기' }, b);
   });
   var ft = el('div', { 'class': 'ft' }, pn);
   D.footer.forEach(function (f) { el('a', { href: f.url, target: '_top', text: f.label }, ft); });
@@ -162,7 +166,7 @@
   var last = null;
   function setOpen(v) {
     open = v; w.classList.toggle('on', v); tab.setAttribute('aria-expanded', v ? 'true' : 'false');
-    if (v) { last = document.activeElement; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); setTimeout(function () { x.focus(); }, 60); }
+    if (v) { phs.forEach(function (p) { if (p.__src) { p.style.backgroundImage = 'url("' + p.__src + '")'; p.__src = 0; } }); last = document.activeElement; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); setTimeout(function () { x.focus(); }, 60); }
     else { cancelAnimationFrame(raf); if (last && last.focus) last.focus(); else tab.focus(); }
   }
   draw(0);
