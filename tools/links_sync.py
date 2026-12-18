@@ -76,11 +76,7 @@ SW_TAG = '<script src="https://m48a2c999-svg.github.io/data/elmo-switcher.js" de
 
 def switcher_js(d, ix):
     s = d['switcher']
-    data = {
-        'hub': {'url': ix[s['hub']['id']]['url'], 'hosts': s['hub']['hosts']},
-        'nodes': [dict(n, url=ix[n['id']]['url']) for n in s['nodes']],
-        'footer': [{'url': ix[i]['url'], 'label': ('ELMO · 모든 링크 · All links' if i == 'elmo' else '브랜드 모음 · All brands' if i == 'brands' else ix[i]['short'])} for i in s['footer']],
-    }
+    data = {'url': ix['brands']['url']}
     tpl = open(os.path.join(HERE, 'tools', 'switcher.template.js'), encoding='utf-8').read()
     return tpl.replace('__DATA__', json.dumps(data, ensure_ascii=False))
 
