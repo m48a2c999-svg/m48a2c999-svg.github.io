@@ -34,6 +34,12 @@ header p{color:var(--mute);margin-top:10px;max-width:620px}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .ch a{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
 .ch a:hover{border-color:var(--ink)}
+.vis{padding:6px 0 44px}
+.vis h3{font-size:20px;margin-bottom:4px}.vis .s{color:var(--mute);font-size:13.5px;margin-bottom:16px}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.vg figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vg img,.vg video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee}
+.vg figcaption{padding:10px 14px 12px;font-size:13.5px}.vg figcaption a{color:inherit}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -46,6 +52,16 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);fo
 </header>
 
 <main class="wrap grid" id="grid"></main>
+
+<section class="wrap vis" id="visuals">
+  <h3>새 비주얼 · New visuals</h3>
+  <p class="s">실제 제품 사진을 바탕으로 만든 AI 연출 컷입니다. · AI-styled scenes made from real product photos.</p>
+  <div class="vg">
+    <figure><video src="img/fal/bombata_video.mp4" poster="img/fal/bombata_poster.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><a href="https://www.bombata.kr">봄바타 · 출근길의 노트북 가방 · Bombata on the way to work →</a></figcaption></figure>
+    <figure><img src="img/fal/bombata_office.jpg" alt="봄바타 퀼팅 노트북 가방, 창가 책상 위 · Bombata quilted laptop bag on a desk" loading="lazy"><figcaption><a href="https://www.bombata.kr">봄바타 · 책상 위 하루 · Bombata at the desk →</a></figcaption></figure>
+    <figure><img src="img/fal/yeonlink_cafe.jpg" alt="카페에서 연링크 앱을 보는 장면 · Yeonlink app in a café" loading="lazy"><figcaption><a href="https://yeonlink.com">연링크 · 대화로 시작하는 만남 · Yeonlink →</a></figcaption></figure>
+  </div>
+</section>
 
 <footer class="wrap">운영 · <a href="/elmo/" style="color:inherit">ELMO | Space Director</a> · <a href="/elmo/blog/" style="color:inherit">ELMO 노트</a> · <a href="https://www.pinterest.com/did418/" style="color:inherit">Pinterest</a> · <a href="https://x.com/elmo_Y_" style="color:inherit">X</a> · <a href="https://www.youtube.com/@elmotv4088" style="color:inherit">YouTube</a><br>ELMO COMPANY · 서울 동작구 상도로 410, 2층 · <a href="mailto:m48a2c999@gmail.com" style="color:inherit">m48a2c999@gmail.com</a></footer>
 
