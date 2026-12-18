@@ -1,5 +1,5 @@
 ---
-title: ELMO를 소개합니다 — 공간 디렉터의 첫 기록
+title: ELMO를 소개합니다 — Space Director의 첫 기록
 date: 2026-12-18
 description: 공간을 디자인하고, 브랜드를 들여오고, 앱을 만드는 ELMO가 무슨 일을 하는지 한 번에 정리했습니다.
 tags: ELMO, 공간 디렉터, 엘모컴퍼니, 봄바타, 연링크, 리아 메노르카

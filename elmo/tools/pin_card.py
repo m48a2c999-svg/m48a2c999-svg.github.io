@@ -47,7 +47,7 @@ if o.sub:
     for ln in wrap(o.sub, sf, W - 140)[:3]:
         d.text((70, yy), ln, font=sf, fill=MUTE); yy += 52
 d.rectangle([0, H - 110, W, H], fill=INK)
-d.text((70, H - 82), "ELMO  |  공간 디렉터 · Space Director", font=font(F_M, 34), fill="white")
+d.text((70, H - 82), "ELMO  |  Space Director", font=font(F_M, 34), fill="white")
 d.rectangle([W - 150, H - 80, W - 70, H - 30], fill=NEON)
 im.save(o.out, "JPEG", quality=88)
 print(o.out)
