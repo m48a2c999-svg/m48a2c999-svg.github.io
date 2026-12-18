@@ -205,7 +205,7 @@ def main():
     # 버튼 넣기: 공개 홍보 페이지만 (결제·관리·인증·법적 페이지와 고객 제안서는 제외)
     import fnmatch
     include = {
-        'm48a2c999-svg.github.io': ['elmo/index.html', 'brands/index.html'],
+        'm48a2c999-svg.github.io': ['elmo/index.html'],
         'bombata-kr-site': ['index.html', 'policy.html', 'bags/index.html', 'bags/*/index.html'],
         'yeonlink-site': ['index.html', 'en.html', '*/index.html', 'story/index.html'],
         'ria-menorca-kr-site': ['index.html'],

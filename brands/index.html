@@ -85,7 +85,22 @@ const B=[
   d:'1947년부터 스페인 메노르카 공방에서 장인이 손으로 만든 아바르카. 2027년 4월 한국 입고 예정입니다.',
   e:'Handmade abarcas from a Menorca workshop since 1947 — arriving in Korea in April 2027.',
   go:'https://www.riamenorca.kr',goT:'입고 알림 받기',
-  ch:[['스마트스토어','https://smartstore.naver.com/elmo_customart']]}
+  ch:[['스마트스토어','https://smartstore.naver.com/elmo_customart']]},
+ {tag:'XR · STUDIO',color:'#000000',name:'마이버스',en:'MYVRS',img:'https://myvrs.io/og-image.jpg',
+  d:'헤드셋 없는 XR 스튜디오. 포드 안에 들어가면 가상 세계 속 내 모습을 영상으로 받아 바로 공유합니다.',
+  e:'A headset-free XR studio — step into the pod and leave with a shareable video of yourself in a virtual world.',
+  go:'https://myvrs.io/kr',goT:'마이버스 보기',
+  ch:[['App Store','https://apps.apple.com/kr/app/id6504542089']]},
+ {tag:'FACADE · REMODEL',color:'#3d4450',name:'스케일빌드',en:'SCALE BUILD',img:'https://scale-build-umber.vercel.app/assets/demo/facade51/hero-after.jpg',
+  d:'주소만 넣으면 건물 외관 리모델링 후 모습과 예상 공사비·가치 변화를 미리 보여주는 플랫폼입니다.',
+  e:'Enter an address to preview a facade remodel, with estimated cost and value change.',
+  go:'https://build.scale.kr',goT:'외관 미리보기',
+  ch:[['SCALE 건축','https://scale.kr']]},
+ {tag:'SPACE · SEOUL',color:'#111317',name:'엘모컴퍼니',en:'ELMO COMPANY',img:'https://elmocompany.com/wp-content/uploads/2026/11/elmocompany-house-renovation-01.jpg',
+  d:'서울의 공간 디자인·설계·시공. 개인 공간(주거·작업실), 레스토랑·카페, 오피스, 리테일을 만듭니다.',
+  e:'Space design and build in Seoul — homes and studios, restaurants and cafés, offices, retail.',
+  go:'https://elmocompany.com',goT:'작업 보기',
+  ch:[['공간 노트','https://elmocompanyspace.blogspot.com'],['ELMO | Space Director','https://m48a2c999-svg.github.io/elmo/']]}
 ];
 document.getElementById('grid').innerHTML=B.map(b=>`<article class="card">
  <div class="ph" style="background-image:url('${b.img}')"></div>
@@ -95,6 +110,5 @@ document.getElementById('grid').innerHTML=B.map(b=>`<article class="card">
  <a class="btn" style="background:${b.color}" href="${b.go}">${b.goT}</a>
  <div class="ch">${b.ch.map(([t,u])=>`<a href="${u}" rel="noopener">${t}</a>`).join('')}</div></div></article>`).join('');
 </script>
-<script src="https://m48a2c999-svg.github.io/data/elmo-switcher.js" defer></script>
 </body>
 </html>
