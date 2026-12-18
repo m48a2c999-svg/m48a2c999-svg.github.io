@@ -64,6 +64,13 @@ def gadget(d, ix):
     return '<ul style="list-style:none;padding:0;margin:0;line-height:1.9">' + ''.join(lis) + '</ul>\n'
 
 
+def widget_js(d, ix):
+    # 블로거 위젯이 이 파일을 불러와 목록을 그린다 → 블로거를 직접 고치지 않아도 바뀜
+    return ('/* ELMO links widget — tools/links_sync.py 가 만듦. 직접 고치지 마세요. */\n'
+            '(function(){var h=' + json.dumps(gadget(d, ix).strip(), ensure_ascii=False) + ';'
+            'var els=document.querySelectorAll(".elmo-links");for(var i=0;i<els.length;i++){els[i].innerHTML=h;}})();\n')
+
+
 def to_csv(d):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator='\n')
@@ -174,6 +181,8 @@ def main():
 
     gpath = os.path.join(G, 'data', 'blogger-gadget.html')
     edit(gpath if os.path.exists(gpath) else (open(gpath, 'w').close() or gpath), lambda t: gadget(d, ix), '구글 블로거 위젯 HTML (블로거 4곳에 다시 붙여 넣기 필요)')
+    jpath = os.path.join(G, 'data', 'links-widget.js')
+    edit(jpath if os.path.exists(jpath) else (open(jpath, 'w').close() or jpath), lambda t: widget_js(d, ix), '블로거 위젯 자동 갱신 스크립트')
     cpath = os.path.join(G, 'data', 'links.csv')
     edit(cpath if os.path.exists(cpath) else (open(cpath, 'w').close() or cpath), lambda t: to_csv(d), '링크 표 CSV')
     if o.from_csv and not o.check:
