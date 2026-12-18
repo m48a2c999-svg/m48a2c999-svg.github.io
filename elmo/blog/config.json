@@ -1,0 +1,16 @@
+{
+ "base_url": "https://m48a2c999-svg.github.io/elmo",
+ "site_name": "ELMO | 공간 디렉터",
+ "publisher": "ELMO",
+ "lang": "ko",
+ "blog_title": "ELMO 노트",
+ "blog_nav": "노트",
+ "blog_intro": "공간을 디자인하고, 브랜드를 들여오고, 앱을 만드는 ELMO의 기록 · Notes from a space director in Seoul.",
+ "default_image": "/img/pins/hello-elmo.jpg",
+ "nav": [["소개", "/elmo/"]],
+ "theme": {"bg": "#ffffff", "ink": "#111111", "mute": "#6f6f6f", "line": "#e9e9e6", "accent": "#111111",
+  "font": "'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif", "display": "'Pretendard',sans-serif"},
+ "head_extra": "<meta name=\"p:domain_verify\" content=\"b4caf7f7dd579fdf285fc444c7d78bc8\"/><link href=\"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css\" rel=\"stylesheet\">",
+ "cta_html": "<strong>ELMO | 공간 디렉터</strong><br>엘모컴퍼니 · 봄바타 · 연링크 · 리아 메노르카 · SCALE 건축<br><a class=\"btn\" href=\"/elmo/\">ELMO 소개 보기</a>",
+ "footer": "ELMO · <a href=\"/elmo/\">소개</a> · <a href=\"/brands/\">브랜드 모음</a>"
+}
