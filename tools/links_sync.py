@@ -120,7 +120,7 @@ def from_csv(d, path):
         sys.exit('CSV에 링크가 없습니다 — 아무것도 바꾸지 않았습니다.')
     d['groups'] = [{'ko': k[0], 'en': k[1], 'links': groups[k]} for k in order]
     ids = {l['id'] for g in d['groups'] for l in g['links']}
-    missing = sorted({i for v in d['strips'].values() for i in v} | {g[0] for g in d['blogger_gadget']} | set(d['blogger_gadget_social']))
+    missing = sorted({i for v in d['strips'].values() for i in v} | {g[0] for g in d['blogger_gadget']} | set(d['blogger_gadget_social']) | {n['id'] for n in d.get('switcher', {}).get('nodes', [])} | {d.get('switcher', {}).get('hub', {}).get('id', 'elmo')})
     missing = [i for i in missing if i not in ids]
     if missing:
         sys.exit('CSV에서 빠진 id가 있습니다(푸터에서 쓰는 중): ' + ', '.join(missing) + ' — 아무것도 바꾸지 않았습니다.')
