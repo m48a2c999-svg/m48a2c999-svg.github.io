@@ -9,7 +9,7 @@ image: https://m48a2c999-svg.github.io/elmo/img/pins/hello-elmo.jpg
 
 ## 제가 하는 일
 
-- **엘모컴퍼니 대표** — 공간 디자인과 브랜딩. 개인 공간, F&B, 오피스 공간을 만듭니다. [elmocompany.com](https://elmocompany.com)
+- **엘모컴퍼니 대표** — 공간 디자인과 브랜딩. 개인 공간(주거·작업실), F&B, 오피스 공간을 만듭니다. [elmocompany.com](https://elmocompany.com)
 - **봄바타** — 이탈리아 프라토에서 만든 노트북 가방을 제조사와 직접 거래해 들여옵니다. [bombata.kr](https://www.bombata.kr)
 - **연링크** — 사진보다 답이 먼저인 만남 앱을 만듭니다. [yeonlink.com](https://yeonlink.com)
 - **리아 메노르카** — 메노르카 장인이 만든 아바르카를 2027년 4월 한국에 들여옵니다. [riamenorca.kr](https://www.riamenorca.kr)
