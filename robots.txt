@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /elmo/src/
+Sitemap: https://m48a2c999-svg.github.io/sitemap.xml
