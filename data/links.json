@@ -1,424 +1,417 @@
 {
- "note": "ELMO 전체 링크 마스터. 여기(또는 시트 '공개 링크 (마스터)' 탭)만 고치면 tools/links_sync.py 가 모든 사이트·블로그·블로거 위젯에 반영합니다.",
- "groups": [
-  {
-   "ko": "ELMO",
-   "en": "ELMO",
-   "links": [
+  "note": "ELMO 전체 링크 마스터. 여기(또는 시트 '공개 링크 (마스터)' 탭)만 고치면 tools/links_sync.py 가 모든 사이트·블로그·블로거 위젯에 반영합니다.",
+  "groups": [
     {
-     "id": "elmo",
-     "ko": "ELMO 소개 페이지",
-     "en": "This page",
-     "short": "ELMO | Space Director",
-     "url": "https://m48a2c999-svg.github.io/elmo/"
+      "ko": "ELMO",
+      "en": "ELMO",
+      "links": [
+        {
+          "id": "elmo",
+          "ko": "ELMO 소개 페이지",
+          "en": "This page",
+          "short": "ELMO | Space Director",
+          "url": "https://m48a2c999-svg.github.io/elmo/"
+        },
+        {
+          "id": "elmo_note",
+          "ko": "ELMO 노트",
+          "en": "ELMO Notes (blog)",
+          "short": "ELMO 노트",
+          "url": "https://m48a2c999-svg.github.io/elmo/blog/"
+        },
+        {
+          "id": "elmo_blogger",
+          "ko": "ELMO 블로그",
+          "en": "ELMO on Blogger",
+          "short": "ELMO 블로그",
+          "url": "https://elmo-director.blogspot.com"
+        },
+        {
+          "id": "behance",
+          "ko": "Behance · 공간 포트폴리오",
+          "en": "Portfolio on Behance",
+          "short": "Behance",
+          "url": "https://www.behance.net/elmocompany"
+        },
+        {
+          "id": "x",
+          "ko": "X",
+          "en": "@elmo_Y_",
+          "short": "X",
+          "url": "https://x.com/elmo_Y_"
+        },
+        {
+          "id": "youtube",
+          "ko": "YouTube · ELMO TV",
+          "en": "@elmotv4088",
+          "short": "YouTube",
+          "url": "https://www.youtube.com/@elmotv4088"
+        },
+        {
+          "id": "tiktok",
+          "ko": "TikTok",
+          "en": "@elmotv__",
+          "short": "TikTok",
+          "url": "https://www.tiktok.com/@elmotv__"
+        },
+        {
+          "id": "pinterest",
+          "ko": "Pinterest",
+          "en": "ELMO | Space Director",
+          "short": "Pinterest",
+          "url": "https://www.pinterest.com/did418/"
+        }
+      ]
     },
     {
-     "id": "elmo_note",
-     "ko": "ELMO 노트",
-     "en": "ELMO Notes (blog)",
-     "short": "ELMO 노트",
-     "url": "https://m48a2c999-svg.github.io/elmo/blog/"
+      "ko": "엘모컴퍼니",
+      "en": "ELMO COMPANY",
+      "links": [
+        {
+          "id": "elmocompany",
+          "ko": "홈페이지",
+          "en": "Website",
+          "short": "엘모컴퍼니",
+          "url": "https://elmocompany.com"
+        },
+        {
+          "id": "space_note",
+          "ko": "공간 노트",
+          "en": "Space notes (blog)",
+          "short": "공간 노트",
+          "url": "https://elmocompanyspace.blogspot.com"
+        }
+      ]
     },
     {
-     "id": "elmo_blogger",
-     "ko": "ELMO 블로그",
-     "en": "ELMO on Blogger",
-     "short": "ELMO 블로그",
-     "url": "https://elmo-director.blogspot.com"
+      "ko": "봄바타",
+      "en": "BOMBATA",
+      "links": [
+        {
+          "id": "bombata",
+          "ko": "홈페이지",
+          "en": "Website",
+          "short": "봄바타",
+          "url": "https://www.bombata.kr"
+        },
+        {
+          "id": "bombata_journal",
+          "ko": "봄바타 저널",
+          "en": "Journal",
+          "short": "봄바타 저널",
+          "url": "https://www.bombata.kr/blog/"
+        },
+        {
+          "id": "bombata_blogger",
+          "ko": "봄바타 블로그",
+          "en": "Blogger",
+          "short": "블로거",
+          "url": "https://bombatakorea.blogspot.com"
+        },
+        {
+          "id": "bombata_ig",
+          "ko": "Instagram",
+          "en": "@bombata.korea",
+          "short": "Instagram",
+          "url": "https://www.instagram.com/bombata.korea/"
+        }
+      ]
     },
     {
-     "id": "linkedin",
-     "ko": "LinkedIn",
-     "en": "ELMO | Space Director & Lecturer",
-     "short": "LinkedIn",
-     "url": "https://www.linkedin.com/in/elmo-space-director/"
+      "ko": "연링크",
+      "en": "YEONLINK",
+      "links": [
+        {
+          "id": "yeonlink",
+          "ko": "홈페이지",
+          "en": "Website",
+          "short": "연링크",
+          "url": "https://yeonlink.com"
+        },
+        {
+          "id": "yeonlink_mag",
+          "ko": "연링크 매거진",
+          "en": "Magazine",
+          "short": "연링크 매거진",
+          "url": "https://yeonlink.com/blog/"
+        },
+        {
+          "id": "yeonlink_blogger",
+          "ko": "연링크 블로그",
+          "en": "Blogger",
+          "short": "블로거",
+          "url": "https://yeonlinkmagazine.blogspot.com"
+        },
+        {
+          "id": "yeonlink_naver",
+          "ko": "네이버 블로그",
+          "en": "Naver blog",
+          "short": "네이버 블로그",
+          "url": "https://blog.naver.com/yeonlink_official"
+        },
+        {
+          "id": "yeonlink_ig",
+          "ko": "Instagram",
+          "en": "@yeonlink.kr",
+          "short": "Instagram",
+          "url": "https://www.instagram.com/yeonlink.kr/"
+        }
+      ]
     },
     {
-     "id": "behance",
-     "ko": "Behance · 공간 포트폴리오",
-     "en": "Portfolio on Behance",
-     "short": "Behance",
-     "url": "https://www.behance.net/elmocompany"
+      "ko": "리아 메노르카",
+      "en": "RIA MENORCA",
+      "links": [
+        {
+          "id": "ria",
+          "ko": "홈페이지",
+          "en": "Website",
+          "short": "리아 메노르카",
+          "url": "https://www.riamenorca.kr"
+        },
+        {
+          "id": "smartstore",
+          "ko": "스마트스토어",
+          "en": "Naver Smart Store",
+          "short": "스마트스토어",
+          "url": "https://smartstore.naver.com/elmo_customart"
+        }
+      ]
     },
     {
-     "id": "x",
-     "ko": "X",
-     "en": "@elmo_Y_",
-     "short": "X",
-     "url": "https://x.com/elmo_Y_"
+      "ko": "SCALE",
+      "en": "SCALE",
+      "links": [
+        {
+          "id": "scale",
+          "ko": "SCALE 건축",
+          "en": "SCALE Architecture",
+          "short": "SCALE",
+          "url": "https://scale.kr"
+        },
+        {
+          "id": "scalebuild",
+          "ko": "스케일빌드",
+          "en": "SCALE BUILD",
+          "short": "스케일빌드",
+          "url": "https://build.scale.kr"
+        }
+      ]
     },
     {
-     "id": "youtube",
-     "ko": "YouTube · ELMO TV",
-     "en": "@elmotv4088",
-     "short": "YouTube",
-     "url": "https://www.youtube.com/@elmotv4088"
+      "ko": "마이버스",
+      "en": "MYVRS",
+      "links": [
+        {
+          "id": "myvrs",
+          "ko": "홈페이지",
+          "en": "Website",
+          "short": "마이버스",
+          "url": "https://myvrs.io/kr"
+        }
+      ]
     },
     {
-     "id": "tiktok",
-     "ko": "TikTok",
-     "en": "@elmotv__",
-     "short": "TikTok",
-     "url": "https://www.tiktok.com/@elmotv__"
-    },
-    {
-     "id": "pinterest",
-     "ko": "Pinterest",
-     "en": "ELMO | Space Director",
-     "short": "Pinterest",
-     "url": "https://www.pinterest.com/did418/"
+      "ko": "모음",
+      "en": "ALL BRANDS",
+      "links": [
+        {
+          "id": "brands",
+          "ko": "브랜드 모음 페이지",
+          "en": "All brands on one page",
+          "short": "ELMO COMPANY 브랜드",
+          "url": "https://m48a2c999-svg.github.io/brands/"
+        }
+      ]
     }
-   ]
+  ],
+  "strips": {
+    "bombata_home": [
+      "bombata_journal",
+      "bombata_blogger",
+      "bombata_ig",
+      "brands",
+      "elmo"
+    ],
+    "bombata_blog": [
+      "bombata_ig",
+      "bombata_blogger",
+      "brands",
+      "elmo"
+    ],
+    "yeonlink_home": [
+      "yeonlink_mag",
+      "yeonlink_ig",
+      "yeonlink_naver",
+      "brands",
+      "elmo"
+    ],
+    "yeonlink_blog": [
+      "yeonlink_ig",
+      "yeonlink_naver",
+      "yeonlink_blogger",
+      "brands",
+      "elmo"
+    ],
+    "ria_home": [
+      "brands",
+      "elmo"
+    ],
+    "elmo_blog_1": [
+      "x",
+      "youtube",
+      "pinterest",
+      "tiktok"
+    ],
+    "elmo_blog_2": [
+      "elmocompany",
+      "bombata",
+      "yeonlink",
+      "ria",
+      "brands"
+    ],
+    "brands_footer": [
+      "elmo",
+      "elmo_note",
+      "pinterest",
+      "x",
+      "youtube",
+      "tiktok"
+    ]
   },
-  {
-   "ko": "엘모컴퍼니",
-   "en": "ELMO COMPANY",
-   "links": [
-    {
-     "id": "elmocompany",
-     "ko": "홈페이지",
-     "en": "Website",
-     "short": "엘모컴퍼니",
-     "url": "https://elmocompany.com"
+  "blogger_gadget": [
+    [
+      "elmo",
+      "<b>ELMO | Space Director</b>",
+      "소개 About"
+    ],
+    [
+      "elmocompany",
+      "엘모컴퍼니 ELMO COMPANY",
+      "공간 디자인"
+    ],
+    [
+      "bombata",
+      "봄바타 BOMBATA",
+      "이탈리아 가방"
+    ],
+    [
+      "yeonlink",
+      "연링크 Yeonlink",
+      "만남 앱"
+    ],
+    [
+      "ria",
+      "리아 메노르카 RIA Menorca",
+      "스페인 신발"
+    ],
+    [
+      "brands",
+      "브랜드 모음 All brands",
+      ""
+    ]
+  ],
+  "blogger_gadget_social": [
+    "youtube",
+    "x",
+    "pinterest",
+    "tiktok",
+    "bombata_ig",
+    "yeonlink_ig"
+  ],
+  "switcher": {
+    "hub": {
+      "id": "elmo",
+      "name": "ELMO",
+      "sub": "Space Director",
+      "hosts": [
+        "m48a2c999-svg.github.io"
+      ]
     },
-    {
-     "id": "space_note",
-     "ko": "공간 노트",
-     "en": "Space notes (blog)",
-     "short": "공간 노트",
-     "url": "https://elmocompanyspace.blogspot.com"
-    }
-   ]
-  },
-  {
-   "ko": "봄바타",
-   "en": "BOMBATA",
-   "links": [
-    {
-     "id": "bombata",
-     "ko": "홈페이지",
-     "en": "Website",
-     "short": "봄바타",
-     "url": "https://www.bombata.kr"
-    },
-    {
-     "id": "bombata_journal",
-     "ko": "봄바타 저널",
-     "en": "Journal",
-     "short": "봄바타 저널",
-     "url": "https://www.bombata.kr/blog/"
-    },
-    {
-     "id": "bombata_blogger",
-     "ko": "봄바타 블로그",
-     "en": "Blogger",
-     "short": "블로거",
-     "url": "https://bombatakorea.blogspot.com"
-    },
-    {
-     "id": "bombata_ig",
-     "ko": "Instagram",
-     "en": "@bombata.korea",
-     "short": "Instagram",
-     "url": "https://www.instagram.com/bombata.korea/"
-    }
-   ]
-  },
-  {
-   "ko": "연링크",
-   "en": "YEONLINK",
-   "links": [
-    {
-     "id": "yeonlink",
-     "ko": "홈페이지",
-     "en": "Website",
-     "short": "연링크",
-     "url": "https://yeonlink.com"
-    },
-    {
-     "id": "yeonlink_mag",
-     "ko": "연링크 매거진",
-     "en": "Magazine",
-     "short": "연링크 매거진",
-     "url": "https://yeonlink.com/blog/"
-    },
-    {
-     "id": "yeonlink_blogger",
-     "ko": "연링크 블로그",
-     "en": "Blogger",
-     "short": "블로거",
-     "url": "https://yeonlinkmagazine.blogspot.com"
-    },
-    {
-     "id": "yeonlink_naver",
-     "ko": "네이버 블로그",
-     "en": "Naver blog",
-     "short": "네이버 블로그",
-     "url": "https://blog.naver.com/yeonlink_official"
-    },
-    {
-     "id": "yeonlink_ig",
-     "ko": "Instagram",
-     "en": "@yeonlink.kr",
-     "short": "Instagram",
-     "url": "https://www.instagram.com/yeonlink.kr/"
-    }
-   ]
-  },
-  {
-   "ko": "리아 메노르카",
-   "en": "RIA MENORCA",
-   "links": [
-    {
-     "id": "ria",
-     "ko": "홈페이지",
-     "en": "Website",
-     "short": "리아 메노르카",
-     "url": "https://www.riamenorca.kr"
-    },
-    {
-     "id": "smartstore",
-     "ko": "스마트스토어",
-     "en": "Naver Smart Store",
-     "short": "스마트스토어",
-     "url": "https://smartstore.naver.com/elmo_customart"
-    }
-   ]
-  },
-  {
-   "ko": "SCALE",
-   "en": "SCALE",
-   "links": [
-    {
-     "id": "scale",
-     "ko": "SCALE 건축",
-     "en": "SCALE Architecture",
-     "short": "SCALE",
-     "url": "https://scale.kr"
-    },
-    {
-     "id": "scalebuild",
-     "ko": "스케일빌드",
-     "en": "SCALE BUILD",
-     "short": "스케일빌드",
-     "url": "https://build.scale.kr"
-    }
-   ]
-  },
-  {
-   "ko": "마이버스",
-   "en": "MYVRS",
-   "links": [
-    {
-     "id": "myvrs",
-     "ko": "홈페이지",
-     "en": "Website",
-     "short": "마이버스",
-     "url": "https://myvrs.io/kr"
-    }
-   ]
-  },
-  {
-   "ko": "모음",
-   "en": "ALL BRANDS",
-   "links": [
-    {
-     "id": "brands",
-     "ko": "브랜드 모음 페이지",
-     "en": "All brands on one page",
-     "short": "ELMO COMPANY 브랜드",
-     "url": "https://m48a2c999-svg.github.io/brands/"
-    }
-   ]
+    "nodes": [
+      {
+        "id": "elmocompany",
+        "ko": "엘모컴퍼니",
+        "en": "ELMO COMPANY",
+        "dko": "공간 디자인·설계·시공",
+        "den": "Space design & build",
+        "planet": "elmo",
+        "hosts": [
+          "elmocompany.com",
+          "www.elmocompany.com"
+        ],
+        "img": "https://elmocompany.com/wp-content/uploads/2026/11/elmocompany-maison-optique-cheongdam-02.jpg"
+      },
+      {
+        "id": "scalebuild",
+        "ko": "스케일빌드",
+        "en": "SCALE BUILD",
+        "dko": "주소만으로 보는 외관 리모델링",
+        "den": "Facade remodel preview",
+        "planet": "scale",
+        "hosts": [
+          "build.scale.kr"
+        ],
+        "img": "https://scale-build-umber.vercel.app/assets/demo/facade51/hero-after.jpg"
+      },
+      {
+        "id": "myvrs",
+        "ko": "마이버스",
+        "en": "MYVRS",
+        "dko": "헤드셋 없는 XR 스튜디오",
+        "den": "Headset-free XR studio",
+        "planet": "myvrs",
+        "hosts": [
+          "myvrs.io",
+          "www.myvrs.io"
+        ],
+        "img": "https://myvrs.io/og-image.jpg"
+      },
+      {
+        "id": "bombata",
+        "ko": "봄바타",
+        "en": "BOMBATA",
+        "dko": "이탈리아 노트북 가방",
+        "den": "Italian laptop bags",
+        "planet": "bombata",
+        "hosts": [
+          "www.bombata.kr",
+          "bombata.kr",
+          "bombatakorea.blogspot.com"
+        ],
+        "img": "https://www.bombata.kr/assets/og.jpg?v=2"
+      },
+      {
+        "id": "yeonlink",
+        "ko": "연링크",
+        "en": "YEONLINK",
+        "dko": "답이 먼저인 만남 앱",
+        "den": "Question-first dating app",
+        "planet": "yeon",
+        "hosts": [
+          "yeonlink.com",
+          "www.yeonlink.com",
+          "yeonlinkmagazine.blogspot.com"
+        ],
+        "img": "https://yeonlink.com/img/og.jpg"
+      },
+      {
+        "id": "ria",
+        "ko": "리아 메노르카",
+        "en": "RIA MENORCA",
+        "dko": "스페인 메노르카 샌들",
+        "den": "Menorcan sandals",
+        "planet": "ria",
+        "hosts": [
+          "www.riamenorca.kr",
+          "riamenorca.kr"
+        ],
+        "img": "https://www.riamenorca.kr/img/l3.webp"
+      }
+    ],
+    "footer": [
+      "elmo",
+      "brands"
+    ]
   }
- ],
- "strips": {
-  "bombata_home": [
-   "bombata_journal",
-   "bombata_blogger",
-   "bombata_ig",
-   "brands",
-   "elmo"
-  ],
-  "bombata_blog": [
-   "bombata_ig",
-   "bombata_blogger",
-   "brands",
-   "elmo"
-  ],
-  "yeonlink_home": [
-   "yeonlink_mag",
-   "yeonlink_ig",
-   "yeonlink_naver",
-   "brands",
-   "elmo"
-  ],
-  "yeonlink_blog": [
-   "yeonlink_ig",
-   "yeonlink_naver",
-   "yeonlink_blogger",
-   "brands",
-   "elmo"
-  ],
-  "ria_home": [
-   "brands",
-   "elmo"
-  ],
-  "elmo_blog_1": [
-   "x",
-   "youtube",
-   "pinterest",
-   "tiktok"
-  ],
-  "elmo_blog_2": [
-   "elmocompany",
-   "bombata",
-   "yeonlink",
-   "ria",
-   "brands"
-  ],
-  "brands_footer": [
-   "elmo",
-   "elmo_note",
-   "pinterest",
-   "x",
-   "youtube",
-   "tiktok"
-  ]
- },
- "blogger_gadget": [
-  [
-   "elmo",
-   "<b>ELMO | Space Director</b>",
-   "소개 About"
-  ],
-  [
-   "elmocompany",
-   "엘모컴퍼니 ELMO COMPANY",
-   "공간 디자인"
-  ],
-  [
-   "bombata",
-   "봄바타 BOMBATA",
-   "이탈리아 가방"
-  ],
-  [
-   "yeonlink",
-   "연링크 Yeonlink",
-   "만남 앱"
-  ],
-  [
-   "ria",
-   "리아 메노르카 RIA Menorca",
-   "스페인 신발"
-  ],
-  [
-   "brands",
-   "브랜드 모음 All brands",
-   ""
-  ]
- ],
- "blogger_gadget_social": [
-  "youtube",
-  "x",
-  "pinterest",
-  "tiktok",
-  "bombata_ig",
-  "yeonlink_ig"
- ],
- "switcher": {
-  "hub": {
-   "id": "elmo",
-   "name": "ELMO",
-   "sub": "Space Director",
-   "hosts": [
-    "m48a2c999-svg.github.io"
-   ]
-  },
-  "nodes": [
-   {
-    "id": "elmocompany",
-    "ko": "엘모컴퍼니",
-    "en": "ELMO COMPANY",
-    "dko": "공간 디자인·설계·시공",
-    "den": "Space design & build",
-    "planet": "elmo",
-    "hosts": [
-     "elmocompany.com",
-     "www.elmocompany.com"
-    ],
-    "img": "https://elmocompany.com/wp-content/uploads/2026/11/elmocompany-maison-optique-cheongdam-02.jpg"
-   },
-   {
-    "id": "scalebuild",
-    "ko": "스케일빌드",
-    "en": "SCALE BUILD",
-    "dko": "주소만으로 보는 외관 리모델링",
-    "den": "Facade remodel preview",
-    "planet": "scale",
-    "hosts": [
-     "build.scale.kr"
-    ],
-    "img": "https://scale-build-umber.vercel.app/assets/demo/facade51/hero-after.jpg"
-   },
-   {
-    "id": "myvrs",
-    "ko": "마이버스",
-    "en": "MYVRS",
-    "dko": "헤드셋 없는 XR 스튜디오",
-    "den": "Headset-free XR studio",
-    "planet": "myvrs",
-    "hosts": [
-     "myvrs.io",
-     "www.myvrs.io"
-    ],
-    "img": "https://myvrs.io/og-image.jpg"
-   },
-   {
-    "id": "bombata",
-    "ko": "봄바타",
-    "en": "BOMBATA",
-    "dko": "이탈리아 노트북 가방",
-    "den": "Italian laptop bags",
-    "planet": "bombata",
-    "hosts": [
-     "www.bombata.kr",
-     "bombata.kr",
-     "bombatakorea.blogspot.com"
-    ],
-    "img": "https://www.bombata.kr/assets/og.jpg?v=2"
-   },
-   {
-    "id": "yeonlink",
-    "ko": "연링크",
-    "en": "YEONLINK",
-    "dko": "답이 먼저인 만남 앱",
-    "den": "Question-first dating app",
-    "planet": "yeon",
-    "hosts": [
-     "yeonlink.com",
-     "www.yeonlink.com",
-     "yeonlinkmagazine.blogspot.com"
-    ],
-    "img": "https://yeonlink.com/img/og.jpg"
-   },
-   {
-    "id": "ria",
-    "ko": "리아 메노르카",
-    "en": "RIA MENORCA",
-    "dko": "스페인 메노르카 샌들",
-    "den": "Menorcan sandals",
-    "planet": "ria",
-    "hosts": [
-     "www.riamenorca.kr",
-     "riamenorca.kr"
-    ],
-    "img": "https://www.riamenorca.kr/img/l3.webp"
-   }
-  ],
-  "footer": [
-   "elmo",
-   "brands"
-  ]
- }
 }
