@@ -88,6 +88,42 @@ def add_tag(text):
     return text[:i] + SW_TAG + '\n' + text[i:]
 
 
+def sitemap_xml(G):
+    """루트 sitemap.xml — 고정 페이지 + ELMO 노트 글 전체(날짜 포함)."""
+    base = 'https://m48a2c999-svg.github.io'
+    urls = [('/elmo/', None), ('/elmo/blog/', None), ('/brands/', None)]
+    pdir = os.path.join(G, 'elmo', 'blog', 'posts')
+    latest = ''
+    for f in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
+        if not f.endswith('.md'):
+            continue
+        head = open(os.path.join(pdir, f), encoding='utf-8').read(800)
+        m = re.search(r'^date:\s*(\d{4}-\d{2}-\d{2})', head, re.M)
+        d = m.group(1) if m else None
+        latest = max(latest, d or '')
+        urls.append((f'/elmo/blog/{f[:-3]}/', d))
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u, d in urls:
+        d = d or latest
+        out.append(f'  <url><loc>{base}{u}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + '</url>')
+    out.append('</urlset>')
+    return '\n'.join(out) + '\n'
+
+
+def llms_txt(d, ix):
+    """AI 검색용 소개 파일(llms.txt) — 링크 마스터에서 만듦."""
+    L = ['# ELMO | Space Director', '',
+         '> ELMO is a Space Director based in Seoul, Korea. He leads the interior design studio ELMO COMPANY (homes and personal studios, restaurants and cafés, offices, retail, fitness), is a Director at SCALE Architecture leading the facade-renovation platform SCALE BUILD, and runs BOMBATA (Italian laptop bags), RIA Menorca Korea (handmade Menorcan sandals), the dating app Yeonlink and works with the XR studio MYVRS.',
+         '> ELMO는 서울에서 활동하는 Space Director입니다. 공간 디자인 회사 엘모컴퍼니를 이끌고, SCALE 건축 실장으로 외관 리모델링 플랫폼 스케일빌드를 맡으며, 봄바타·리아 메노르카·연링크·마이버스를 운영합니다.',
+         '', 'Contact: m48a2c999@gmail.com · 서울 동작구 상도로 410, 2층', '']
+    for g in d['groups']:
+        L.append(f"## {g['en']} · {g['ko']}")
+        for l in g['links']:
+            L.append(f"- [{l['ko']} · {l['en']}]({l['url']})")
+        L.append('')
+    return '\n'.join(L)
+
+
 def to_csv(d):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator='\n')
@@ -236,6 +272,9 @@ def main():
                     return dump_like(old, c)
                 n0 = len(changes); edit(cfgp, addh, f'블로그에 버튼 {repo}')
                 if len(changes) > n0: rebuild.add(repo + ('/elmo' if 'elmo' in cfgp.split(repo)[-1] else ''))
+    for name, fn, label in (('sitemap.xml', lambda _: sitemap_xml(G), '사이트맵(ELMO 노트 글 포함)'), ('llms.txt', lambda _: llms_txt(d, ix), 'AI 검색용 llms.txt')):
+        fp = os.path.join(G, name)
+        edit(fp if os.path.exists(fp) else (open(fp, 'w').close() or fp), fn, label)
     cpath = os.path.join(G, 'data', 'links.csv')
     edit(cpath if os.path.exists(cpath) else (open(cpath, 'w').close() or cpath), lambda t: to_csv(d), '링크 표 CSV')
     if o.from_csv and not o.check:
