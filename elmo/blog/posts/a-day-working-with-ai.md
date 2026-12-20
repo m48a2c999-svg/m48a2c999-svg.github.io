@@ -9,9 +9,6 @@ image: https://m48a2c999-svg.github.io/elmo/img/pins/a-day-working-with-ai.jpg
 
 ## 1. 아침에는 글이 먼저 와 있습니다
 
-![봄바타 나일론 2.0 — 칸칸이 정리된 수납](https://www.bombata.kr/img/p/bombata_Nylon-2.0_G01.webp)
-칸칸이 정리된 수납, 봄바타 나일론 2.0 · Everything in its place — BOMBATA Nylon 2.0
-
 하루를 시작할 때 가장 먼저 확인하는 것은 밤사이 올라간 글입니다. 봄바타와 연링크 홈페이지 블로그에는 브랜드마다 하루 한 편씩 정보형 글이 자동으로 발행되고, 지금 읽고 계신 이 ELMO 노트도 매일 한 편씩 같은 방식으로 올라갑니다. 글마다 핀 이미지가 함께 만들어지고, 노트의 RSS를 통해 핀터레스트 보드로도 이어집니다. 저는 아침에 그 글을 읽는 첫 독자가 됩니다. 쓰는 시간을 줄인 대신, 읽고 고치는 데 시간을 씁니다.
 
 ## 2. 찍는 건 제가, 자르고 올리는 건 AI가
@@ -29,9 +26,6 @@ image: https://m48a2c999-svg.github.io/elmo/img/pins/a-day-working-with-ai.jpg
 AI에게 글을 맡길 때 가장 경계하는 것은 그럴듯하게 지어낸 숫자와 사례입니다. 그래서 브랜드마다 '사실'만 모아 둔 기준표를 하나 두고, 자동 발행되는 글은 그 문서에 적힌 내용 안에서만 쓰도록 했습니다. 예를 들어 연링크라면 '매일 하나의 질문, 내 답을 남겨야 근처 사람들의 답이 열린다'처럼 실제 앱이 하는 일만 씁니다. 기준표에 없는 수치나 후기는 쓰지 않습니다. 내용이 바뀌면 글보다 기준표를 먼저 고칩니다. 그러면 다음 날부터 모든 글이 같이 바뀝니다.
 
 ## 4. 같은 이야기도 채널마다 다르게
-
-![메노르카 아바르카 — 리아 메노르카](https://www.riamenorca.kr/img/lido.webp)
-햇빛 아래의 아바르카, 리아 메노르카 · Abarcas in the sun — RIA Menorca
 
 하나의 주제를 정하면 채널마다 모양을 바꿔 내보냅니다. 홈페이지 블로그에는 소제목과 사진을 갖춘 긴 글, 구글 블로거에는 제목과 도입부를 바꾼 한·영 버전, X에는 한 문장 요약과 원문 링크가 갑니다. 네이버 블로그는 원고를 준비해 두면 제가 직접 붙여 넣습니다. 같은 글을 그대로 복사하면 검색에서도 독자에게도 반복으로 보이기 때문에, 제목과 첫 문단만큼은 늘 다르게 씁니다. 리아 메노르카처럼 아직 입고를 준비하는 브랜드도 이 흐름 안에서 꾸준히 이야기를 쌓아 갑니다.
 
@@ -56,9 +50,6 @@ Designing spaces, importing Italian bags, building an app and preparing to bring
 
 ### 1. In the morning, the writing is already there
 
-![Everything in its place — BOMBATA Nylon 2.0](https://www.bombata.kr/img/p/bombata_Nylon-2.0_G01.webp)
-Everything in its place — BOMBATA Nylon 2.0 · 칸칸이 정리된 수납
-
 The first thing I check each day is what went up overnight. The BOMBATA and Yeonlink website blogs each publish one informational post a day automatically, and this ELMO Note you're reading goes up daily the same way. Each post gets its own pin image, and the note's RSS feed carries it on to a Pinterest board. In the morning I become the first reader. I spend less time writing and more time reading and fixing.
 
 ### 2. I shoot; AI cuts and schedules
@@ -76,9 +67,6 @@ Yeonlink — one question a day · 연링크 앱 화면
 What I watch for most when AI writes is plausible-sounding numbers and stories that were never true. So each brand has a single fact sheet, and automated posts may only use what's written there. For Yeonlink, that means writing only what the app really does, like "one question a day; leave your answer and the answers of people nearby open up." No numbers or reviews that aren't on the sheet. When something changes, I fix the sheet before any post — and from the next day every post changes with it.
 
 ### 4. The same story, shaped for each channel
-
-![Abarcas in the sun — RIA Menorca](https://www.riamenorca.kr/img/lido.webp)
-Abarcas in the sun — RIA Menorca · 햇빛 아래의 아바르카
 
 Once a topic is set, it goes out in a different shape for each channel. The website blog gets a long post with headings and photos, Google Blogger gets a Korean–English version with a new title and opening, and X gets a one-line summary with a link to the original. For Naver Blog, a draft is prepared and I paste it in myself. Copying the same post everywhere looks repetitive to both search engines and readers, so the title and first paragraph are always rewritten. Even RIA Menorca, still preparing its first arrival, keeps building its story through this same flow.
 
