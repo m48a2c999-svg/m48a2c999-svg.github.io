@@ -109,6 +109,44 @@ html.f3d-lock{overflow:hidden}
 .stage.hv-on .hv-hint{opacity:0}
 @media (hover:none),(pointer:coarse){.stage .hv-hint{display:none}}
 @media(max-width:900px){.f3d-bar{grid-template-columns:1fr}.f3d-dots{display:none}.f3d-nav{justify-content:space-between}.f3d-ctl{gap:14px}}
+
+/* --- 5-category structure --- */
+.ni{position:relative;display:flex;align-items:center;min-height:44px}
+.ni>a{letter-spacing:.06em}
+.dd{position:absolute;top:100%;left:-18px;display:grid;gap:2px;min-width:230px;padding:14px 18px 16px;background:rgba(14,14,13,.97);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .35s,transform .35s,visibility .35s}
+.ni:hover .dd,.ni:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.dd a{font-size:13.5px;padding:6px 0;color:var(--mute);white-space:nowrap}
+.mb{display:none;font:400 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--line);border-radius:20px;padding:8px 14px;min-height:34px;cursor:pointer}
+.mo{position:fixed;inset:0;z-index:30;background:rgba(11,11,10,.98);display:none;overflow:auto;padding:90px clamp(22px,6vw,48px) 60px}
+.mo.on{display:block}
+.mo ol{list-style:none;margin:0 auto;padding:0;max-width:520px}
+.mo li{border-top:1px solid var(--line);padding:18px 0}
+.mo li>a{font:300 30px/1.2 var(--serif);text-decoration:none}
+.mo li>a i{font:400 11px var(--sans);letter-spacing:.2em;color:var(--mute);font-style:normal;margin-right:14px;vertical-align:middle}
+.mo .ms{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.mo .ms a{font-size:14px;color:var(--mute);text-decoration:none;padding:4px 0}
+.mo .mx{position:fixed;top:18px;right:clamp(18px,4vw,48px)}
+@media(max-width:900px){.ni{display:none}.mb{display:inline-block}}
+.cat{text-align:center;padding:clamp(150px,20vw,260px) 0 clamp(30px,4vw,60px);border-top:1px solid var(--line)}
+.cat .n{font:400 12px var(--sans);letter-spacing:.32em;color:var(--mute);margin:0 0 22px}
+.cat h2{font:italic 300 clamp(52px,8vw,120px)/1 var(--serif);margin:0}
+.cat .d{font:300 clamp(18px,1.6vw,22px)/1.6 var(--serif);color:#bdb8af;max-width:30em;margin:26px auto 0}
+.cat+section{border-top:0!important}
+.man{padding-top:clamp(70px,9vw,120px)!important}
+.kr,.cmp,.ris,.ct{padding-top:clamp(110px,13vw,180px)!important;padding-bottom:clamp(110px,13vw,180px)!important}
+.met{padding-bottom:clamp(110px,13vw,180px)!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cob{padding-top:clamp(60px,8vw,100px);padding-bottom:clamp(120px,15vw,200px)}
+.col3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.col3 li{border-top:1px solid var(--ink);padding-top:24px}
+.col3 h3{font-size:clamp(26px,2.4vw,34px);font-style:italic}
+.col3 p{margin:14px 0 0;font-size:15.5px;line-height:1.75;color:#bdb8af}
+.cof{text-align:center;font:italic 300 clamp(19px,1.6vw,22px)/1.5 var(--serif);color:var(--mute);margin:clamp(70px,8vw,110px) auto 0;max-width:32em}
+@media(max-width:860px){.col3{grid-template-columns:1fr}}
+/* calmer hero: smaller helmet */
+.hero img{height:min(46svh,560px)!important;max-width:58vw!important}
+.hero .big{font-size:clamp(96px,19vw,300px)!important}
+@media(max-width:760px){.hero img{height:36svh!important;max-width:74vw!important}}
 </style>
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
 </head>
@@ -127,18 +165,16 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
 <header>
  <a class="wm" href="#top">ELMO</a>
  <nav>
-  <a href="#mente"><span class="it">La mente</span><span class="en">The mind</span><span class="ko">마인드</span></a>
-  <a href="#italia"><span class="it">Italia</span><span class="en">Italy</span><span class="ko">이탈리아</span></a>
-  <a href="#corea"><span class="it">Corea</span><span class="en">Korea</span><span class="ko">한국</span></a>
-  <a href="#confronto"><span class="it">Confronto</span><span class="en">Compare</span><span class="ko">비교</span></a>
-  <a href="#pareti"><span class="it">Pareti</span><span class="en">Walls</span><span class="ko">벽</span></a>
-  <a href="#collezione"><span class="it">Collezione</span><span class="en">Collection</span><span class="ko">컬렉션</span></a>
-  <a href="#agenzie"><span class="it">Agenzie</span><span class="en">Agencies</span><span class="ko">중개사</span></a>
-  <a href="#studiolo"><span class="it">Studiolo</span><span class="en">Studiolo</span><span class="ko">스투디올로</span></a>
-  <a href="#contatti"><span class="it">Contatti</span><span class="en">Contact</span><span class="ko">문의</span></a>
+  <div class="ni"><a href="#atelier"><span class="it">L’Atelier</span><span class="en">The Atelier</span><span class="ko">아틀리에</span></a><div class="dd"><a href="#mente"><span class="it">Filosofia</span><span class="en">Philosophy</span><span class="ko">브랜드 철학</span></a><a href="#chi-siamo"><span class="it">Chi siamo</span><span class="en">Who we are</span><span class="ko">소개</span></a><a href="#metodo"><span class="it">Metodo di progetto</span><span class="en">Design method</span><span class="ko">디자인·설계 방식</span></a></div></div>
+  <div class="ni"><a href="#cultura"><span class="it">Cultura</span><span class="en">Culture</span><span class="ko">문화</span></a><div class="dd"><a href="#italia"><span class="it">Tradizione italiana</span><span class="en">Italian tradition</span><span class="ko">이탈리아의 전통</span></a><a href="#corea"><span class="it">Tradizione coreana</span><span class="en">Korean tradition</span><span class="ko">한국의 전통</span></a><a href="#confronto"><span class="it">Italia e Corea in dialogo</span><span class="en">Italy and Korea in dialogue</span><span class="ko">이탈리아와 한국의 대화</span></a></div></div>
+  <div class="ni"><a href="#creazioni"><span class="it">Creazioni</span><span class="en">Creations</span><span class="ko">창작</span></a><div class="dd"><a href="#creazioni"><span class="it">Biblioteche private</span><span class="en">Private libraries</span><span class="ko">개인 서재</span></a><a href="#pareti"><span class="it">Pareti e librerie</span><span class="en">Walls and bookcases</span><span class="ko">벽면 디자인과 책장</span></a><a href="#collezione"><span class="it">Collezione</span><span class="en">Collection</span><span class="ko">컬렉션</span></a><a href="#studiolo"><span class="it">Studiolo</span><span class="en">Studiolo</span><span class="ko">스투디올로</span></a></div></div>
+  <div class="ni"><a href="#collaborazioni"><span class="it">Collaborazioni</span><span class="en">Collaborations</span><span class="ko">협업</span></a><div class="dd"><a href="#co-agenzie"><span class="it">Agenzie immobiliari</span><span class="en">Estate agencies</span><span class="ko">부동산 중개업체</span></a><a href="#co-prof"><span class="it">Architetti e designer</span><span class="en">Architects and designers</span><span class="ko">건축가·디자이너</span></a><a href="#co-botteghe"><span class="it">Botteghe artigiane</span><span class="en">Craft workshops</span><span class="ko">장인 공방</span></a></div></div>
+  <div class="ni"><a href="#contatto"><span class="it">Contatti</span><span class="en">Contact</span><span class="ko">문의</span></a><div class="dd"><a href="#riservatezza"><span class="it">Riservatezza</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></a><a href="#contatti"><span class="it">Appuntamento privato</span><span class="en">Private appointment</span><span class="ko">비공개 상담</span></a></div></div>
+  <button class="mb" type="button" aria-expanded="false" aria-controls="mo">Menu</button>
   <div class="lg" role="group" aria-label="Lingua / Language / 언어"><button id="l-it" aria-pressed="true">IT</button><button id="l-en" aria-pressed="false">EN</button><button id="l-ko" aria-pressed="false">KO</button></div>
  </nav>
 </header>
+<div class="mo" id="mo" role="dialog" aria-label="Menu"><button class="mb mx" type="button"><span class="it">Chiudi</span><span class="en">Close</span><span class="ko">닫기</span></button><ol><li><a href="#atelier"><i>I</i><span class="it">L’Atelier</span><span class="en">The Atelier</span><span class="ko">아틀리에</span></a><div class="ms"><a href="#mente"><span class="it">Filosofia</span><span class="en">Philosophy</span><span class="ko">브랜드 철학</span></a><a href="#chi-siamo"><span class="it">Chi siamo</span><span class="en">Who we are</span><span class="ko">소개</span></a><a href="#metodo"><span class="it">Metodo di progetto</span><span class="en">Design method</span><span class="ko">디자인·설계 방식</span></a></div></li><li><a href="#cultura"><i>II</i><span class="it">Cultura</span><span class="en">Culture</span><span class="ko">문화</span></a><div class="ms"><a href="#italia"><span class="it">Tradizione italiana</span><span class="en">Italian tradition</span><span class="ko">이탈리아의 전통</span></a><a href="#corea"><span class="it">Tradizione coreana</span><span class="en">Korean tradition</span><span class="ko">한국의 전통</span></a><a href="#confronto"><span class="it">Italia e Corea in dialogo</span><span class="en">Italy and Korea in dialogue</span><span class="ko">이탈리아와 한국의 대화</span></a></div></li><li><a href="#creazioni"><i>III</i><span class="it">Creazioni</span><span class="en">Creations</span><span class="ko">창작</span></a><div class="ms"><a href="#creazioni"><span class="it">Biblioteche private</span><span class="en">Private libraries</span><span class="ko">개인 서재</span></a><a href="#pareti"><span class="it">Pareti e librerie</span><span class="en">Walls and bookcases</span><span class="ko">벽면 디자인과 책장</span></a><a href="#collezione"><span class="it">Collezione</span><span class="en">Collection</span><span class="ko">컬렉션</span></a><a href="#studiolo"><span class="it">Studiolo</span><span class="en">Studiolo</span><span class="ko">스투디올로</span></a></div></li><li><a href="#collaborazioni"><i>IV</i><span class="it">Collaborazioni</span><span class="en">Collaborations</span><span class="ko">협업</span></a><div class="ms"><a href="#co-agenzie"><span class="it">Agenzie immobiliari</span><span class="en">Estate agencies</span><span class="ko">부동산 중개업체</span></a><a href="#co-prof"><span class="it">Architetti e designer</span><span class="en">Architects and designers</span><span class="ko">건축가·디자이너</span></a><a href="#co-botteghe"><span class="it">Botteghe artigiane</span><span class="en">Craft workshops</span><span class="ko">장인 공방</span></a></div></li><li><a href="#contatto"><i>V</i><span class="it">Contatti</span><span class="en">Contact</span><span class="ko">문의</span></a><div class="ms"><a href="#riservatezza"><span class="it">Riservatezza</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></a><a href="#contatti"><span class="it">Appuntamento privato</span><span class="en">Private appointment</span><span class="ko">비공개 상담</span></a></div></li></ol></div>
 
 <style>
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 42% 58% at 50% 34%,#2a2925 0%,#141412 45%,var(--bg) 78%)}
@@ -175,96 +211,40 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
 .quote{font:italic 300 clamp(24px,2.8vw,38px)/1.35 var(--serif);max-width:26em;margin:clamp(70px,8vw,110px) 0 0;color:#d9d4ca}
 @media(max-width:760px){.three{grid-template-columns:1fr}}
 </style>
+<section class="cat" id="atelier"><p class="n">I</p><h2><span class="it">L’Atelier</span><span class="en">The Atelier</span><span class="ko">아틀리에</span></h2><p class="d"><span class="it">La filosofia di ELMO e il nostro modo di progettare.</span><span class="en">ELMO’s philosophy and the way we design.</span><span class="ko">ELMO의 철학과 설계 방식.</span></p></section>
 <section class="man wrap" id="mente">
  <p class="lab"><span class="it">La mente di ELMO</span><span class="en">The mind of ELMO</span><span class="ko">ELMO의 마인드</span></p>
  <h2><span class="it">Come l’<em>elmo</em> protegge la testa, centro del pensiero e della coscienza, così una casa può proteggere la vita interiore di chi la abita.</span><span class="en">As the <em>helmet</em> protects the head, the seat of thought and consciousness, a home can protect the inner life of those who live in it.</span><span class="ko"><em>투구</em>가 사고와 의식의 중심인 머리를 지키듯, 집은 그 안에 사는 사람의 내면을 지킬 수 있습니다.</span></h2>
  <div class="three">
-  <div><h3>Protezione della mente</h3><p class="sb"><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></p><p><span class="it">Lo spazio come guscio dell’interiorità: chiude il rumore del mondo e lascia entrare solo la luce giusta.</span><span class="en">Space as a shell for the inner self: it shuts out the noise of the world and lets in only the right light.</span><span class="ko">공간은 내면을 감싸는 껍질입니다. 세상의 소음을 막고 꼭 필요한 빛만 들입니다.</span></p></div>
-  <div><h3>Pensiero indomito</h3><p class="sb"><span class="it">Pensiero indomito</span><span class="en">Unyielding thought</span><span class="ko">굴하지 않는 사유</span></p><p><span class="it">Una stanza che sostiene la riflessione e non la distrae. Forme che restano, non mode.</span><span class="en">A room that sustains reflection rather than distracting from it. Forms that last, not trends.</span><span class="ko">생각을 흩뜨리지 않고 붙들어 주는 방. 유행이 아니라 오래 남는 형태.</span></p></div>
-  <div><h3>Il potere dell’invisibile</h3><p class="sb"><span class="it">Il potere dell’invisibile</span><span class="en">The power of the invisible</span><span class="ko">불가시성의 힘</span></p><p><span class="it">Libertà dagli sguardi e dalle convenzioni. Nessun nome, nessun indirizzo, nessuna fotografia senza consenso.</span><span class="en">Freedom from other people’s eyes and conventions. No names, addresses or photographs without consent.</span><span class="ko">타인의 시선과 통념에서 벗어난 자유. 동의 없이 이름·주소·사진을 드러내지 않습니다.</span></p></div>
+  <div><h3><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></h3><p><span class="it">Lo spazio come guscio dell’interiorità: chiude il rumore del mondo e lascia entrare solo la luce giusta.</span><span class="en">Space as a shell for the inner self: it shuts out the noise of the world and lets in only the right light.</span><span class="ko">공간은 내면을 감싸는 껍질입니다. 세상의 소음을 막고 꼭 필요한 빛만 들입니다.</span></p></div>
+  <div><h3><span class="it">Pensiero indomito</span><span class="en">Unyielding thought</span><span class="ko">굴하지 않는 사유</span></h3><p><span class="it">Una stanza che sostiene la riflessione e non la distrae. Forme che restano, non mode.</span><span class="en">A room that sustains reflection rather than distracting from it. Forms that last, not trends.</span><span class="ko">생각을 흩뜨리지 않고 붙들어 주는 방. 유행이 아니라 오래 남는 형태.</span></p></div>
+  <div><h3><span class="it">Il potere dell’invisibile</span><span class="en">The power of the invisible</span><span class="ko">불가시성의 힘</span></h3><p><span class="it">Libertà dagli sguardi e dalle convenzioni. Nessun nome, nessun indirizzo, nessuna fotografia senza consenso.</span><span class="en">Freedom from other people’s eyes and conventions. No names, addresses or photographs without consent.</span><span class="ko">타인의 시선과 통념에서 벗어난 자유. 동의 없이 이름·주소·사진을 드러내지 않습니다.</span></p></div>
  </div>
  <p class="quote"><span class="it">Lo studiolo italiano e il sarangbang coreano erano entrambi stanze chiuse per pensare. Noi le facciamo incontrare.</span><span class="en">The Italian studiolo and the Korean sarangbang were both closed rooms for thinking. We bring them together.</span><span class="ko">이탈리아의 스투디올로와 한국의 사랑방은 모두 생각하기 위한 닫힌 방이었습니다. ELMO는 이 둘을 한 방에서 만나게 합니다.</span></p>
 </section>
-
-<style>
-.chi{padding-bottom:clamp(100px,12vw,150px)}
-.chi .g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(30px,6vw,100px);border-top:1px solid var(--line);padding-top:clamp(50px,6vw,80px)}
-.chi h2{font-size:clamp(34px,4vw,56px)}
-.chi .g>div>p.ld{font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif);color:#c9c4bb;margin:28px 0 0}
-.pf{border-top:1px solid var(--line);padding:22px 0}
-.pf h3{font-size:clamp(26px,2.4vw,34px)}
-.pf .rl{font:italic 300 20px var(--serif);color:var(--accent);margin:2px 0 10px}
-.pf p{margin:0;font-size:15.5px;color:#bdb8af}
-@media(max-width:860px){.chi .g{grid-template-columns:1fr}}
-</style>
 <section class="chi wrap" id="chi-siamo">
  <div class="g">
   <div><p class="lab"><span class="it">Chi siamo</span><span class="en">Who we are</span><span class="ko">소개</span></p>
    <h2><span class="it">Uno studio di Seoul, una bottega a Firenze.</span><span class="en">A studio in Seoul, a workshop in Florence.</span><span class="ko">서울의 스튜디오, 피렌체의 공방.</span></h2>
    <p class="ld"><span class="it">ELMO COMPANY progetta e realizza interni a Seoul dal 2011. Oggi porta in Italia la sua ricerca: biblioteche private e interni su misura per chi vuole proteggere il proprio tempo e i propri pensieri.</span><span class="en">ELMO COMPANY has designed and built interiors in Seoul since 2011. It now brings its work to Italy: private libraries and bespoke interiors for people who want to protect their time and their thoughts.</span><span class="ko">엘모컴퍼니는 2011년부터 서울에서 인테리어를 설계하고 시공해 왔습니다. 이제 그 작업을 이탈리아로 가져갑니다. 자신의 시간과 생각을 지키고 싶은 사람을 위한 개인 도서관과 맞춤 인테리어입니다.</span></p></div>
   <div>
-   <div class="pf"><h3>Seungwan Cho</h3><p class="rl"><span class="it">Fondatore e direttore creativo</span><span class="en">Founder and creative director</span><span class="ko">대표 · 크리에이티브 디렉터</span></p><p><span class="it">Oltre vent’anni di progetto e cantiere, dal 2005. Dottorando in sistemi di facciata all’Università Kookmin di Seoul e docente all’Università Hoseo.</span><span class="en">Over twenty years of design and building since 2005. Doctoral candidate in façade systems at Kookmin University, Seoul; lecturer at Hoseo University.</span><span class="ko">2005년부터 21년간 설계와 현장. 국민대학교 박사과정(외피 시스템), 호서대학교 출강.</span></p></div>
+   <div class="pf"><h3>Elmo (Seungwan Cho)</h3><p class="rl"><span class="it">Fondatore e direttore creativo</span><span class="en">Founder and creative director</span><span class="ko">대표 · 크리에이티브 디렉터</span></p><p><span class="it">Progetto e cantiere dal 2005. Dottorando in sistemi di facciata all’Università Kookmin di Seoul e docente all’Università Hoseo.</span><span class="en">Design and building since 2005. Doctoral candidate in façade systems at Kookmin University, Seoul; lecturer at Hoseo University.</span><span class="ko">2005년부터 설계와 현장. 국민대학교 박사과정(외피 시스템), 호서대학교 출강.</span></p></div>
    <div class="pf"><h3>Firenze</h3><p class="rl"><span class="it">Partner sul posto</span><span class="en">Partner on the ground</span><span class="ko">피렌체 파트너</span></p><p><span class="it">Segue clienti, agenzie immobiliari e botteghe artigiane.</span><span class="en">Looks after clients, estate agencies and craft workshops.</span><span class="ko">현지 고객, 부동산 중개사, 장인 공방을 맡습니다.</span></p></div>
   </div>
  </div>
 </section>
-
-<style>
-.kr{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);padding:clamp(100px,12vw,160px) 0}
-.kr .lab{color:var(--mute)}
-.kr h2{font-size:clamp(40px,6vw,88px)}
-.kr .in{font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif);color:#c9c4bb;max-width:40em;margin:26px 0 0}
-.kr h3.sh{font-size:clamp(28px,3vw,42px);font-style:italic;margin:clamp(70px,8vw,110px) 0 8px}
-.kr .shs{font-size:15px;color:var(--mute);margin:0 0 30px;max-width:44em}
-.sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
-.sw .chip{aspect-ratio:1/1.15;border:1px solid rgba(0,0,0,.12)}
-.sw:not(.big) .chip{aspect-ratio:2/1}
-.sw .sn{margin:12px 0 2px;font:400 22px var(--serif)} .sw .sn b{font-family:"Noto Serif KR",serif;font-weight:400}
-.sw .hj{color:#8c8880}
-.sw .sd{margin:0;font-size:13.5px;color:#6e6b65;line-height:1.45}
-.sos{display:flex;gap:12px;align-items:center;margin-top:26px;font-size:15px;color:#3a3834;flex-wrap:wrap}
-.sos i{display:inline-block;width:46px;height:28px;border:1px solid rgba(0,0,0,.12)}
-.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
-.pt{margin:0} .pt svg{width:100%;height:auto;display:block;color:#1a1a19}
-.pat *{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
-.pt figcaption{padding-top:12px;font-size:14px;color:#5c5a55;line-height:1.5}
-.pt figcaption b{display:block;font:400 20px "Noto Serif KR",var(--serif);color:#1a1a19;margin-bottom:4px}
-.fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,80px)}
-.fl li{padding:16px 0;border-bottom:1px solid var(--line)}
-.fl li b{font:400 22px "Noto Serif KR",var(--serif)}
-.fl .fd{display:block;font-size:15px;color:#bdb8af;margin-top:4px}
-.cr2{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(24px,5vw,80px);font-size:14.5px;color:#a9a49b}
-.cr2 li{padding-left:18px;position:relative} .cr2 li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:#8c8880}
-.src{font-size:13px;color:#77736c;margin:40px 0 0}
-.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(18px,2.4vw,32px);margin-top:30px}
-.ph{margin:0} .phi{aspect-ratio:4/3;overflow:hidden;background:#1a1a18}
-.phi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
-.ph:hover .phi img{transform:scale(1.03)}
-.ph .pn{margin:16px 0 4px;font:400 22px "Noto Serif KR",serif;color:var(--ink)} .ph .pn b{font-weight:400}
-.ph .pi{font:italic 300 18px var(--serif);color:var(--mute);margin-left:6px}
-.ph .pd{margin:0 0 8px;font-size:15px;line-height:1.55;color:#bdb8af}
-.ph .pe{margin:0 0 8px;font-size:14px;color:var(--accent)}
-.ph .phc{margin:0;font-size:12px;color:#77736c;letter-spacing:.02em}
-@media(max-width:900px){.phs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.phs{grid-template-columns:1fr}}
-
-@media(max-width:860px){.sws{grid-template-columns:repeat(3,minmax(0,1fr))} .pts{grid-template-columns:repeat(2,minmax(0,1fr))} .fl,.cr2{grid-template-columns:1fr}}
-</style>
-<style>
-.kr.ita{background:var(--bg)}
-.pt .kc{display:block;margin-top:6px;font-size:13px;color:#7a5c32}
-.cmp{padding:clamp(100px,12vw,160px) 0;background:var(--bg);border-top:1px solid var(--line)}
-.cmp h2{font-size:clamp(38px,5vw,72px);max-width:16em}
-.cmp .in{font:300 clamp(19px,1.6vw,23px)/1.5 var(--serif);color:#c9c4bb;max-width:40em;margin:22px 0 0}
-.ctab{margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
-.cmh,.cmr{display:grid;grid-template-columns:1.1fr 2fr 2fr 2fr;gap:clamp(14px,2.4vw,36px);padding:18px 0;border-bottom:1px solid var(--line)}
-.cmh p{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.cmr p{margin:0;font-size:15px;line-height:1.5;color:#cfcac1}
-.cmr .cmt{font:italic 300 21px var(--serif);color:var(--ink)}
-.cmr .cme{color:var(--accent)}
-.cmr i{display:none;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-@media(max-width:860px){.cmh{display:none} .cmr{grid-template-columns:1fr;gap:8px} .cmr i{display:block}}
-</style>
+<section class="met wrap" id="metodo">
+ <p class="lab"><span class="it">Metodo</span><span class="en">Method</span><span class="ko">진행 방법</span></p>
+ <h2><span class="it">Cinque passi, un solo interlocutore.</span><span class="en">Five steps, one point of contact.</span><span class="ko">다섯 단계, 한 명의 담당자.</span></h2>
+ <div class="steps">
+  <div><h3><span class="it">Ascolto</span><span class="en">Listening</span><span class="ko">경청</span></h3><p><span class="it">Come leggete, che cosa conservate, chi può entrare.</span><span class="en">How you read, what you keep, who may enter.</span><span class="ko">어떻게 읽고, 무엇을 간직하고, 누가 들어올 수 있는지.</span></p></div>
+  <div><h3><span class="it">Concetto</span><span class="en">Concept</span><span class="ko">개념</span></h3><p><span class="it">La stanza scritta prima di essere disegnata, tra studiolo e sarangbang.</span><span class="en">The room written before it is drawn, between studiolo and sarangbang.</span><span class="ko">그리기 전에 먼저 글로 쓰는 방. 스투디올로와 사랑방 사이.</span></p></div>
+  <div><h3><span class="it">Materia</span><span class="en">Material</span><span class="ko">재료</span></h3><p><span class="it">Campioni di legno, pietra, metallo e pelle in mano.</span><span class="en">Samples of wood, stone, metal and leather in your hands.</span><span class="ko">나무·돌·금속·가죽 견본을 직접 손에.</span></p></div>
+  <div><h3><span class="it">Bottega</span><span class="en">Workshop</span><span class="ko">공방</span></h3><p><span class="it">Prototipo e realizzazione con artigiani di Firenze e della Corea.</span><span class="en">Prototype and making with craftsmen in Florence and Korea.</span><span class="ko">피렌체와 한국 장인의 시제작과 제작.</span></p></div>
+  <div><h3><span class="it">Archivio</span><span class="en">Archive</span><span class="ko">기록</span></h3><p><span class="it">Disegni e materiali consegnati a voi soli. Nessuna pubblicazione senza consenso.</span><span class="en">Drawings and materials delivered to you alone. Nothing published without consent.</span><span class="ko">도면과 자료는 오직 고객에게. 동의 없이 공개하지 않습니다.</span></p></div>
+ </div>
+</section>
+<section class="cat" id="cultura"><p class="n">II</p><h2><span class="it">Cultura</span><span class="en">Culture</span><span class="ko">문화</span></h2><p class="d"><span class="it">Due tradizioni, Firenze e Joseon, e il dialogo tra loro.</span><span class="en">Two traditions, Florence and Joseon, and the dialogue between them.</span><span class="ko">피렌체와 조선, 두 전통과 그 사이의 대화.</span></p></section>
 <section class="kr ita" id="italia">
  <div class="wrap">
   <p class="lab"><span class="it">Italia · oggetti, mobili, mestieri</span><span class="en">Italy · objects, furniture, crafts</span><span class="ko">이탈리아 · 물건, 가구, 공예</span></p>
@@ -282,7 +262,6 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
   <p class="src"><span class="it">Fonti: brief di ricerca ELMO 2026; The Metropolitan Museum of Art; National Gallery, Londra; Wikimedia Commons.</span><span class="en">Sources: ELMO research brief 2026; The Metropolitan Museum of Art; National Gallery, London; Wikimedia Commons.</span><span class="ko">출처: ELMO 연구 브리프 2026, 메트로폴리탄 미술관, 런던 내셔널 갤러리, 위키미디어 공용.</span></p>
  </div>
 </section>
-
 <section class="kr" id="corea">
  <div class="wrap">
   <p class="lab"><span class="it">Corea · oggetti, mobili, mestieri</span><span class="en">Korea · objects, furniture, crafts</span><span class="ko">한국 · 물건, 가구, 공예</span></p>
@@ -300,7 +279,6 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
   <p class="src"><span class="it">Fonti: brief di ricerca ELMO 2026 (Encyclopedia of Korean Culture, Korea Heritage Service); LACMA; The Cleveland Museum of Art; British Museum.</span><span class="en">Sources: ELMO research brief 2026 (Encyclopedia of Korean Culture, Korea Heritage Service); LACMA; The Cleveland Museum of Art; British Museum.</span><span class="ko">출처: ELMO 연구 브리프 2026(한국민족문화대백과, 국가유산청), LACMA, 클리블랜드 미술관, 대영박물관.</span></p>
  </div>
 </section>
-
 <section class="cmp" id="confronto">
  <div class="wrap">
   <p class="lab"><span class="it">Italia × Corea · confronto</span><span class="en">Italy × Korea · comparison</span><span class="ko">이탈리아 × 한국 · 비교</span></p>
@@ -312,62 +290,13 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
   </div>
  </div>
 </section>
-
-<style>
-.wa{padding-top:clamp(100px,12vw,160px);padding-bottom:clamp(60px,8vw,100px)}
-.wa h2{font-size:clamp(40px,6vw,88px)}
-.wa .in{font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif);color:#c9c4bb;max-width:40em;margin:26px 0 0}
-.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(20px,3vw,44px);margin-top:clamp(50px,6vw,80px)}
-.ws{background:radial-gradient(ellipse at 50% 40%,#1b1b18,#0f0f0e 70%);border:1px solid var(--line);padding:0;color:#ddd8ce;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
-.ws svg{width:100%;height:100%}
-.wc .no{font-size:13px;color:var(--mute);margin:18px 0 4px}
-.wc h3{font-size:clamp(28px,2.6vw,36px)}
-.wc .wk{font:400 17px "Noto Serif KR",serif;color:var(--accent);margin:2px 0 8px}
-.wc .src2{font-size:13px;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
-.wc .de{margin:0 0 12px;font-size:15.5px;color:#cfcac1}
-.wc .mt{margin:0 0 6px;font-size:14px;color:#a8a49c}
-.wc .hw{margin:0;font:italic 300 18px var(--serif);color:var(--ink)}
-@media(max-width:900px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.wg{grid-template-columns:1fr}}
-</style>
+<section class="cat" id="creazioni"><p class="n">III</p><h2><span class="it">Creazioni</span><span class="en">Creations</span><span class="ko">창작</span></h2><p class="d"><span class="it">Biblioteche private: la parete, i mobili, la stanza intera.</span><span class="en">Private libraries: the wall, the furniture, the whole room.</span><span class="ko">개인 서재 — 벽면, 가구, 그리고 방 전체.</span></p></section>
 <section class="wa wrap" id="pareti">
  <p class="lab"><span class="it">Una parete · Italia × Corea</span><span class="en">One wall · Italy × Korea</span><span class="ko">벽 한 면 · 이탈리아 × 한국</span></p>
  <h2><span class="it">Basta una parete.</span><span class="en">One wall is enough.</span><span class="ko">벽 한 면이면 충분합니다.</span></h2>
  <p class="in"><span class="it">Prima degli oggetti, una parete. Sei modi semplici di costruirne una, ognuno nato dall’incontro di una tecnica italiana e di una forma coreana.</span><span class="en">Before the objects, one wall. Six simple ways to build it, each born where an Italian technique meets a Korean form.</span><span class="ko">소품보다 먼저, 벽 한 면. 이탈리아의 기법과 한국의 형태가 만나는 여섯 가지 단순한 방법.</span></p>
  <div class="wg"><article class="wc"><div class="ws"><img src="img/f_chaekgado_a.webp" alt="Parete Chaekgado" loading="lazy"></div><p class="no">01</p><h3>Parete Chaekgado</h3><p class="wk">책가도 벽</p><p class="src2">Intarsia dello studiolo × 책가도(冊架圖)</p><p class="de"><span class="it">Una parete di nicchie dove scaffali veri si alternano a scaffali disegnati in intarsio di legno. Il quadro coreano dei libri e lo studiolo italiano dipingono la stessa idea: la biblioteca come ritratto di chi la abita.</span><span class="en">A wall of niches where real shelves alternate with shelves drawn in wood marquetry. The Korean painting of books and the Italian studiolo picture the same idea: the library as a portrait of its owner.</span><span class="ko">진짜 선반과 나무 상감으로 그린 선반이 번갈아 놓인 벽. 책가도와 스투디올로는 같은 생각, 곧 서재가 주인의 초상이라는 생각을 그린다.</span></p><p class="mt"><span class="it">Noce, acero ed ebano in intarsio · linee di madreperla (najeon)</span><span class="en">Noce, acero ed ebano in intarsio · linee di madreperla (najeon)</span><span class="ko">호두나무·단풍나무·흑단 상감 · 나전 선</span></p><p class="hw"><span class="it">Una sola parete, 4 × 4 nicchie, metà vere e metà intarsiate.</span><span class="en">Una sola parete, 4 × 4 nicchie, metà vere e metà intarsiate.</span><span class="ko">벽 한 면, 4×4 칸 중 절반은 실제 선반, 절반은 상감 그림.</span></p></article><article class="wc"><div class="ws"><img src="img/f_marmorino_a.webp" alt="Parete Hanji" loading="lazy"></div><p class="no">02</p><h3>Parete Hanji</h3><p class="wk">한지 창 벽</p><p class="src2">Marmorino veneziano × 한지 창호(窓戶紙)</p><p class="de"><span class="it">Un muro in marmorino, calce e polvere di marmo levigate fino a sembrare pietra. Al centro una finestra che non dà fuori: carta hanji su listelli di legno, illuminata da dietro.</span><span class="en">A wall of marmorino, lime and marble dust polished until it reads as stone. In the middle a window that opens onto nothing: hanji paper on wooden laths, lit from behind.</span><span class="ko">석회와 대리석 가루를 갈아 돌처럼 마감한 마모리노 벽. 가운데에 밖으로 열리지 않는 창 — 나무 살에 한지를 바르고 뒤에서 빛을 넣는다.</span></p><p class="mt"><span class="it">Marmorino a calce · telaio in noce · carta hanji · LED 2700–3000 K</span><span class="en">Marmorino a calce · telaio in noce · carta hanji · LED 2700–3000 K</span><span class="ko">마모리노 석회 미장 · 호두나무 살 · 한지 · LED 2700–3000K</span></p><p class="hw"><span class="it">Un pannello luminoso 900 × 1850 mm incassato nel muro.</span><span class="en">Un pannello luminoso 900 × 1850 mm incassato nel muro.</span><span class="ko">벽에 900×1850mm 빛 패널 하나를 매입.</span></p></article><article class="wc"><div class="ws"><img src="img/f_meoreum_a.webp" alt="Parete Meoreum" loading="lazy"></div><p class="no">03</p><h3>Parete Meoreum</h3><p class="wk">머름 벽</p><p class="src2">Boiserie × 머름(머름동자·머름착고)</p><p class="de"><span class="it">Lo zoccolo coreano sotto la finestra, con i suoi montanti e pannelli, diventa una boiserie bassa in noce. Un pannello si apre: dentro, un cassetto per le carte.</span><span class="en">The Korean panel beneath the window, with its posts and inset boards, becomes a low walnut boiserie. One panel opens: inside, a drawer for papers.</span><span class="ko">창 아래 머름(머름동자와 착고판)을 호두나무 낮은 판벽으로. 판 하나를 열면 문서 서랍이 나온다.</span></p><p class="mt"><span class="it">Noce · filo d’ottone · intonaco a calce sopra</span><span class="en">Noce · filo d’ottone · intonaco a calce sopra</span><span class="ko">호두나무 · 황동 선 · 위쪽은 석회 미장</span></p><p class="hw"><span class="it">Zoccolo alto 720 mm lungo tutta la parete, con una finestra a listelli sopra.</span><span class="en">Zoccolo alto 720 mm lungo tutta la parete, con una finestra a listelli sopra.</span><span class="ko">벽 전체에 높이 720mm 머름, 위로 살창 하나.</span></p></article><article class="wc"><div class="ws"><img src="img/f_kkotdam_a.webp" alt="Parete Kkotdam" loading="lazy"></div><p class="no">04</p><h3>Parete Kkotdam</h3><p class="wk">꽃담 벽</p><p class="src2">Cotto e terracotta a rilievo × 꽃담·화초담(경복궁 자경전)</p><p class="de"><span class="it">Il muro fiorito dei palazzi coreani: medaglioni di buon augurio su un fondo a guscio di tartaruga, incorniciati. Qui in cotto toscano a rilievo, in una sola fascia all’altezza dello sguardo.</span><span class="en">The flowered wall of Korean palaces: auspicious medallions on a tortoise-shell ground, framed. Here in Tuscan terracotta relief, as a single band at eye level.</span><span class="ko">궁궐 꽃담처럼 거북 등 문양 바탕 위에 길상 메달을 두고 테를 두른다. 토스카나 테라코타 부조로, 눈높이에 띠 하나만.</span></p><p class="mt"><span class="it">Cotto dell’Impruneta a rilievo · cornice in pietra · intonaco color carta</span><span class="en">Cotto dell’Impruneta a rilievo · cornice in pietra · intonaco color carta</span><span class="ko">임프루네타 테라코타 부조 · 돌 테두리 · 소색 회벽</span></p><p class="hw"><span class="it">Una fascia 2400 × 700 mm con tre medaglioni.</span><span class="en">Una fascia 2400 × 700 mm con tre medaglioni.</span><span class="ko">2400×700mm 띠 한 줄, 메달 셋.</span></p></article><article class="wc"><div class="ws"><img src="img/f_serena_a.webp" alt="Parete Serena" loading="lazy"></div><p class="no">05</p><h3>Parete Serena</h3><p class="wk">세레나 벽</p><p class="src2">Pietra serena di Brunelleschi × 한옥의 기둥과 인방</p><p class="de"><span class="it">Le cornici grigie di Brunelleschi e la griglia di pilastri e travi della casa coreana disegnano la stessa cosa: un ordine leggibile. Pietra serena su un intonaco color inchiostro, con una sola nicchia ad arco.</span><span class="en">Brunelleschi’s grey frames and the post-and-beam grid of the Korean house draw the same thing: a legible order. Pietra serena on ink-coloured plaster, with a single arched niche.</span><span class="ko">브루넬레스키의 회색 돌 테두리와 한옥의 기둥·인방 격자는 같은 것을 그린다 — 읽히는 질서. 먹색 회벽 위에 피에트라 세레나, 아치 벽감 하나.</span></p><p class="mt"><span class="it">Pietra serena · intonaco a calce tinto inchiostro (meok) · ottone</span><span class="en">Pietra serena · intonaco a calce tinto inchiostro (meok) · ottone</span><span class="ko">피에트라 세레나 · 먹색 석회 미장 · 황동</span></p><p class="hw"><span class="it">Due lesene, una cornice e una trave in pietra; una nicchia.</span><span class="en">Due lesene, una cornice e una trave in pietra; una nicchia.</span><span class="ko">돌 기둥 둘, 상부 코니스와 인방, 벽감 하나.</span></p></article><article class="wc"><div class="ws"><img src="img/f_byeongpung_a.webp" alt="Parete Byeongpung" loading="lazy"></div><p class="no">06</p><h3>Parete Byeongpung</h3><p class="wk">병풍 벽</p><p class="src2">Scagliola e commesso × 병풍(屛風)</p><p class="de"><span class="it">Un paravento coreano a otto ante, grande quanto la parete, con pannelli in scagliola e una sola linea di colore obang. Si piega e scopre una porta o un armadio.</span><span class="en">An eight-panel Korean folding screen as large as the wall, with scagliola panels and a single line of obang colour. It folds away to reveal a door or a cupboard.</span><span class="ko">벽만 한 여덟 폭 병풍. 스카일리올라 판에 오방색 선 하나. 접으면 문이나 수납장이 나온다.</span></p><p class="mt"><span class="it">Telaio in noce · pannelli in scagliola · cerniere in ottone (jangseok)</span><span class="en">Telaio in noce · pannelli in scagliola · cerniere in ottone (jangseok)</span><span class="ko">호두나무 틀 · 스카일리올라 판 · 황동 장석 경첩</span></p><p class="hw"><span class="it">Otto ante 300 × 2300 mm davanti alla parete.</span><span class="en">Otto ante 300 × 2300 mm davanti alla parete.</span><span class="ko">벽 앞에 300×2300mm 여덟 폭.</span></p></article></div>
 </section>
-
-<style>
-.col{padding-top:clamp(100px,13vw,170px);padding-bottom:40px}
-.col h2{font-size:clamp(44px,7vw,104px)}
-.col .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
-.col .intro .ip{margin:0;color:#c9c4bb;font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif)}
-.pc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(60px,8vw,110px) 0;border-bottom:1px solid var(--line)}
-.pc.rev .stage{order:2}
-.stage{position:relative;display:grid;background:radial-gradient(ellipse at 50% 40%,#1b1b18,#0f0f0e 70%);border:1px solid var(--line);aspect-ratio:1/1;padding:12px 12px 46px;color:#ddd8ce;cursor:pointer}
-
-.stage img,.ws img{width:100%;height:100%;object-fit:contain;display:block}
-.stage>.va,.stage>.vb{grid-area:1/1;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,filter .8s ease;min-height:0}
-.stage svg{max-height:100%;max-width:100%;width:auto;height:100%}
-.stage>.vb{opacity:0;filter:blur(6px)}
-.stage[data-v=b]>.va{opacity:0;filter:blur(6px)} .stage[data-v=b]>.vb{opacity:1;filter:none}
-.cap{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--mute)}
-.stage .cb{display:none} .stage[data-v=b] .cb{display:inline;color:var(--accent)} .stage[data-v=b] .ca{display:none}
-.txt .no{font-size:13px;color:var(--mute);margin:0 0 10px}
-.txt h3{font-size:clamp(46px,5vw,72px)}
-.txt .ty{font:italic 400 clamp(20px,1.8vw,24px) var(--serif);color:var(--accent);margin:6px 0 22px}
-.txt .de{margin:0 0 24px}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 28px;font-size:14.5px}
-dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
-.rv{font:400 14px var(--sans);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .3s,color .3s}
-.rv:hover,.rv[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.bts{display:flex;flex-wrap:wrap;gap:10px}
-.m3d{font:400 14px var(--sans);letter-spacing:.04em;color:var(--accent);background:none;border:1px solid var(--accent);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .3s,color .3s}
-.m3d:hover{background:var(--accent);color:var(--bg)}
-.no-webgl .m3d{display:none}
-.note{font-size:13px;color:var(--mute);margin:28px 0 0}
-@media(max-width:860px){.pc,.col .intro{grid-template-columns:1fr} .pc.rev .stage{order:0}}
-</style>
 <section class="col wrap" id="collezione">
  <div class="intro">
   <div><p class="lab"><span class="it">Collezione 2027 · mobili e luce</span><span class="en">Collection 2027 · furniture and light</span><span class="ko">2027 컬렉션 · 가구와 조명</span></p>
@@ -521,6 +450,217 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
 </article>
  <p class="note"><span class="it">Disegni di concetto, misure indicative. Ogni pezzo si realizza su misura con artigiani fiorentini.</span><span class="en">Concept drawings, indicative sizes. Every piece is made to measure with Florentine craftsmen.</span><span class="ko">개념 도면이며 치수는 참고용입니다. 모든 가구는 피렌체 장인과 맞춤 제작합니다.</span></p>
 </section>
+<section class="s3" id="studiolo" aria-label="Studiolo: dal disegno alla stanza costruita">
+ <div class="s3-stick">
+  <canvas aria-hidden="true"></canvas>
+  <div class="s3-fb"><svg viewBox="-330 -330 660 760" role="img" aria-label="Studiolo, pianta 1:50" class="s3-svg" fill="none" stroke="#e9e5dd" stroke-width="1.2"><path d="M-225,-275 H225 V275 H145 V250 H200 V-250 H-200 V-100 H-225 Z" /><path d="M-225,-55 V275 H55 V250 H-200 V-55 Z" /><path d="M-225,-100 H-200 M-225,-55 H-200" stroke="#c9a86e"/><rect x="-180" y="-250" width="360" height="36"/><line x1="-108" y1="-250" x2="-108" y2="-214"/><line x1="-36" y1="-250" x2="-36" y2="-214"/><line x1="36" y1="-250" x2="36" y2="-214"/><line x1="108" y1="-250" x2="108" y2="-214"/><rect x="-36" y="-249" width="72" height="4" stroke="#c9a86e"/><rect x="166" y="-210" width="34" height="420"/><line x1="166" y1="-140" x2="200" y2="-140"/><line x1="166" y1="-70" x2="200" y2="-70"/><line x1="166" y1="0" x2="200" y2="0"/><line x1="166" y1="70" x2="200" y2="70"/><line x1="166" y1="140" x2="200" y2="140"/><rect x="-200" y="-250" width="5" height="500" stroke-width=".8"/><rect x="-80" y="-72" width="160" height="75"/><rect x="-65" y="-60" width="130" height="50" stroke-width=".7"/><line x1="-65" y1="-12" x2="65" y2="-12" stroke="#c9a86e"/><rect x="-24" y="12" width="48" height="46" stroke-width=".8"/><path d="M-30,-100 A38,38 0 1 1 30,-100" stroke-width="1.1"/><circle cx="0" cy="-120" r="28" stroke-width=".6"/><g stroke="#c9a86e"><circle cx="-20" cy="-38" r="10"/><path d="M-27,-45 L-13,-31 M-27,-31 L-13,-45"/><circle cx="-20" cy="-38" r="32" stroke-dasharray="4 4" stroke-width=".7"/></g><g stroke="#c9a86e"><line x1="-212" y1="-175" x2="-212" y2="25"/><line x1="-225" y1="-175.0" x2="-200" y2="-175.0" stroke-width=".6"/><line x1="-225" y1="-158.3" x2="-200" y2="-158.3" stroke-width=".6"/><line x1="-225" y1="-141.7" x2="-200" y2="-141.7" stroke-width=".6"/><line x1="-225" y1="-125.0" x2="-200" y2="-125.0" stroke-width=".6"/><line x1="-225" y1="-108.3" x2="-200" y2="-108.3" stroke-width=".6"/><line x1="-225" y1="-91.7" x2="-200" y2="-91.7" stroke-width=".6"/><line x1="-225" y1="-75.0" x2="-200" y2="-75.0" stroke-width=".6"/><line x1="-225" y1="-58.3" x2="-200" y2="-58.3" stroke-width=".6"/><line x1="-225" y1="-41.7" x2="-200" y2="-41.7" stroke-width=".6"/><line x1="-225" y1="-25.0" x2="-200" y2="-25.0" stroke-width=".6"/><line x1="-225" y1="-8.3" x2="-200" y2="-8.3" stroke-width=".6"/><line x1="-225" y1="8.3" x2="-200" y2="8.3" stroke-width=".6"/><line x1="-225" y1="25.0" x2="-200" y2="25.0" stroke-width=".6"/></g><g stroke="#c9a86e" stroke-dasharray="6 4" stroke-width=".8"><line x1="-175" y1="-208" x2="175" y2="-208"/><line x1="158" y1="-205" x2="158" y2="205"/></g><g stroke="#c9a86e" stroke-dasharray="5 5" stroke-width=".7"><circle cx="33" cy="244" r="5"/><path d="M33,244 Q-120,160 -195,-5"/><path d="M33,244 Q20,90 -20,-28"/><path d="M33,244 Q120,140 158,120"/><path d="M33,240 Q-60,-100 -120,-208"/></g><path d="M55,250 A90,90 0 0 1 145,160" stroke="#c9a86e" stroke-dasharray="6 4"/><line x1="55" y1="250" x2="55" y2="160" stroke="#c9a86e"/><rect x="-196" y="-246" width="392" height="492" stroke="#c9a86e" stroke-dasharray="8 6" stroke-width=".8"/><line x1="-196" y1="0" x2="196" y2="0" stroke="#c9a86e" stroke-dasharray="8 6" stroke-width=".8"/><g stroke="#97928a" stroke-width=".8"><line x1="-225" y1="305" x2="225" y2="305"/><line x1="-225" y1="285" x2="-225" y2="312"/><line x1="225" y1="285" x2="225" y2="312"/><line x1="255" y1="-275" x2="255" y2="275"/><line x1="235" y1="-275" x2="262" y2="-275"/><line x1="235" y1="275" x2="262" y2="275"/></g><g fill="#e9e5dd" stroke="none" font-family="Jost, Arial, sans-serif" font-size="13" letter-spacing="1"><text x="0" y="325" text-anchor="middle">4 000</text><text x="275" y="0" text-anchor="middle" transform="rotate(90 275 0)">5 000</text><text x="-225" y="360" fill="#97928a">SCALA 1:50 · STUDIOLO</text></g><g fill="#c9a86e" stroke="none" font-family="Cormorant Garamond, Georgia, serif" font-size="22"><text x="0" y="-180" text-anchor="middle">A</text><text x="140" y="40">A</text><text x="-100" y="-30">B</text><text x="-180" y="90">C</text><text x="0" y="130" text-anchor="middle">D</text><text x="-60" y="-115">E</text></g><g fill="#c9a86e" stroke="none" font-family="Jost, Arial, sans-serif" font-size="11" letter-spacing="1"><text x="-190" y="-185" transform="rotate(-90 -190 -185)">L1 · 2700K</text><text x="90" y="-195">L2</text><text x="135" y="-120">L2</text><text x="10" y="-30">L3 · LUNA</text><text x="12" y="230">S</text></g></svg></div>
+  <div class="s3-ui">
+   <p class="lab"><span class="it">ELMO · Lo studiolo, dalla linea alla stanza</span><span class="en">ELMO · The studiolo, from line to room</span><span class="ko">ELMO · 스투디올로, 선에서 방으로</span></p>
+   <div class="s3-tk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <div class="s3-sts"><div class="s3-st on">
+  <p class="s3-n"><b>01</b> · <span class="it">Disegno</span><span class="en">Blueprint</span><span class="ko">평면의 선</span></p>
+  <h3><span class="it">Prima, la linea.</span><span class="en">First, the line.</span><span class="ko">먼저, 선.</span></h3>
+  <p class="s3-p"><span class="it">Pianta 1:50 di uno studiolo di 4 × 5 m: pareti e librerie, lo scrittoio Seoan, la poltrona Elmo, e già i punti luce con i loro circuiti.</span><span class="en">A 1:50 plan of a 4 × 5 m studiolo: walls and bookcases, the Seoan desk, the Elmo chair, and already the light points with their circuits.</span><span class="ko">4×5m 스투디올로의 1:50 평면. 벽과 책장, 서안(Seoan), 투구 의자(Elmo), 그리고 조명 위치와 배선까지 함께 그립니다.</span></p>
+</div><div class="s3-st">
+  <p class="s3-n"><b>02</b> · <span class="it">Struttura</span><span class="en">Wireframe</span><span class="ko">3D 라인 모형</span></p>
+  <h3><span class="it">Mobili e luce si alzano insieme.</span><span class="en">Furniture and light rise together.</span><span class="ko">가구와 조명이 함께 솟는다.</span></h3>
+  <p class="s3-p"><span class="it">Pareti, boiserie e volta si sollevano con le librerie, lo scrittoio e la poltrona — e con la luce: lo schermo di hanji, le linee sotto i ripiani, la lampada Luna.</span><span class="en">Walls, panelling and vault lift with the bookcases, desk and chair — and with the light: the hanji screen, the lines under the shelves, the Luna lamp.</span><span class="ko">벽·보아즈리·볼트와 함께 책장, 서안, 투구 의자, 그리고 조명 — 한지 창호, 선반 아래 간접선, 독서등 Luna — 이 모두 선으로 일어섭니다.</span></p>
+</div><div class="s3-st">
+  <p class="s3-n"><b>03</b> · <span class="it">Materia</span><span class="en">Material</span><span class="ko">재료가 선을 채운다</span></p>
+  <h3><span class="it">La materia riempie il disegno.</span><span class="en">Material fills the drawing.</span><span class="ko">재료가 선을 채운다.</span></h3>
+  <p class="s3-p"><span class="it">Noce, marmo bianco con un filo verde, una nicchia in foglia d’oro, carta hanji e bronzo: mobili e lampade prendono corpo.</span><span class="en">Walnut, white marble with a green line, a gold-leaf niche, hanji paper and bronze: furniture and lamps take on their body.</span><span class="ko">호두나무, 녹색 선의 흰 대리석, 금박 벽감, 한지와 청동. 가구와 조명의 실루엣이 구체화됩니다.</span></p>
+</div><div class="s3-st">
+  <p class="s3-n"><b>04</b> · <span class="it">Protezione</span><span class="en">Built</span><span class="ko">가구와 조명이 켜진 닫힌 방</span></p>
+  <h3><span class="it">La stanza chiusa si accende.</span><span class="en">The closed room lights up.</span><span class="ko">닫힌 방에 불이 켜진다.</span></h3>
+  <p class="s3-p"><span class="it">Al buio, tre luci a 2700 K si accendono una dopo l’altra: mobili e luce lavorano come un solo corpo.</span><span class="en">In the dark, three 2700 K lights come on one after another: furniture and light work as one body.</span><span class="ko">어둠 속에서 2700K 조명 세 개가 차례로 켜집니다. 가구와 조명이 한 몸처럼 작동하는 개인 도서관.</span></p><ol class="s3-lt"><li><i></i><span class="it">Schermo di hanji, retroilluminato 2700 K</span><span class="en">Hanji window screen, backlit 2700 K</span><span class="ko">한지 창호 백라이트 2700K</span></li><li><i></i><span class="it">Linee indirette sotto i ripiani</span><span class="en">Indirect lines under the shelves</span><span class="ko">책장 선반 간접조명</span></li><li><i></i><span class="it">Luna, lampada da lettura sullo scrittoio</span><span class="en">Luna, reading lamp on the desk</span><span class="ko">서안 위 독서등 Luna</span></li></ol>
+</div></div>
+  </div>
+  <p class="s3-sc"><span class="s3-hint"><span class="it">Scorri</span><span class="en">Scroll</span><span class="ko">스크롤</span> ↓</span>Scala 1:50 · 4 000 × 5 000 × 3 700 mm</p>
+ </div>
+</section>
+<section class="cat" id="collaborazioni"><p class="n">IV</p><h2><span class="it">Collaborazioni</span><span class="en">Collaborations</span><span class="ko">협업</span></h2><p class="d"><span class="it">Lavoriamo accanto ai professionisti della casa.</span><span class="en">We work alongside the people who shape a home.</span><span class="ko">집을 다루는 전문가들과 함께 일합니다.</span></p></section>
+<section class="cob wrap" id="collab">
+ <h2 class="vh"><span class="it">Collaborazioni</span><span class="en">Collaborations</span><span class="ko">협업</span></h2>
+ <ul class="col3">
+  <li id="co-agenzie"><h3><span class="it">Agenzie immobiliari</span><span class="en">Estate agencies</span><span class="ko">부동산 중개업체</span></h3>
+   <p><span class="it">Quando l’agenzia lo ritiene utile, affianchiamo alla casa un progetto di interni o una biblioteca su misura.</span><span class="en">When the agency sees fit, we add an interior project or a bespoke library to the home.</span><span class="ko">중개사가 필요하다고 판단할 때, 집과 함께 인테리어나 맞춤 서재를 설계합니다.</span></p></li>
+  <li id="co-prof"><h3><span class="it">Architetti e designer</span><span class="en">Architects and designers</span><span class="ko">건축가·디자이너</span></h3>
+   <p><span class="it">Disegniamo biblioteche, pareti e arredi su misura all’interno dei progetti di altri studi.</span><span class="en">We design libraries, walls and bespoke furniture within other studios’ projects.</span><span class="ko">다른 스튜디오의 프로젝트 안에서 서재·벽면·맞춤 가구를 맡습니다.</span></p></li>
+  <li id="co-botteghe"><h3><span class="it">Botteghe artigiane</span><span class="en">Craft workshops</span><span class="ko">장인 공방</span></h3>
+   <p><span class="it">Legno, pietra, metallo e lacca, lavorati con artigiani di Firenze e della Corea.</span><span class="en">Wood, stone, metal and lacquer, worked with craftsmen in Florence and Korea.</span><span class="ko">피렌체와 한국의 장인과 함께 다루는 나무·돌·금속·옻칠.</span></p></li>
+ </ul>
+ <p class="cof"><span class="it">Ogni collaborazione rispetta la stessa riservatezza che garantiamo ai nostri clienti.</span><span class="en">Every collaboration keeps the same discretion we guarantee our clients.</span><span class="ko">모든 협업에는 고객과 같은 기밀 유지 원칙이 적용됩니다.</span></p>
+</section>
+<section class="cat" id="contatto"><p class="n">V</p><h2><span class="it">Contatti</span><span class="en">Contact</span><span class="ko">문의</span></h2><p class="d"><span class="it">Su appuntamento, con la massima riservatezza.</span><span class="en">By appointment, with complete discretion.</span><span class="ko">예약제로, 철저한 기밀 유지 속에서.</span></p></section>
+<section class="ris wrap" id="riservatezza">
+ <div class="g">
+  <div><p class="lab"><span class="it">Riservatezza</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></p><h2><span class="it">Ciò che costruiamo per voi resta vostro.</span><span class="en">What we build for you stays yours.</span><span class="ko">당신을 위해 지은 것은 당신의 것으로 남습니다.</span></h2></div>
+  <ol>
+   <li><span class="it">Accordo di riservatezza prima del primo sopralluogo.</span><span class="en">A confidentiality agreement before the first visit.</span><span class="ko">첫 방문 전에 비밀유지 약정.</span><small><span class="it">Su richiesta, anche per l’agenzia e gli artigiani coinvolti.</span><span class="en">On request, also for the agency and craftsmen involved.</span><span class="ko">원하시면 중개사와 장인에게도 적용합니다.</span></small></li>
+   <li><span class="it">Nessun nome, indirizzo o fotografia pubblicati.</span><span class="en">No names, addresses or photographs published.</span><span class="ko">이름·주소·사진을 공개하지 않습니다.</span><small><span class="it">Salvo consenso scritto del cliente, per ogni singola immagine.</span><span class="en">Unless the client gives written consent, image by image.</span><span class="ko">고객이 이미지마다 서면으로 동의한 경우만 예외.</span></small></li>
+   <li><span class="it">Un archivio privato, consegnato solo a voi.</span><span class="en">A private archive, delivered to you alone.</span><span class="ko">고객에게만 전달하는 개인 아카이브.</span><small><span class="it">Disegni, campioni e schede dei materiali del vostro progetto.</span><span class="en">Drawings, samples and material records of your project.</span><span class="ko">도면, 견본, 재료 기록.</span></small></li>
+   <li><span class="it">Incontri su appuntamento, a Firenze o a Seoul.</span><span class="en">Meetings by appointment, in Florence or Seoul.</span><span class="ko">피렌체나 서울에서 예약제로 만납니다.</span><small><span class="it">Oppure dove preferite.</span><span class="en">Or wherever you prefer.</span><span class="ko">원하시는 곳 어디든.</span></small></li>
+  </ol>
+ </div>
+</section>
+<section class="ct" id="contatti">
+ <div class="wrap g">
+  <div>
+   <p class="lab"><span class="it">Su appuntamento</span><span class="en">By appointment</span><span class="ko">예약제</span></p>
+   <h2><span class="it">Appuntamento<br><i>privato</i></span><span class="en">Private<br><i>appointment</i></span><span class="ko">비공개<br><i>상담</i></span></h2>
+   <address>
+    <b>ELMO COMPANY</b>
+    Elmo (Seungwan Cho) — <span class="it">Fondatore, direttore creativo</span><span class="en">Founder, creative director</span><span class="ko">대표</span><br>
+    m48a2c999@gmail.com<br>
+    +82 10 2701 2971<br>
+    Firenze · Seoul
+   </address>
+  </div>
+  <form id="f" novalidate>
+   <label><span class="it">Nome</span><span class="en">Name</span><span class="ko">이름</span><input id="fn" name="name" autocomplete="name" required></label>
+   <label><span class="it">Email</span><span class="en">Email</span><span class="ko">이메일</span><input id="fe" name="email" type="email" autocomplete="email" required></label>
+   <label><span class="it">Città</span><span class="en">City</span><span class="ko">도시</span><input id="fc" name="city" autocomplete="address-level2"></label>
+   <label><span class="it">Progetto</span><span class="en">Project</span><span class="ko">프로젝트</span>
+    <select id="fp" name="project">
+     <option value="Biblioteca privata">Biblioteca privata · Private library · 개인 도서관</option>
+     <option value="Interno su misura">Interno su misura · Bespoke interior · 맞춤 인테리어</option>
+     <option value="Collaborazione">Collaborazione · Collaboration · 협업</option>
+     <option value="Collezione Invisibile">Collezione Invisibile · Furniture · 가구</option>
+     <option value="Altro">Altro · Other · 기타</option>
+    </select></label>
+   <label><span class="it">Messaggio</span><span class="en">Message</span><span class="ko">메시지</span><textarea id="fm" name="message"></textarea></label>
+   <button class="sub" type="submit"><span class="it">Prepara la richiesta</span><span class="en">Prepare the request</span><span class="ko">요청서 만들기</span></button>
+   <p id="out" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<style>
+.chi{padding-bottom:clamp(100px,12vw,150px)}
+.chi .g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(30px,6vw,100px);border-top:1px solid var(--line);padding-top:clamp(50px,6vw,80px)}
+.chi h2{font-size:clamp(34px,4vw,56px)}
+.chi .g>div>p.ld{font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif);color:#c9c4bb;margin:28px 0 0}
+.pf{border-top:1px solid var(--line);padding:22px 0}
+.pf h3{font-size:clamp(26px,2.4vw,34px)}
+.pf .rl{font:italic 300 20px var(--serif);color:var(--accent);margin:2px 0 10px}
+.pf p{margin:0;font-size:15.5px;color:#bdb8af}
+@media(max-width:860px){.chi .g{grid-template-columns:1fr}}
+</style>
+
+
+<style>
+.kr{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);padding:clamp(100px,12vw,160px) 0}
+.kr .lab{color:var(--mute)}
+.kr h2{font-size:clamp(40px,6vw,88px)}
+.kr .in{font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif);color:#c9c4bb;max-width:40em;margin:26px 0 0}
+.kr h3.sh{font-size:clamp(28px,3vw,42px);font-style:italic;margin:clamp(70px,8vw,110px) 0 8px}
+.kr .shs{font-size:15px;color:var(--mute);margin:0 0 30px;max-width:44em}
+.sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.sw .chip{aspect-ratio:1/1.15;border:1px solid rgba(0,0,0,.12)}
+.sw:not(.big) .chip{aspect-ratio:2/1}
+.sw .sn{margin:12px 0 2px;font:400 22px var(--serif)} .sw .sn b{font-family:"Noto Serif KR",serif;font-weight:400}
+.sw .hj{color:#8c8880}
+.sw .sd{margin:0;font-size:13.5px;color:#6e6b65;line-height:1.45}
+.sos{display:flex;gap:12px;align-items:center;margin-top:26px;font-size:15px;color:#3a3834;flex-wrap:wrap}
+.sos i{display:inline-block;width:46px;height:28px;border:1px solid rgba(0,0,0,.12)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+.pt{margin:0} .pt svg{width:100%;height:auto;display:block;color:#1a1a19}
+.pat *{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.pt figcaption{padding-top:12px;font-size:14px;color:#5c5a55;line-height:1.5}
+.pt figcaption b{display:block;font:400 20px "Noto Serif KR",var(--serif);color:#1a1a19;margin-bottom:4px}
+.fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,80px)}
+.fl li{padding:16px 0;border-bottom:1px solid var(--line)}
+.fl li b{font:400 22px "Noto Serif KR",var(--serif)}
+.fl .fd{display:block;font-size:15px;color:#bdb8af;margin-top:4px}
+.cr2{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(24px,5vw,80px);font-size:14.5px;color:#a9a49b}
+.cr2 li{padding-left:18px;position:relative} .cr2 li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:#8c8880}
+.src{font-size:13px;color:#77736c;margin:40px 0 0}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(18px,2.4vw,32px);margin-top:30px}
+.ph{margin:0} .phi{aspect-ratio:4/3;overflow:hidden;background:#1a1a18}
+.phi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.ph:hover .phi img{transform:scale(1.03)}
+.ph .pn{margin:16px 0 4px;font:400 22px "Noto Serif KR",serif;color:var(--ink)} .ph .pn b{font-weight:400}
+.ph .pi{font:italic 300 18px var(--serif);color:var(--mute);margin-left:6px}
+.ph .pd{margin:0 0 8px;font-size:15px;line-height:1.55;color:#bdb8af}
+.ph .pe{margin:0 0 8px;font-size:14px;color:var(--accent)}
+.ph .phc{margin:0;font-size:12px;color:#77736c;letter-spacing:.02em}
+@media(max-width:900px){.phs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.phs{grid-template-columns:1fr}}
+
+@media(max-width:860px){.sws{grid-template-columns:repeat(3,minmax(0,1fr))} .pts{grid-template-columns:repeat(2,minmax(0,1fr))} .fl,.cr2{grid-template-columns:1fr}}
+</style>
+<style>
+.kr.ita{background:var(--bg)}
+.pt .kc{display:block;margin-top:6px;font-size:13px;color:#7a5c32}
+.cmp{padding:clamp(100px,12vw,160px) 0;background:var(--bg);border-top:1px solid var(--line)}
+.cmp h2{font-size:clamp(38px,5vw,72px);max-width:16em}
+.cmp .in{font:300 clamp(19px,1.6vw,23px)/1.5 var(--serif);color:#c9c4bb;max-width:40em;margin:22px 0 0}
+.ctab{margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
+.cmh,.cmr{display:grid;grid-template-columns:1.1fr 2fr 2fr 2fr;gap:clamp(14px,2.4vw,36px);padding:18px 0;border-bottom:1px solid var(--line)}
+.cmh p{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cmr p{margin:0;font-size:15px;line-height:1.5;color:#cfcac1}
+.cmr .cmt{font:italic 300 21px var(--serif);color:var(--ink)}
+.cmr .cme{color:var(--accent)}
+.cmr i{display:none;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+@media(max-width:860px){.cmh{display:none} .cmr{grid-template-columns:1fr;gap:8px} .cmr i{display:block}}
+</style>
+
+
+
+
+
+
+<style>
+.wa{padding-top:clamp(100px,12vw,160px);padding-bottom:clamp(60px,8vw,100px)}
+.wa h2{font-size:clamp(40px,6vw,88px)}
+.wa .in{font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif);color:#c9c4bb;max-width:40em;margin:26px 0 0}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(20px,3vw,44px);margin-top:clamp(50px,6vw,80px)}
+.ws{background:radial-gradient(ellipse at 50% 40%,#1b1b18,#0f0f0e 70%);border:1px solid var(--line);padding:0;color:#ddd8ce;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.ws svg{width:100%;height:100%}
+.wc .no{font-size:13px;color:var(--mute);margin:18px 0 4px}
+.wc h3{font-size:clamp(28px,2.6vw,36px)}
+.wc .wk{font:400 17px "Noto Serif KR",serif;color:var(--accent);margin:2px 0 8px}
+.wc .src2{font-size:13px;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+.wc .de{margin:0 0 12px;font-size:15.5px;color:#cfcac1}
+.wc .mt{margin:0 0 6px;font-size:14px;color:#a8a49c}
+.wc .hw{margin:0;font:italic 300 18px var(--serif);color:var(--ink)}
+@media(max-width:900px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wg{grid-template-columns:1fr}}
+</style>
+
+
+<style>
+.col{padding-top:clamp(100px,13vw,170px);padding-bottom:40px}
+.col h2{font-size:clamp(44px,7vw,104px)}
+.col .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.col .intro .ip{margin:0;color:#c9c4bb;font:300 clamp(20px,1.7vw,24px)/1.5 var(--serif)}
+.pc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(60px,8vw,110px) 0;border-bottom:1px solid var(--line)}
+.pc.rev .stage{order:2}
+.stage{position:relative;display:grid;background:radial-gradient(ellipse at 50% 40%,#1b1b18,#0f0f0e 70%);border:1px solid var(--line);aspect-ratio:1/1;padding:12px 12px 46px;color:#ddd8ce;cursor:pointer}
+
+.stage img,.ws img{width:100%;height:100%;object-fit:contain;display:block}
+.stage>.va,.stage>.vb{grid-area:1/1;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,filter .8s ease;min-height:0}
+.stage svg{max-height:100%;max-width:100%;width:auto;height:100%}
+.stage>.vb{opacity:0;filter:blur(6px)}
+.stage[data-v=b]>.va{opacity:0;filter:blur(6px)} .stage[data-v=b]>.vb{opacity:1;filter:none}
+.cap{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--mute)}
+.stage .cb{display:none} .stage[data-v=b] .cb{display:inline;color:var(--accent)} .stage[data-v=b] .ca{display:none}
+.txt .no{font-size:13px;color:var(--mute);margin:0 0 10px}
+.txt h3{font-size:clamp(46px,5vw,72px)}
+.txt .ty{font:italic 400 clamp(20px,1.8vw,24px) var(--serif);color:var(--accent);margin:6px 0 22px}
+.txt .de{margin:0 0 24px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 28px;font-size:14.5px}
+dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
+.rv{font:400 14px var(--sans);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .3s,color .3s}
+.rv:hover,.rv[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bts{display:flex;flex-wrap:wrap;gap:10px}
+.m3d{font:400 14px var(--sans);letter-spacing:.04em;color:var(--accent);background:none;border:1px solid var(--accent);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .3s,color .3s}
+.m3d:hover{background:var(--accent);color:var(--bg)}
+.no-webgl .m3d{display:none}
+.note{font-size:13px;color:var(--mute);margin:28px 0 0}
+@media(max-width:860px){.pc,.col .intro{grid-template-columns:1fr} .pc.rev .stage{order:0}}
+</style>
+
 
 <style>
 .dia{padding:clamp(100px,12vw,160px) 0;background:var(--bg2)}
@@ -552,43 +692,11 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
 @media(max-width:860px){.ris .g{grid-template-columns:1fr}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
-<section class="met wrap" id="metodo">
- <p class="lab"><span class="it">Metodo</span><span class="en">Method</span><span class="ko">진행 방법</span></p>
- <h2><span class="it">Cinque passi, un solo interlocutore.</span><span class="en">Five steps, one point of contact.</span><span class="ko">다섯 단계, 한 명의 담당자.</span></h2>
- <div class="steps">
-  <div><h3><span class="it">Ascolto</span><span class="en">Listening</span><span class="ko">경청</span></h3><p><span class="it">Come leggete, che cosa conservate, chi può entrare.</span><span class="en">How you read, what you keep, who may enter.</span><span class="ko">어떻게 읽고, 무엇을 간직하고, 누가 들어올 수 있는지.</span></p></div>
-  <div><h3><span class="it">Concetto</span><span class="en">Concept</span><span class="ko">개념</span></h3><p><span class="it">La stanza scritta prima di essere disegnata, tra studiolo e sarangbang.</span><span class="en">The room written before it is drawn, between studiolo and sarangbang.</span><span class="ko">그리기 전에 먼저 글로 쓰는 방. 스투디올로와 사랑방 사이.</span></p></div>
-  <div><h3><span class="it">Materia</span><span class="en">Material</span><span class="ko">재료</span></h3><p><span class="it">Campioni di legno, pietra, metallo e pelle in mano.</span><span class="en">Samples of wood, stone, metal and leather in your hands.</span><span class="ko">나무·돌·금속·가죽 견본을 직접 손에.</span></p></div>
-  <div><h3><span class="it">Bottega</span><span class="en">Workshop</span><span class="ko">공방</span></h3><p><span class="it">Prototipo e realizzazione con artigiani di Firenze e della Corea.</span><span class="en">Prototype and making with craftsmen in Florence and Korea.</span><span class="ko">피렌체와 한국 장인의 시제작과 제작.</span></p></div>
-  <div><h3><span class="it">Archivio</span><span class="en">Archive</span><span class="ko">기록</span></h3><p><span class="it">Disegni e materiali consegnati a voi soli. Nessuna pubblicazione senza consenso.</span><span class="en">Drawings and materials delivered to you alone. Nothing published without consent.</span><span class="ko">도면과 자료는 오직 고객에게. 동의 없이 공개하지 않습니다.</span></p></div>
- </div>
-</section>
 
-<section class="ris wrap" id="riservatezza">
- <div class="g">
-  <div><p class="lab"><span class="it">Riservatezza</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></p><h2><span class="it">Ciò che costruiamo per voi resta vostro.</span><span class="en">What we build for you stays yours.</span><span class="ko">당신을 위해 지은 것은 당신의 것으로 남습니다.</span></h2></div>
-  <ol>
-   <li><span class="it">Accordo di riservatezza prima del primo sopralluogo.</span><span class="en">A confidentiality agreement before the first visit.</span><span class="ko">첫 방문 전에 비밀유지 약정.</span><small><span class="it">Su richiesta, anche per l’agenzia e gli artigiani coinvolti.</span><span class="en">On request, also for the agency and craftsmen involved.</span><span class="ko">원하시면 중개사와 장인에게도 적용합니다.</span></small></li>
-   <li><span class="it">Nessun nome, indirizzo o fotografia pubblicati.</span><span class="en">No names, addresses or photographs published.</span><span class="ko">이름·주소·사진을 공개하지 않습니다.</span><small><span class="it">Salvo consenso scritto del cliente, per ogni singola immagine.</span><span class="en">Unless the client gives written consent, image by image.</span><span class="ko">고객이 이미지마다 서면으로 동의한 경우만 예외.</span></small></li>
-   <li><span class="it">Un archivio privato, consegnato solo a voi.</span><span class="en">A private archive, delivered to you alone.</span><span class="ko">고객에게만 전달하는 개인 아카이브.</span><small><span class="it">Disegni, campioni e schede dei materiali del vostro progetto.</span><span class="en">Drawings, samples and material records of your project.</span><span class="ko">도면, 견본, 재료 기록.</span></small></li>
-   <li><span class="it">Incontri su appuntamento, a Firenze o a Seoul.</span><span class="en">Meetings by appointment, in Florence or Seoul.</span><span class="ko">피렌체나 서울에서 예약제로 만납니다.</span><small><span class="it">Oppure dove preferite.</span><span class="en">Or wherever you prefer.</span><span class="ko">원하시는 곳 어디든.</span></small></li>
-  </ol>
- </div>
-</section>
 
-<section class="ag" id="agenzie">
- <div class="wrap">
-  <p class="lab"><span class="it">Per le agenzie immobiliari</span><span class="en">For estate agencies</span><span class="ko">부동산 중개사를 위해</span></p>
-  <h2><span class="it">Per chi acquista una casa d’eccezione.</span><span class="en">For those buying an exceptional home.</span><span class="ko">특별한 집을 사는 분들을 위해.</span></h2>
-  <p class="lead2"><span class="it">Collaboriamo con agenzie immobiliari di prestigio per proporre ai loro clienti un progetto di interni e una biblioteca privata su misura, con la stessa discrezione con cui l’agenzia li accompagna.</span><span class="en">We work with leading estate agencies to offer their clients a bespoke interior and private library, with the same discretion with which the agency looks after them.</span><span class="ko">고급 부동산 중개사와 협력해, 그 고객에게 맞춤 인테리어와 개인 도서관을 제안합니다. 중개사가 고객을 대하는 것과 같은 신중함으로.</span></p>
-  <div class="steps">
-   <div><h3><span class="it">Presentazione</span><span class="en">Introduction</span><span class="ko">소개</span></h3><p><span class="it">L’agenzia presenta ELMO all’acquirente, nei tempi che ritiene giusti.</span><span class="en">The agency introduces ELMO to the buyer, when it sees fit.</span><span class="ko">중개사가 적절한 때에 ELMO를 구매자에게 소개합니다.</span></p></div>
-   <div><h3><span class="it">Sopralluogo</span><span class="en">Visit</span><span class="ko">현장 방문</span></h3><p><span class="it">Una visita alla casa, insieme all’agenzia se lo desidera.</span><span class="en">A visit to the home, together with the agency if it wishes.</span><span class="ko">원하면 중개사와 함께 집을 방문합니다.</span></p></div>
-   <div><h3><span class="it">Concetto</span><span class="en">Concept</span><span class="ko">개념안</span></h3><p><span class="it">Un primo concetto riservato per la stanza più importante.</span><span class="en">A first, confidential concept for the most important room.</span><span class="ko">가장 중요한 방을 위한 비공개 첫 개념안.</span></p></div>
-   <div><h3><span class="it">Realizzazione</span><span class="en">Making</span><span class="ko">제작</span></h3><p><span class="it">Con artigiani fiorentini e coreani, fino alla consegna.</span><span class="en">With Florentine and Korean craftsmen, through to handover.</span><span class="ko">피렌체와 한국 장인과 함께, 인도까지.</span></p></div>
-  </div>
- </div>
-</section>
+
+
+
 
 <style>
 .ct{padding:clamp(100px,12vw,160px) 0;background:radial-gradient(ellipse 60% 70% at 80% 0%,#1d1c19,var(--bg) 70%);border-top:1px solid var(--line)}
@@ -610,65 +718,8 @@ footer{padding:40px 0 50px;font-size:13px;color:#77736c;border-top:1px solid var
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
 </style>
 
-<section class="s3" id="studiolo" aria-label="Studiolo: dal disegno alla stanza costruita">
- <div class="s3-stick">
-  <canvas aria-hidden="true"></canvas>
-  <div class="s3-fb"><svg viewBox="-330 -330 660 760" role="img" aria-label="Studiolo, pianta 1:50" class="s3-svg" fill="none" stroke="#e9e5dd" stroke-width="1.2"><path d="M-225,-275 H225 V275 H145 V250 H200 V-250 H-200 V-100 H-225 Z" /><path d="M-225,-55 V275 H55 V250 H-200 V-55 Z" /><path d="M-225,-100 H-200 M-225,-55 H-200" stroke="#c9a86e"/><rect x="-180" y="-250" width="360" height="36"/><line x1="-108" y1="-250" x2="-108" y2="-214"/><line x1="-36" y1="-250" x2="-36" y2="-214"/><line x1="36" y1="-250" x2="36" y2="-214"/><line x1="108" y1="-250" x2="108" y2="-214"/><rect x="-36" y="-249" width="72" height="4" stroke="#c9a86e"/><rect x="166" y="-210" width="34" height="420"/><line x1="166" y1="-140" x2="200" y2="-140"/><line x1="166" y1="-70" x2="200" y2="-70"/><line x1="166" y1="0" x2="200" y2="0"/><line x1="166" y1="70" x2="200" y2="70"/><line x1="166" y1="140" x2="200" y2="140"/><rect x="-200" y="-250" width="5" height="500" stroke-width=".8"/><rect x="-80" y="-72" width="160" height="75"/><rect x="-65" y="-60" width="130" height="50" stroke-width=".7"/><line x1="-65" y1="-12" x2="65" y2="-12" stroke="#c9a86e"/><rect x="-24" y="12" width="48" height="46" stroke-width=".8"/><path d="M-30,-100 A38,38 0 1 1 30,-100" stroke-width="1.1"/><circle cx="0" cy="-120" r="28" stroke-width=".6"/><g stroke="#c9a86e"><circle cx="-20" cy="-38" r="10"/><path d="M-27,-45 L-13,-31 M-27,-31 L-13,-45"/><circle cx="-20" cy="-38" r="32" stroke-dasharray="4 4" stroke-width=".7"/></g><g stroke="#c9a86e"><line x1="-212" y1="-175" x2="-212" y2="25"/><line x1="-225" y1="-175.0" x2="-200" y2="-175.0" stroke-width=".6"/><line x1="-225" y1="-158.3" x2="-200" y2="-158.3" stroke-width=".6"/><line x1="-225" y1="-141.7" x2="-200" y2="-141.7" stroke-width=".6"/><line x1="-225" y1="-125.0" x2="-200" y2="-125.0" stroke-width=".6"/><line x1="-225" y1="-108.3" x2="-200" y2="-108.3" stroke-width=".6"/><line x1="-225" y1="-91.7" x2="-200" y2="-91.7" stroke-width=".6"/><line x1="-225" y1="-75.0" x2="-200" y2="-75.0" stroke-width=".6"/><line x1="-225" y1="-58.3" x2="-200" y2="-58.3" stroke-width=".6"/><line x1="-225" y1="-41.7" x2="-200" y2="-41.7" stroke-width=".6"/><line x1="-225" y1="-25.0" x2="-200" y2="-25.0" stroke-width=".6"/><line x1="-225" y1="-8.3" x2="-200" y2="-8.3" stroke-width=".6"/><line x1="-225" y1="8.3" x2="-200" y2="8.3" stroke-width=".6"/><line x1="-225" y1="25.0" x2="-200" y2="25.0" stroke-width=".6"/></g><g stroke="#c9a86e" stroke-dasharray="6 4" stroke-width=".8"><line x1="-175" y1="-208" x2="175" y2="-208"/><line x1="158" y1="-205" x2="158" y2="205"/></g><g stroke="#c9a86e" stroke-dasharray="5 5" stroke-width=".7"><circle cx="33" cy="244" r="5"/><path d="M33,244 Q-120,160 -195,-5"/><path d="M33,244 Q20,90 -20,-28"/><path d="M33,244 Q120,140 158,120"/><path d="M33,240 Q-60,-100 -120,-208"/></g><path d="M55,250 A90,90 0 0 1 145,160" stroke="#c9a86e" stroke-dasharray="6 4"/><line x1="55" y1="250" x2="55" y2="160" stroke="#c9a86e"/><rect x="-196" y="-246" width="392" height="492" stroke="#c9a86e" stroke-dasharray="8 6" stroke-width=".8"/><line x1="-196" y1="0" x2="196" y2="0" stroke="#c9a86e" stroke-dasharray="8 6" stroke-width=".8"/><g stroke="#97928a" stroke-width=".8"><line x1="-225" y1="305" x2="225" y2="305"/><line x1="-225" y1="285" x2="-225" y2="312"/><line x1="225" y1="285" x2="225" y2="312"/><line x1="255" y1="-275" x2="255" y2="275"/><line x1="235" y1="-275" x2="262" y2="-275"/><line x1="235" y1="275" x2="262" y2="275"/></g><g fill="#e9e5dd" stroke="none" font-family="Jost, Arial, sans-serif" font-size="13" letter-spacing="1"><text x="0" y="325" text-anchor="middle">4 000</text><text x="275" y="0" text-anchor="middle" transform="rotate(90 275 0)">5 000</text><text x="-225" y="360" fill="#97928a">SCALA 1:50 · STUDIOLO</text></g><g fill="#c9a86e" stroke="none" font-family="Cormorant Garamond, Georgia, serif" font-size="22"><text x="0" y="-180" text-anchor="middle">A</text><text x="140" y="40">A</text><text x="-100" y="-30">B</text><text x="-180" y="90">C</text><text x="0" y="130" text-anchor="middle">D</text><text x="-60" y="-115">E</text></g><g fill="#c9a86e" stroke="none" font-family="Jost, Arial, sans-serif" font-size="11" letter-spacing="1"><text x="-190" y="-185" transform="rotate(-90 -190 -185)">L1 · 2700K</text><text x="90" y="-195">L2</text><text x="135" y="-120">L2</text><text x="10" y="-30">L3 · LUNA</text><text x="12" y="230">S</text></g></svg></div>
-  <div class="s3-ui">
-   <p class="lab"><span class="it">ELMO · Lo studiolo, dalla linea alla stanza</span><span class="en">ELMO · The studiolo, from line to room</span><span class="ko">ELMO · 스투디올로, 선에서 방으로</span></p>
-   <div class="s3-tk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-   <div class="s3-sts"><div class="s3-st on">
-  <p class="s3-n"><b>01</b> · <span class="it">Disegno</span><span class="en">Blueprint</span><span class="ko">평면의 선</span></p>
-  <h3><span class="it">Prima, la linea.</span><span class="en">First, the line.</span><span class="ko">먼저, 선.</span></h3>
-  <p class="s3-p"><span class="it">Pianta 1:50 di uno studiolo di 4 × 5 m: pareti e librerie, lo scrittoio Seoan, la poltrona Elmo, e già i punti luce con i loro circuiti.</span><span class="en">A 1:50 plan of a 4 × 5 m studiolo: walls and bookcases, the Seoan desk, the Elmo chair, and already the light points with their circuits.</span><span class="ko">4×5m 스투디올로의 1:50 평면. 벽과 책장, 서안(Seoan), 투구 의자(Elmo), 그리고 조명 위치와 배선까지 함께 그립니다.</span></p>
-</div><div class="s3-st">
-  <p class="s3-n"><b>02</b> · <span class="it">Struttura</span><span class="en">Wireframe</span><span class="ko">3D 라인 모형</span></p>
-  <h3><span class="it">Mobili e luce si alzano insieme.</span><span class="en">Furniture and light rise together.</span><span class="ko">가구와 조명이 함께 솟는다.</span></h3>
-  <p class="s3-p"><span class="it">Pareti, boiserie e volta si sollevano con le librerie, lo scrittoio e la poltrona — e con la luce: lo schermo di hanji, le linee sotto i ripiani, la lampada Luna.</span><span class="en">Walls, panelling and vault lift with the bookcases, desk and chair — and with the light: the hanji screen, the lines under the shelves, the Luna lamp.</span><span class="ko">벽·보아즈리·볼트와 함께 책장, 서안, 투구 의자, 그리고 조명 — 한지 창호, 선반 아래 간접선, 독서등 Luna — 이 모두 선으로 일어섭니다.</span></p>
-</div><div class="s3-st">
-  <p class="s3-n"><b>03</b> · <span class="it">Materia</span><span class="en">Material</span><span class="ko">재료가 선을 채운다</span></p>
-  <h3><span class="it">La materia riempie il disegno.</span><span class="en">Material fills the drawing.</span><span class="ko">재료가 선을 채운다.</span></h3>
-  <p class="s3-p"><span class="it">Noce, marmo bianco con un filo verde, una nicchia in foglia d’oro, carta hanji e bronzo: mobili e lampade prendono corpo.</span><span class="en">Walnut, white marble with a green line, a gold-leaf niche, hanji paper and bronze: furniture and lamps take on their body.</span><span class="ko">호두나무, 녹색 선의 흰 대리석, 금박 벽감, 한지와 청동. 가구와 조명의 실루엣이 구체화됩니다.</span></p>
-</div><div class="s3-st">
-  <p class="s3-n"><b>04</b> · <span class="it">Protezione</span><span class="en">Built</span><span class="ko">가구와 조명이 켜진 닫힌 방</span></p>
-  <h3><span class="it">La stanza chiusa si accende.</span><span class="en">The closed room lights up.</span><span class="ko">닫힌 방에 불이 켜진다.</span></h3>
-  <p class="s3-p"><span class="it">Al buio, tre luci a 2700 K si accendono una dopo l’altra: mobili e luce lavorano come un solo corpo.</span><span class="en">In the dark, three 2700 K lights come on one after another: furniture and light work as one body.</span><span class="ko">어둠 속에서 2700K 조명 세 개가 차례로 켜집니다. 가구와 조명이 한 몸처럼 작동하는 개인 도서관.</span></p><ol class="s3-lt"><li><i></i><span class="it">Schermo di hanji, retroilluminato 2700 K</span><span class="en">Hanji window screen, backlit 2700 K</span><span class="ko">한지 창호 백라이트 2700K</span></li><li><i></i><span class="it">Linee indirette sotto i ripiani</span><span class="en">Indirect lines under the shelves</span><span class="ko">책장 선반 간접조명</span></li><li><i></i><span class="it">Luna, lampada da lettura sullo scrittoio</span><span class="en">Luna, reading lamp on the desk</span><span class="ko">서안 위 독서등 Luna</span></li></ol>
-</div></div>
-  </div>
-  <p class="s3-sc"><span class="s3-hint"><span class="it">Scorri</span><span class="en">Scroll</span><span class="ko">스크롤</span> ↓</span>Scala 1:50 · 4 000 × 5 000 × 3 700 mm</p>
- </div>
-</section>
-<section class="ct" id="contatti">
- <div class="wrap g">
-  <div>
-   <p class="lab"><span class="it">Su appuntamento</span><span class="en">By appointment</span><span class="ko">예약제</span></p>
-   <h2><span class="it">Appuntamento<br><i>privato</i></span><span class="en">Private<br><i>appointment</i></span><span class="ko">비공개<br><i>상담</i></span></h2>
-   <address>
-    <b>ELMO COMPANY</b>
-    Seungwan Cho — <span class="it">Fondatore, direttore creativo</span><span class="en">Founder, creative director</span><span class="ko">대표</span><br>
-    m48a2c999@gmail.com<br>
-    +82 10 2701 2971<br>
-    Firenze · Seoul
-   </address>
-  </div>
-  <form id="f" novalidate>
-   <label><span class="it">Nome</span><span class="en">Name</span><span class="ko">이름</span><input id="fn" name="name" autocomplete="name" required></label>
-   <label><span class="it">Email</span><span class="en">Email</span><span class="ko">이메일</span><input id="fe" name="email" type="email" autocomplete="email" required></label>
-   <label><span class="it">Città</span><span class="en">City</span><span class="ko">도시</span><input id="fc" name="city" autocomplete="address-level2"></label>
-   <label><span class="it">Progetto</span><span class="en">Project</span><span class="ko">프로젝트</span>
-    <select id="fp" name="project">
-     <option value="Biblioteca privata">Biblioteca privata · Private library · 개인 도서관</option>
-     <option value="Interno su misura">Interno su misura · Bespoke interior · 맞춤 인테리어</option>
-     <option value="Agenzia immobiliare">Agenzia immobiliare · Estate agency · 부동산 중개사</option>
-     <option value="Collezione Invisibile">Collezione Invisibile · Furniture · 가구</option>
-     <option value="Altro">Altro · Other · 기타</option>
-    </select></label>
-   <label><span class="it">Messaggio</span><span class="en">Message</span><span class="ko">메시지</span><textarea id="fm" name="message"></textarea></label>
-   <button class="sub" type="submit"><span class="it">Prepara la richiesta</span><span class="en">Prepare the request</span><span class="ko">요청서 만들기</span></button>
-   <p id="out" aria-live="polite"></p>
-  </form>
- </div>
-</section>
+
+
 <footer><div class="wrap">
  <span>© 2026 ELMO COMPANY · Seungwan Cho</span>
  <span><span class="it">Elmo in copertina: barbuta, Milano c. 1475, The Metropolitan Museum of Art, CC0.</span><span class="en">Cover helmet: barbuta, Milan c. 1475, The Metropolitan Museum of Art, CC0.</span><span class="ko">표지 투구: 바르부타, 밀라노 1475년경, 메트로폴리탄 미술관, CC0.</span></span>
@@ -1150,8 +1201,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var hv=null,want=null;function hload(){return hv||(hv=import('./js/furnhover.js'))}
 var col=document.getElementById('collezione');if(col&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){hload();io.disconnect()}},{rootMargin:'800px'});io.observe(col)}
-document.querySelectorAll('.pc .stage').forEach(function(st){var m=st.closest('.pc').querySelector('[data-f3d]');if(!m)return;var id=m.getAttribute('data-f3d');
- var h=document.createElement('span');h.className='hv-hint';h.innerHTML="<span class=\"it\">Passa sopra: si muove</span><span class=\"en\">Hover: it moves</span><span class=\"ko\">\ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uc6c0\uc9c1\uc785\ub2c8\ub2e4</span>";st.appendChild(h);
+document.querySelectorAll('.pc .stage').forEach(function(st,i){var m=st.closest('.pc').querySelector('[data-f3d]');if(!m)return;var id=m.getAttribute('data-f3d');
+ if(i===0){var h=document.createElement('span');h.className='hv-hint';h.innerHTML="<span class=\"it\">Passa sopra: si muove</span><span class=\"en\">Hover: it moves</span><span class=\"ko\">\ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uc6c0\uc9c1\uc785\ub2c8\ub2e4</span>";st.appendChild(h);}
  st.addEventListener('pointerenter',function(){want=st;hload().then(function(){if(want===st)window.__FH.enter(st,id)})});
  st.addEventListener('pointerleave',function(){want=null;if(window.__FH)window.__FH.leave(st)});});
 })();
@@ -1162,5 +1213,6 @@ if (!document.documentElement.classList.contains('no-webgl') && !matchMedia('(pr
     mountHelmet(hw, { photo: im, onReady: () => requestAnimationFrame(() => hw.classList.add('h3d-on')) }); } catch (e) { console.warn('helmet 3d', e); } }, 1700);
 }
 </script>
+<script>(function(){var o=document.getElementById("mo"),bs=document.querySelectorAll(".mb");function set(v){o.classList.toggle("on",v);bs[0].setAttribute("aria-expanded",v);document.documentElement.style.overflow=v?"hidden":""}bs.forEach(function(b){b.onclick=function(){set(!o.classList.contains("on"))}});o.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})})();</script>
 </body>
 </html>
