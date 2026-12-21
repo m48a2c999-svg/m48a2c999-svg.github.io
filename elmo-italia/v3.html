@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELMO — Biblioteche private · Firenze · Seoul</title>
+<meta name="description" content="ELMO: biblioteche private e interni su misura. Firenze · Seoul.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Michroma;src:url(fonts/michroma-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{--bg:#efefed;--cream:#f3eee4;--ink:#1c1c1b;--mute:#7c7b77;--line:rgba(28,28,27,.22);--acc:#a07a3e;
+ --wide:"Michroma","Archivo",sans-serif;--disp:"Archivo","Noto Sans KR",sans-serif;--sans:"Inter Tight","Noto Sans KR","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;font-synthesis:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body .en,body .ko{display:none}:root.L-en body .it,:root.L-ko body .it{display:none}:root.L-en body .en,:root.L-ko body .ko{display:revert}
+:root.L-ko body{word-break:keep-all}
+a{color:inherit}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,40px);pointer-events:none}
+.top>*{pointer-events:auto}
+.wm{font:400 12px var(--wide);letter-spacing:.32em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.wm i{width:8px;height:8px;border:1.4px solid currentColor}
+.lg{display:flex;gap:2px}
+.lg button{font:400 9px var(--wide);letter-spacing:.14em;background:none;border:0;color:var(--mute);padding:8px 8px;cursor:pointer}
+.lg button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;background:radial-gradient(ellipse 60% 55% at 50% 42%,#f7f7f5,var(--bg) 60%,#dededb 100%);overflow:hidden}
+#px{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hfb{position:absolute;left:50%;top:44%;height:56vh;transform:translate(-50%,-50%);filter:grayscale(1)}
+.hc{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);text-align:center;pointer-events:none}
+.hc .k{margin:0 0 10px;font:400 9.5px var(--wide);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+:root.L-ko .hc .k{font:500 12px var(--sans);letter-spacing:.2em}
+.hc h1{margin:0;font:300 clamp(40px,6vw,76px)/1 var(--disp);font-stretch:112%;letter-spacing:.28em;padding-left:.28em}
+.hc .tg{margin:14px 0 0;font:300 clamp(15px,1.3vw,18px) var(--sans)}
+.hc .pl{margin:4px 0 0;font:400 9px var(--wide);letter-spacing:.28em;color:var(--mute)}
+/* spine */
+.sp{width:1px;height:clamp(70px,12vh,130px);margin:0 auto;background:var(--line)}
+.hero+.sp{margin-top:-1px}
+.sp.sm{height:clamp(44px,7vh,80px)}
+.sp.end{height:80px;background:linear-gradient(var(--line),transparent)}
+/* sections */
+.s{max-width:760px;margin:0 auto;padding:0 clamp(20px,5vw,40px);text-align:center}
+.sl{margin:0 0 26px;display:flex;flex-direction:column;align-items:center;gap:10px;font:400 9.5px var(--wide);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+:root.L-ko .sl{font:500 12px var(--sans);letter-spacing:.16em}
+.sl i{width:7px;height:7px;border-radius:50%;background:var(--ink);margin-top:-4px}
+.sl b{font-weight:400;color:var(--ink)}
+h2{margin:0 auto;max-width:18em;font:300 clamp(26px,3.2vw,40px)/1.22 var(--disp);letter-spacing:-.01em}
+:root.L-ko h2{font-weight:400;letter-spacing:-.03em;line-height:1.38}
+.lead{margin:22px auto 0;max-width:34em;color:#4a4946}
+.hint{margin:14px 0 0;font:400 9px var(--wide);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+:root.L-ko .hint{font:400 12px var(--sans);letter-spacing:.02em}
+h3,h4{font-weight:400}
+.kw{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:34px}
+.kw h4{margin:0 0 4px;font:400 10px var(--wide);letter-spacing:.22em;text-transform:uppercase}
+:root.L-ko .kw h4{font:500 15px var(--sans);letter-spacing:.02em}
+.kw p{margin:0;color:#4a4946}
+/* pieces */
+.pc{margin:0 auto}
+.pc .no{margin:0;font:400 9.5px var(--wide);letter-spacing:.26em;color:var(--mute)}
+.pc h3{margin:8px 0 0;font:300 clamp(30px,4vw,48px)/1 var(--disp);font-stretch:108%;letter-spacing:.06em;text-transform:uppercase}
+.pc .ty{margin:10px 0 28px;font:400 15px var(--sans);color:#4a4946}
+.sv{--s:.5;position:relative;display:grid;grid-template-columns:70% 30%;width:min(100%,720px);margin:0 auto;background:#e9e9e6;touch-action:pan-y}
+.sv .cream{position:absolute;top:0;bottom:0;right:0;left:calc(var(--s) * 70%);background:var(--cream);transition:left .5s cubic-bezier(.2,.7,.2,1)}
+.sv .im{position:relative;aspect-ratio:var(--a);cursor:ew-resize}
+.sv .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
+.sv .A{clip-path:inset(0 calc(100% - var(--s) * 100%) 0 0)}
+.sv .B{clip-path:inset(0 0 0 calc(var(--s) * 100%))}
+.sv .bar{position:absolute;top:0;bottom:0;left:calc(var(--s) * 100%);width:1px;background:rgba(28,28,27,.35);transition:left .5s cubic-bezier(.2,.7,.2,1)}
+.sv.drag .cream,.sv.drag img,.sv.drag .bar{transition:none}
+.sv .ld{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sv .ld path{fill:none;stroke:#2a2926;stroke-width:.8;vector-effect:non-scaling-stroke;opacity:.75}
+.sv .dt{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border:1px solid #2a2926;border-radius:50%;background:var(--cream);pointer-events:none}
+.sv .lbs{position:relative}
+.sv .lb{position:absolute;left:14%;right:4%;margin:0;transform:translateY(-50%);text-align:left;font:400 8.5px/1.3 var(--wide);letter-spacing:.13em;text-transform:uppercase}
+:root.L-ko .sv .lb{font:500 12px/1.3 var(--sans);letter-spacing:.02em}
+.pc .ml{display:none;margin:14px 0 0;font:400 9px/1.6 var(--wide);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pc .se{margin:26px auto 0;max-width:30em;font:300 18px/1.5 var(--sans)}
+.pc .dm{margin:8px 0 0;font:400 9px var(--wide);letter-spacing:.2em;color:var(--mute)}
+/* grammars */
+.vs{margin:44px 0 0;display:flex;justify-content:center;gap:28px;font:400 10px var(--wide);letter-spacing:.3em;text-transform:uppercase}
+.vs em,.gr em{font-style:normal;color:var(--mute)}
+.gr{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.gr li{padding:22px 0;border-bottom:1px solid var(--line)}
+.gr .rk{margin:0;font:400 9px var(--wide);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+:root.L-ko .gr .rk{font:500 12px var(--sans)}
+.gr .rv{margin:6px 0 0;display:grid;grid-template-columns:1fr auto 1fr;gap:18px;font-size:16px}
+.gr .rv span:first-child{text-align:right}.gr .rv span:last-child{text-align:left}
+.gr .re{margin:6px 0 0;color:var(--acc);font-size:15px}
+/* steps */
+.st{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:0}
+.st li{position:relative;padding:0 0 34px}
+.st li+li::before{content:"";display:block;width:1px;height:34px;margin:0 auto 18px;background:var(--line)}
+.st b{display:block;font:400 9px var(--wide);letter-spacing:.24em;color:var(--mute)}
+.st h4{margin:6px 0 2px;font:400 22px var(--disp)}
+.st p{margin:0;color:#4a4946}
+/* contact */
+address{margin:34px 0 0;font-style:normal;line-height:2}
+address b{display:block;font:400 11px var(--wide);letter-spacing:.3em;margin-bottom:4px}
+address a{text-decoration:none;border-bottom:1px solid var(--line)}
+.btn{display:inline-block;margin-top:34px;padding:16px 34px;border:1px solid var(--ink);font:400 10px var(--wide);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
+:root.L-ko .btn{font:500 14px var(--sans);letter-spacing:.06em}
+.btn:hover{background:var(--ink);color:var(--bg)}
+footer{padding:20px 20px 46px;text-align:center;font:400 8.5px/2 var(--wide);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+:root.L-ko footer{font:400 11px/2 var(--sans);letter-spacing:.04em}
+footer p{margin:0}
+@media(max-width:640px){
+ .sv{grid-template-columns:100%}
+ .sv .cream{right:0}
+ .sv .ld,.sv .dt,.sv .lbs{display:none}
+ .sv .cream{left:calc(var(--s) * 100%)}
+ .pc .ml{display:block}
+ .gr .rv{grid-template-columns:1fr;gap:2px}.gr .rv span{text-align:center!important}.gr .rv em{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sv *{transition:none!important}}
+</style></head>
+<body>
+<header class="top">
+ <a class="wm" href="#top"><i></i>ELMO</a>
+ <div class="lg" role="group" aria-label="Lingua / Language / 언어"><button id="l-it">IT</button><button id="l-en">EN</button><button id="l-ko">KO</button></div>
+</header>
+<main>
+<section class="hero" id="top">
+ <canvas id="px" aria-hidden="true"></canvas>
+ <noscript><img class="hfb" src="img/helmet.webp" alt=""></noscript>
+ <div class="hc">
+  <p class="k"><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></p>
+  <h1>ELMO</h1>
+  <p class="tg"><span class="it">Biblioteche private e interni su misura</span><span class="en">Private libraries and bespoke interiors</span><span class="ko">개인 도서관과 맞춤 인테리어</span></p>
+  <p class="pl">Firenze · Seoul</p>
+ </div>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="mente">
+ <p class="sl"><i></i><b>01</b> <span class="it">La mente</span><span class="en">The mind</span><span class="ko">마인드</span></p>
+ <h2><span class="it">Come l’elmo protegge la testa, una casa può proteggere chi vi pensa.</span><span class="en">As the helmet protects the head, a home can protect the one who thinks in it.</span><span class="ko">투구가 머리를 지키듯, 집은 그 안에서 생각하는 사람을 지킬 수 있습니다.</span></h2>
+ <ul class="kw">
+  <li><h4><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></h4><p><span class="it">Lo spazio chiude il rumore e lascia entrare solo la luce giusta.</span><span class="en">The room shuts out the noise and lets in only the right light.</span><span class="ko">공간이 소음을 막고 알맞은 빛만 들입니다.</span></p></li>
+  <li><h4><span class="it">Pensiero indomito</span><span class="en">Unyielding thought</span><span class="ko">굴하지 않는 사유</span></h4><p><span class="it">Forme che restano, non mode.</span><span class="en">Forms that last, not trends.</span><span class="ko">유행이 아니라 남는 형태.</span></p></li>
+  <li><h4><span class="it">Il potere dell’invisibile</span><span class="en">The power of the invisible</span><span class="ko">보이지 않는 것의 힘</span></h4><p><span class="it">Nessun nome, indirizzo o fotografia senza consenso.</span><span class="en">No names, addresses or photographs without consent.</span><span class="ko">동의 없이는 이름·주소·사진을 공개하지 않습니다.</span></p></li>
+ </ul>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="collezione">
+ <p class="sl"><i></i><b>02</b> <span class="it">Mobili e luce</span><span class="en">Furniture and light</span><span class="ko">가구와 조명</span></p>
+ <h2><span class="it">Mobili e luce per la biblioteca privata.</span><span class="en">Furniture and light for the private library.</span><span class="ko">개인 도서관을 위한 가구와 조명.</span></h2>
+ <p class="lead"><span class="it">Otto pezzi, ognuno con un segreto e la luce già dentro.</span><span class="en">Eight pieces, each with a secret and the light already inside.</span><span class="ko">여덟 점의 가구, 저마다 하나의 비밀과 그 안에 담긴 빛.</span></p>
+ <p class="hint"><span class="it">Metà materia, metà disegno: muovi il cursore sull’immagine.</span><span class="en">Half material, half drawing: move across the image.</span><span class="ko">반은 재료, 반은 도면 — 이미지 위에서 움직여 보세요.</span></p>
+ <div class="sp sm" aria-hidden="true"></div>
+ 
+<article class="pc" id="soglia">
+ <p class="no">01 / 08</p>
+ <h3>Soglia</h3>
+ <p class="ty"><span class="it">Porta-libreria a bilico</span><span class="en">Pivoting bookcase door</span><span class="ko">회전식 책장 비밀문</span></p>
+ <div class="sv" style="--a:4/5">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_soglia_A.webp" alt="Soglia — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_soglia_B.webp" alt="Soglia — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M39.14,47.43 L71.5,38.73 H74"/><path d="M45.54,49.97 L71.5,50.23 H74"/><path d="M43.13,53.29 L71.5,61.73 H74"/><path d="M33.66,74.52 L71.5,74.52 H74"/><path d="M33.63,88.92 L71.5,88.92 H74"/></svg>
+  <i class="dt" style="left:39.14%;top:47.43%"></i><i class="dt" style="left:45.54%;top:49.97%"></i><i class="dt" style="left:43.13%;top:53.29%"></i><i class="dt" style="left:33.66%;top:74.52%"></i><i class="dt" style="left:33.63%;top:88.92%"></i>
+  <div class="lbs"><p class="lb" style="top:38.73%"><span class="it">Cuoio</span><span class="en">Leather</span><span class="ko">가죽</span></p><p class="lb" style="top:50.23%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:61.73%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p><p class="lb" style="top:74.52%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:88.92%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Cuoio · Noce massello · Ferro brunito · Ottone · Bronzo brunito</span><span class="en">Leather · Solid walnut · Blackened steel · Brass fittings · Burnished bronze</span><span class="ko">가죽 · 호두나무 원목 · 흑철 · 황동 장석 · 청동</span></p>
+ <p class="se"><span class="it">La libreria ruota sul suo perno e apre lo studio nascosto.</span><span class="en">The bookcase turns on its pivot and opens the hidden study.</span><span class="ko">책장이 축을 따라 돌며 숨은 서재가 열립니다.</span></p>
+ <p class="dm">L 1000 · P 350 · H 2400 mm</p>
+</article><div class="sp sm" aria-hidden="true"></div>
+<article class="pc" id="mungap">
+ <p class="no">02 / 08</p>
+ <h3>Mungap</h3>
+ <p class="ty"><span class="it">Coppia di stipi bassi</span><span class="en">Pair of low document cabinets</span><span class="ko">쌍문갑</span></p>
+ <div class="sv" style="--a:5/4">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_mungap_A.webp" alt="Mungap — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_mungap_B.webp" alt="Mungap — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M57.51,57.49 L71.5,42.06 H74"/><path d="M50.64,58.82 L71.5,53.56 H74"/><path d="M57.11,59.77 L71.5,65.06 H74"/><path d="M51.52,61.15 L71.5,76.56 H74"/></svg>
+  <i class="dt" style="left:57.51%;top:57.49%"></i><i class="dt" style="left:50.64%;top:58.82%"></i><i class="dt" style="left:57.11%;top:59.77%"></i><i class="dt" style="left:51.52%;top:61.15%"></i>
+  <div class="lbs"><p class="lb" style="top:42.06%"><span class="it">Rovere fumé</span><span class="en">Smoked oak</span><span class="ko">훈연 참나무</span></p><p class="lb" style="top:53.56%"><span class="it">Paulonia</span><span class="en">Paulownia</span><span class="ko">오동나무</span></p><p class="lb" style="top:65.06%"><span class="it">Carta hanji</span><span class="en">Hanji paper</span><span class="ko">한지</span></p><p class="lb" style="top:76.56%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Rovere fumé · Paulonia · Carta hanji · Ottone</span><span class="en">Smoked oak · Paulownia · Hanji paper · Brass fittings</span><span class="ko">훈연 참나무 · 오동나무 · 한지 · 황동 장석</span></p>
+ <p class="se"><span class="it">Premi il piano: dietro il dorso sale il vano per le carte.</span><span class="en">Press the top: behind the back, the slot for papers rises.</span><span class="ko">상판을 누르면 등판 뒤로 서류 칸이 올라옵니다.</span></p>
+ <p class="dm">L 1600 (2 × 800) · P 380 · H 420 mm</p>
+</article><div class="sp sm" aria-hidden="true"></div>
+<article class="pc" id="seoan">
+ <p class="no">03 / 08</p>
+ <h3>Seoan</h3>
+ <p class="ty"><span class="it">Scrittoio dal piano scorrevole</span><span class="en">Writing desk with sliding top</span><span class="ko">상판이 밀리는 서안</span></p>
+ <div class="sv" style="--a:5/4">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_seoan_A.webp" alt="Seoan — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_seoan_B.webp" alt="Seoan — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18.17,23.18 L71.5,7.00 H74"/><path d="M40.06,25.38 L71.5,18.42 H74"/><path d="M40.56,26.72 L71.5,29.90 H74"/><path d="M36.39,31.18 L71.5,41.39 H74"/><path d="M36.39,31.21 L71.5,52.89 H74"/></svg>
+  <i class="dt" style="left:18.17%;top:23.18%"></i><i class="dt" style="left:40.06%;top:25.38%"></i><i class="dt" style="left:40.56%;top:26.72%"></i><i class="dt" style="left:36.39%;top:31.18%"></i><i class="dt" style="left:36.39%;top:31.21%"></i>
+  <div class="lbs"><p class="lb" style="top:7.00%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:18.42%"><span class="it">Cuoio</span><span class="en">Leather</span><span class="ko">가죽</span></p><p class="lb" style="top:29.90%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:41.39%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:52.89%"><span class="it">Marmo di Carrara</span><span class="en">Carrara marble</span><span class="ko">카라라 대리석</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Bronzo brunito · Cuoio · Ottone · Noce massello · Marmo di Carrara</span><span class="en">Burnished bronze · Leather · Brass fittings · Solid walnut · Carrara marble</span><span class="ko">청동 · 가죽 · 황동 장석 · 호두나무 원목 · 카라라 대리석</span></p>
+ <p class="se"><span class="it">Il piano di marmo scorre: sotto, il vano foderato in pelle.</span><span class="en">The marble top slides: beneath it, the leather-lined vault.</span><span class="ko">대리석 상판이 밀리고, 그 아래 가죽 비밀함이 드러납니다.</span></p>
+ <p class="dm">L 1500 · P 650 · H 750 mm</p>
+</article><div class="sp sm" aria-hidden="true"></div>
+<article class="pc" id="gak">
+ <p class="no">04 / 08</p>
+ <h3>Gakgesuri</h3>
+ <p class="ty"><span class="it">Stipo-cassaforte</span><span class="en">Strongbox cabinet</span><span class="ko">금고형 각게수리</span></p>
+ <div class="sv" style="--a:4/5">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_gak_A.webp" alt="Gakgesuri — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_gak_B.webp" alt="Gakgesuri — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M33.40,28.08 L71.5,24.75 H74"/><path d="M51.36,34.05 L71.5,36.25 H74"/><path d="M50.32,50.03 L71.5,47.74 H74"/><path d="M28.92,55.82 L71.5,59.24 H74"/></svg>
+  <i class="dt" style="left:33.40%;top:28.08%"></i><i class="dt" style="left:51.36%;top:34.05%"></i><i class="dt" style="left:50.32%;top:50.03%"></i><i class="dt" style="left:28.92%;top:55.82%"></i>
+  <div class="lbs"><p class="lb" style="top:24.75%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:36.25%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p><p class="lb" style="top:47.74%"><span class="it">Zelkova</span><span class="en">Zelkova</span><span class="ko">느티나무</span></p><p class="lb" style="top:59.24%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Ottone · Ferro brunito · Zelkova · Bronzo brunito</span><span class="en">Brass fittings · Blackened steel · Zelkova · Burnished bronze</span><span class="ko">황동 장석 · 흑철 · 느티나무 · 청동</span></p>
+ <p class="se"><span class="it">L’anta si apre: sei cassetti e una cassaforte in acciaio.</span><span class="en">The door opens: six drawers and a steel safe.</span><span class="ko">문이 열리면 서랍 여섯 개와 강철 금고.</span></p>
+ <p class="dm">L 600 · P 450 · H 900 mm</p>
+</article><div class="sp sm" aria-hidden="true"></div>
+<article class="pc" id="sabang">
+ <p class="no">05 / 08</p>
+ <h3>Sabang</h3>
+ <p class="ty"><span class="it">Étagère a quattro lati</span><span class="en">Four-sided étagère</span><span class="ko">사방탁자</span></p>
+ <div class="sv" style="--a:4/5">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_sabang_A.webp" alt="Sabang — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_sabang_B.webp" alt="Sabang — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M34.49,28.75 L71.5,28.75 H74"/><path d="M46.50,41.96 L71.5,41.96 H74"/><path d="M34.12,83.43 L71.5,83.43 H74"/></svg>
+  <i class="dt" style="left:34.49%;top:28.75%"></i><i class="dt" style="left:46.50%;top:41.96%"></i><i class="dt" style="left:34.12%;top:83.43%"></i>
+  <div class="lbs"><p class="lb" style="top:28.75%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p><p class="lb" style="top:41.96%"><span class="it">Frassino tinto nero</span><span class="en">Black-stained ash</span><span class="ko">흑색 물푸레나무</span></p><p class="lb" style="top:83.43%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Ferro brunito · Frassino tinto nero · Ottone</span><span class="en">Blackened steel · Black-stained ash · Brass fittings</span><span class="ko">흑철 · 흑색 물푸레나무 · 황동 장석</span></p>
+ <p class="se"><span class="it">La base ruota sul suo asse e scopre il vano.</span><span class="en">The base turns on its axis and uncovers the compartment.</span><span class="ko">받침이 축을 따라 돌며 비밀 칸이 드러납니다.</span></p>
+ <p class="dm">L 450 · P 450 · H 1700 mm</p>
+</article><div class="sp sm" aria-hidden="true"></div>
+<article class="pc" id="poltrona">
+ <p class="no">06 / 08</p>
+ <h3>Elmo</h3>
+ <p class="ty"><span class="it">Poltrona da lettura a guscio</span><span class="en">Hooded reading chair</span><span class="ko">투구형 독서 의자</span></p>
+ <div class="sv" style="--a:4/5">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_poltrona_A.webp" alt="Elmo — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_poltrona_B.webp" alt="Elmo — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M39.82,25.12 L71.5,25.12 H74"/><path d="M35.23,41.54 L71.5,38.03 H74"/><path d="M47.05,46.03 L71.5,49.54 H74"/><path d="M32.82,77.65 L71.5,75.45 H74"/><path d="M32.93,84.75 L71.5,86.95 H74"/></svg>
+  <i class="dt" style="left:39.82%;top:25.12%"></i><i class="dt" style="left:35.23%;top:41.54%"></i><i class="dt" style="left:47.05%;top:46.03%"></i><i class="dt" style="left:32.82%;top:77.65%"></i><i class="dt" style="left:32.93%;top:84.75%"></i>
+  <div class="lbs"><p class="lb" style="top:25.12%"><span class="it">Feltro di lana</span><span class="en">Wool felt</span><span class="ko">울 펠트</span></p><p class="lb" style="top:38.03%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:49.54%"><span class="it">Cuoio</span><span class="en">Leather</span><span class="ko">가죽</span></p><p class="lb" style="top:75.45%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:86.95%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Feltro di lana · Noce massello · Cuoio · Bronzo brunito · Ferro brunito</span><span class="en">Wool felt · Solid walnut · Leather · Burnished bronze · Blackened steel</span><span class="ko">울 펠트 · 호두나무 원목 · 가죽 · 청동 · 흑철</span></p>
+ <p class="se"><span class="it">Il guscio gira; dal bracciolo sale una lettera.</span><span class="en">The shell swivels; a letter rises from the armrest.</span><span class="ko">쉘이 돌고, 팔걸이 속에서 편지가 올라옵니다.</span></p>
+ <p class="dm">L 820 · P 900 · H 1330 mm</p>
+</article><div class="sp sm" aria-hidden="true"></div>
+<article class="pc" id="luna">
+ <p class="no">07 / 08</p>
+ <h3>Luna</h3>
+ <p class="ty"><span class="it">Lampada da lettura</span><span class="en">Reading lamp</span><span class="ko">독서등 루나</span></p>
+ <div class="sv" style="--a:4/5">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_luna_A.webp" alt="Luna — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_luna_B.webp" alt="Luna — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M36.16,37.34 L71.5,26.60 H74"/><path d="M36.16,37.61 L71.5,38.10 H74"/><path d="M33.84,39.36 L71.5,49.60 H74"/><path d="M33.27,83.51 L71.5,80.27 H74"/><path d="M34.98,88.52 L71.5,91.77 H74"/></svg>
+  <i class="dt" style="left:36.16%;top:37.34%"></i><i class="dt" style="left:36.16%;top:37.61%"></i><i class="dt" style="left:33.84%;top:39.36%"></i><i class="dt" style="left:33.27%;top:83.51%"></i><i class="dt" style="left:34.98%;top:88.52%"></i>
+  <div class="lbs"><p class="lb" style="top:26.60%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:38.10%"><span class="it">Gesso bianco</span><span class="en">White plaster</span><span class="ko">백색 석고</span></p><p class="lb" style="top:49.60%"><span class="it">LED 2700 K</span><span class="en">LED 2700 K</span><span class="ko">LED 2700 K</span></p><p class="lb" style="top:80.27%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:91.77%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Ottone · Gesso bianco · LED 2700 K · Bronzo brunito · Ferro brunito</span><span class="en">Brass fittings · White plaster · LED 2700 K · Burnished bronze · Blackened steel</span><span class="ko">황동 장석 · 백색 석고 · LED 2700 K · 청동 · 흑철</span></p>
+ <p class="se"><span class="it">Svita la colonna: nella base, un piccolo vano.</span><span class="en">Unscrew the column: in the base, a small compartment.</span><span class="ko">기둥을 돌려 풀면 받침 속 작은 칸이 나옵니다.</span></p>
+ <p class="dm">Ø 360 · H 1450 mm</p>
+</article><div class="sp sm" aria-hidden="true"></div>
+<article class="pc" id="scala">
+ <p class="no">08 / 08</p>
+ <h3>Scala</h3>
+ <p class="ty"><span class="it">Scala da biblioteca a scomparsa</span><span class="en">Disappearing library ladder</span><span class="ko">사라지는 서가 사다리</span></p>
+ <div class="sv" style="--a:4/5">
+  <div class="cream"></div>
+  <div class="im">
+   <img class="A" src="img/x_scala_A.webp" alt="Scala — render" loading="lazy" decoding="async">
+   <img class="B" src="img/x_scala_B.webp" alt="Scala — drawing" loading="lazy" decoding="async">
+   <span class="bar"></span>
+  </div>
+  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M36.54,23.37 L71.5,23.37 H74"/><path d="M56.60,51.08 L71.5,51.08 H74"/><path d="M40.82,69.28 L71.5,63.64 H74"/><path d="M46.80,72.56 L71.5,75.14 H74"/><path d="M27.05,83.59 L71.5,86.64 H74"/></svg>
+  <i class="dt" style="left:36.54%;top:23.37%"></i><i class="dt" style="left:56.60%;top:51.08%"></i><i class="dt" style="left:40.82%;top:69.28%"></i><i class="dt" style="left:46.80%;top:72.56%"></i><i class="dt" style="left:27.05%;top:83.59%"></i>
+  <div class="lbs"><p class="lb" style="top:23.37%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:51.08%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:63.64%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:75.14%"><span class="it">Ottone dorato</span><span class="en">Gilt brass</span><span class="ko">도금 황동</span></p><p class="lb" style="top:86.64%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p></div>
+ </div>
+ <p class="ml"><span class="it">Bronzo brunito · Noce massello · Ottone · Ottone dorato · Ferro brunito</span><span class="en">Burnished bronze · Solid walnut · Brass fittings · Gilt brass · Blackened steel</span><span class="ko">청동 · 호두나무 원목 · 황동 장석 · 도금 황동 · 흑철</span></p>
+ <p class="se"><span class="it">La scala corre sul binario ed entra nella nicchia: resta una linea.</span><span class="en">The ladder runs along the rail into the niche: only a line remains.</span><span class="ko">사다리가 레일을 따라 벽감으로 들어가 선 하나만 남습니다.</span></p>
+ <p class="dm">H 2700 mm</p>
+</article>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="grammatiche">
+ <p class="sl"><i></i><b>03</b> <span class="it">Due grammatiche</span><span class="en">Two grammars</span><span class="ko">두 문법</span></p>
+ <h2><span class="it">Lo studiolo italiano e il sarangbang coreano: due stanze chiuse per pensare.</span><span class="en">The Italian studiolo and the Korean sarangbang: two closed rooms for thinking.</span><span class="ko">이탈리아의 스투디올로와 한국의 사랑방, 생각하기 위한 두 개의 닫힌 방.</span></h2>
+ <p class="vs"><span>Italia</span><em>×</em><span>Corea</span></p>
+ <ul class="gr"><li><p class="rk"><span class="it">Materia</span><span class="en">Material</span><span class="ko">재료</span></p><p class="rv"><span><span class="it">Marmo, noce, bronzo</span><span class="en">Marble, walnut, bronze</span><span class="ko">대리석·호두나무·청동</span></span><em>×</em><span><span class="it">Pino, hanji, lacca</span><span class="en">Pine, hanji, lacquer</span><span class="ko">소나무·한지·옻칠</span></span></p><p class="re">→ <span class="it">Pietra e legno insieme</span><span class="en">Stone and wood together</span><span class="ko">돌과 나무를 함께</span></p></li><li><p class="rk"><span class="it">Mobili</span><span class="en">Furniture</span><span class="ko">가구</span></p><p class="rv"><span><span class="it">Alti, per sedersi</span><span class="en">Tall, for chairs</span><span class="ko">높은 가구, 의자 생활</span></span><em>×</em><span><span class="it">Bassi, a terra</span><span class="en">Low, on the floor</span><span class="ko">낮은 가구, 좌식 생활</span></span></p><p class="re">→ <span class="it">Proporzioni basse ad altezza di sedia</span><span class="en">Low proportions at chair height</span><span class="ko">의자 높이의 낮은 비례</span></p></li><li><p class="rk"><span class="it">Metallo</span><span class="en">Metal</span><span class="ko">금속</span></p><p class="rv"><span><span class="it">Bronzo fuso</span><span class="en">Cast bronze</span><span class="ko">주조 청동</span></span><em>×</em><span><span class="it">Ferramenta in ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></span></p><p class="re">→ <span class="it">La cerniera diventa ornamento</span><span class="en">The hinge becomes ornament</span><span class="ko">경첩이 장식이 됩니다</span></p></li><li><p class="rk"><span class="it">Luce</span><span class="en">Light</span><span class="ko">빛</span></p><p class="rv"><span><span class="it">Chiaroscuro</span><span class="en">Chiaroscuro</span><span class="ko">키아로스쿠로</span></span><em>×</em><span><span class="it">Luce filtrata dall’hanji</span><span class="en">Light through hanji</span><span class="ko">한지로 거른 빛</span></span></p><p class="re">→ <span class="it">2700 K dentro i mobili</span><span class="en">2700 K inside the furniture</span><span class="ko">가구 안의 2700K</span></p></li></ul>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="metodo">
+ <p class="sl"><i></i><b>04</b> <span class="it">Metodo</span><span class="en">Method</span><span class="ko">작업 방식</span></p>
+ <h2><span class="it">Cinque passi, un solo interlocutore.</span><span class="en">Five steps, one point of contact.</span><span class="ko">다섯 단계, 한 명의 담당자.</span></h2>
+ <ol class="st"><li><b>01</b><h4><span class="it">Ascolto</span><span class="en">Listening</span><span class="ko">경청</span></h4><p><span class="it">Come leggi, cosa custodisci, chi può entrare.</span><span class="en">How you read, what you keep, who may enter.</span><span class="ko">어떻게 읽고, 무엇을 간직하고, 누가 들어올 수 있는지.</span></p></li><li><b>02</b><h4><span class="it">Concetto</span><span class="en">Concept</span><span class="ko">개념</span></h4><p><span class="it">La stanza scritta prima di essere disegnata.</span><span class="en">The room written before it is drawn.</span><span class="ko">그리기 전에 글로 쓰는 방.</span></p></li><li><b>03</b><h4><span class="it">Materia</span><span class="en">Material</span><span class="ko">재료</span></h4><p><span class="it">Legno, pietra e metallo tra le mani.</span><span class="en">Wood, stone and metal in your hands.</span><span class="ko">나무·돌·금속 견본을 직접 손에.</span></p></li><li><b>04</b><h4><span class="it">Bottega</span><span class="en">Workshop</span><span class="ko">공방</span></h4><p><span class="it">Con artigiani a Firenze e in Corea.</span><span class="en">With craftsmen in Florence and Korea.</span><span class="ko">피렌체와 한국의 장인과 함께.</span></p></li><li><b>05</b><h4><span class="it">Archivio</span><span class="en">Archive</span><span class="ko">기록</span></h4><p><span class="it">Disegni consegnati solo a te.</span><span class="en">Drawings delivered to you alone.</span><span class="ko">도면은 오직 고객에게만.</span></p></li></ol>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="discrezione">
+ <p class="sl"><i></i><b>05</b> <span class="it">Discrezione</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></p>
+ <h2><span class="it">Ciò che costruiamo per te resta tuo.</span><span class="en">What we build for you stays yours.</span><span class="ko">당신을 위해 지은 것은 당신의 것으로 남습니다.</span></h2>
+ <p class="lead"><span class="it">Accordo di riservatezza prima della prima visita. Nessun nome, indirizzo o fotografia pubblicati.</span><span class="en">A confidentiality agreement before the first visit. No names, addresses or photographs published.</span><span class="ko">첫 방문 전 비밀유지 약정. 이름·주소·사진은 공개하지 않습니다.</span></p>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="contatti">
+ <p class="sl"><i></i><b>06</b> <span class="it">Contatto</span><span class="en">Contact</span><span class="ko">문의</span></p>
+ <h2><span class="it">Su appuntamento.</span><span class="en">By appointment.</span><span class="ko">예약제로 만납니다.</span></h2>
+ <address><b>ELMO COMPANY</b>Seungwan Cho<br><a href="mailto:m48a2c999@gmail.com">m48a2c999@gmail.com</a><br><a href="tel:+821027012971">+82 10 2701 2971</a><br>Firenze · Seoul</address>
+ <a class="btn" href="mailto:m48a2c999@gmail.com?subject=ELMO%20%E2%80%94%20Biblioteca%20privata"><span class="it">Scrivici</span><span class="en">Write to us</span><span class="ko">문의하기</span></a>
+</section>
+<div class="sp end" aria-hidden="true"></div>
+</main>
+<footer>
+ <p>© 2027 ELMO COMPANY</p>
+ <p><span class="it">Elmo: barbuta, Milano c. 1475 — The Metropolitan Museum of Art (CC0). Disegni e modelli: ELMO.</span><span class="en">Helmet: barbuta, Milan c. 1475 — The Metropolitan Museum of Art (CC0). Drawings and models: ELMO.</span><span class="ko">투구: 바르부타, 밀라노 1475년경 — 메트로폴리탄 미술관(CC0). 도면·모형: ELMO.</span></p>
+ <p><a href="index.html"><span class="it">Versione completa</span><span class="en">Full version</span><span class="ko">전체 버전</span></a></p>
+</footer>
+<script>
+(function(){
+/* language */
+var R=document.documentElement,L=['it','en','ko'];
+function setL(l){L.forEach(function(x){R.classList.toggle('L-'+x,x===l&&x!=='it');document.getElementById('l-'+x).setAttribute('aria-pressed',x===l)});R.lang=l;try{localStorage.setItem('elmo-lang',l)}catch(e){}}
+var s=null;try{s=localStorage.getItem('elmo-lang')}catch(e){}
+if(!s){var n=(navigator.language||'it').slice(0,2);s=L.indexOf(n)>=0?n:'en'}
+setL(s);L.forEach(function(x){document.getElementById('l-'+x).onclick=function(){setL(x)}});
+/* split viewers */
+document.querySelectorAll('.sv').forEach(function(sv){
+ var im=sv.querySelector('.im'),down=false;
+ function at(e){var r=im.getBoundingClientRect();var v=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));sv.style.setProperty('--s',v.toFixed(3))}
+ im.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||down)at(e)});
+ im.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){sv.classList.add('drag');at(e)}});
+ im.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){sv.classList.remove('drag');sv.style.setProperty('--s',.5)}});
+ im.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){down=true;sv.classList.add('drag');at(e)}});
+ window.addEventListener('pointerup',function(){if(down){down=false;sv.classList.remove('drag')}});
+});
+/* particle-network helmet */
+var cv=document.getElementById('px');if(!cv||!cv.getContext)return;
+var ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var img=new Image();img.src='img/helmet.webp';
+var P=[],N=[],EG=[],W=0,H=0,DPR=1,sc=1,cx=0,cy=0,t0=0,run=true,mx=-9,my=-9;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+img.onload=function(){
+ var w0=200,h0=Math.round(200*img.height/img.width),c=document.createElement('canvas');c.width=w0;c.height=h0;
+ var g=c.getContext('2d');g.drawImage(img,0,0,w0,h0);var d=g.getImageData(0,0,w0,h0).data;
+ var r=rng(7),ar=w0/h0,dx=.99,dy=-.12,px=-dy,py=dx,n=window.innerWidth<700?8000:14000;
+ for(var i=0;i<n;i++){
+  var x=r()*w0,y=r()*h0,k=((y|0)*w0+(x|0))*4;if(d[k+3]<140)continue;
+  var lum=(d[k]+d[k+1]+d[k+2])/765,dark=1-lum;
+  var ed=0;for(var q2=0;q2<4;q2++){var ex=x+[2.5,-2.5,0,0][q2],ey=y+[0,0,2.5,-2.5][q2];if(ex<0||ey<0||ex>=w0||ey>=h0||d[((ey|0)*w0+(ex|0))*4+3]<140)ed=1}
+  if(!ed&&r()>.72+.28*dark)continue;
+  var X=(x/w0-.5)*ar,Y=y/h0-.5,sv=X*dx+Y*dy,tt=Math.min(1,Math.max(0,(sv-.14)/.28));
+  if(tt>0&&r()<tt*.72)continue;
+  var push=Math.pow(tt,1.7)*.62+r()*.08*tt,jit=(r()-.5)*.2*tt;
+  var o={x:X+dx*push+px*jit,y:Y+dy*push+py*jit,r:(ed?1.3:(.8+.75*dark*dark))*(1-.45*tt),t:tt,ph:r()*6.28,sx:(r()-.5)*2.4+dx*1.2,sy:(r()-.5)*2.4+dy*1.2};
+  if(tt>.15&&r()<.1*tt){o.node=1;o.r=1.4+r()*2.6;o.w=r()<.45;N.push(o)}else P.push(o);
+ }
+ /* free plume nodes */
+ for(var j=0;j<190;j++){var a=r(),b=(r()-.5);var bx=.2+.15*r(),by=-.05-.3*r();var L2=.3+a*.5;
+  N.push({x:bx*.4+dx*L2+px*b*.55*(.3+a),y:by*.4+dy*L2+py*b*.55*(.3+a),r:.8+r()*2.8,w:r()<.5,t:1,ph:r()*6.28,node:1,sx:(r()-.5)*2+dx,sy:(r()-.5)*2+dy});}
+ /* fine dust */
+ for(var j=0;j<420;j++){var a=r(),b=(r()-.5);var L3=.15+a*.7;P.push({x:.18+dx*L3+px*b*.7*(.2+a),y:-.15+dy*L3+py*b*.7*(.2+a),r:.35+r()*.9,t:1,ph:r()*6.28,sx:(r()-.5)*2,sy:(r()-.5)*2})}
+ /* edges: each node to nearest 3 within reach */
+ for(var i=0;i<N.length;i++){var best=[];for(var k2=0;k2<N.length;k2++){if(k2===i)continue;var ddx=N[i].x-N[k2].x,ddy=N[i].y-N[k2].y,q=ddx*ddx+ddy*ddy;if(q<.028)best.push([q,k2])}
+  best.sort(function(a,b){return a[0]-b[0]});best.slice(0,3).forEach(function(e){if(e[1]>i||best.length<2)EG.push([i,e[1]])})}
+ size();t0=performance.now();requestAnimationFrame(loop);
+};
+function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;
+ sc=Math.min(H*.52,W*.62*img.height/img.width);if(W<700)sc=Math.min(H*.42,W*.8*img.height/img.width);cx=W*(W<700?.4:.46);cy=H*(W<700?.4:.43)}
+window.addEventListener('resize',function(){if(P.length)size()});
+cv.addEventListener('pointermove',function(e){var b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});
+cv.addEventListener('pointerleave',function(){mx=my=-9e3});
+if('IntersectionObserver'in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(loop)}run=v}).observe(cv);
+function ease(x){return 1-Math.pow(1-x,3)}
+function pos(o,T,intro){
+ var k=RM?1:ease(Math.min(1,Math.max(0,(intro-o.t*.5)/1.0)));
+ var w=RM?0:(.002+.012*o.t);
+ var x=o.x+Math.sin(T*.45+o.ph)*w+(1-k)*o.sx*.35,y=o.y+Math.cos(T*.38+o.ph*1.3)*w+(1-k)*o.sy*.35;
+ var X=cx+x*sc,Y=cy+y*sc;
+ if(mx>-1e3){var ex=X-mx,ey=Y-my,q=ex*ex+ey*ey,R2=(sc*.16)*(sc*.16);if(q<R2){var f=(1-q/R2)*sc*.035*(.3+o.t);var m=Math.sqrt(q)||1;X+=ex/m*f;Y+=ey/m*f}}
+ return [X,Y];
+}
+function loop(now){
+ if(!run)return;var T=(now-t0)/1000,intro=Math.min(1.6,T/1.4);
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+ var NP=N.map(function(o){return pos(o,T,intro)});
+ ctx.lineWidth=.6;ctx.strokeStyle='rgba(28,28,27,.42)';ctx.beginPath();
+ for(var i=0;i<EG.length;i++){var a=NP[EG[i][0]],b=NP[EG[i][1]];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}ctx.stroke();
+ ctx.fillStyle='#1c1c1b';ctx.beginPath();
+ var u=sc/560;
+ for(var i=0;i<P.length;i++){var o=P[i],p=pos(o,T,intro),rr=o.r*u*1.15;ctx.moveTo(p[0]+rr,p[1]);ctx.arc(p[0],p[1],rr,0,6.2832)}
+ for(var i=0;i<N.length;i++){if(N[i].w)continue;var p=NP[i],rr=N[i].r*u*1.2;ctx.moveTo(p[0]+rr,p[1]);ctx.arc(p[0],p[1],rr,0,6.2832)}
+ ctx.fill();
+ ctx.fillStyle='#fbfbfa';ctx.strokeStyle='rgba(28,28,27,.55)';ctx.lineWidth=.7;ctx.beginPath();
+ for(var i=0;i<N.length;i++){if(!N[i].w)continue;var p=NP[i],rr=N[i].r*u*1.3;ctx.moveTo(p[0]+rr,p[1]);ctx.arc(p[0],p[1],rr,0,6.2832)}
+ ctx.fill();ctx.stroke();
+ if(RM)return;requestAnimationFrame(loop);
+}
+})();
+</script></body></html>
