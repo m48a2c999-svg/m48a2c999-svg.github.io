@@ -68,6 +68,38 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;margin:0}
 @media(max-width:760px){.s3.s3-static .s3-stick{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.s3{height:auto}.s3-stick{position:relative;height:auto;min-height:100vh}.s3 canvas{position:relative;height:70vh}.s3-ui{position:relative;left:auto;bottom:auto;padding:6vh 6vw 10vh;width:auto}.s3-sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}.s3-st{grid-area:auto;opacity:1;visibility:visible;transform:none}.s3-tk,.s3-hint{display:none}.s3-ui::before{display:none}}
 
+
+.f3d{position:fixed;inset:0;z-index:200;background:#0b0b0a;color:var(--ink);display:grid;grid-template-rows:auto 1fr auto}
+.f3d[hidden]{display:none}
+html.f3d-lock{overflow:hidden}
+.f3d-stage{position:absolute;inset:0}
+.f3d-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.f3d-stage canvas:active{cursor:grabbing}
+.f3d-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.f3d-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(18px,3vw,36px) clamp(20px,4vw,56px);pointer-events:none}
+.f3d-top>*{pointer-events:auto}
+.f3d-no{margin:0 0 10px;font:400 12px var(--sans);letter-spacing:.16em;color:var(--accent)}
+.f3d-h h2{margin:0;font:300 clamp(40px,5vw,72px)/1 var(--serif)}
+.f3d-ty{margin:10px 0 0;font:italic 300 clamp(18px,1.6vw,22px) var(--serif);color:#bdb8af}
+.f3d-x{width:48px;height:48px;border-radius:50%;border:1px solid rgba(233,229,221,.35);background:rgba(11,11,10,.6);color:var(--ink);font:300 28px/1 var(--sans);cursor:pointer}
+.f3d-x:hover{border-color:var(--ink)}
+.f3d-bar{position:relative;z-index:1;grid-row:3;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px clamp(20px,3vw,44px);padding:22px clamp(20px,4vw,56px) clamp(20px,3vw,32px);background:linear-gradient(to top,rgba(11,11,10,.95) 60%,rgba(11,11,10,0))}
+.f3d-ctl{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.f3d-play{font:400 14px var(--sans);letter-spacing:.04em;color:var(--bg);background:var(--accent);border:1px solid var(--accent);padding:13px 22px;min-height:46px;cursor:pointer}
+.f3d-play .c{display:none}.f3d-play[aria-pressed=true] .o{display:none}.f3d-play[aria-pressed=true] .c{display:inline}
+.f3d-play[aria-pressed=true]{background:none;color:var(--accent)}
+.f3d-sl{display:flex;align-items:center;gap:12px;font:400 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.f3d-t{width:min(220px,40vw);accent-color:#c9a86e}
+.f3d-m{margin:0;font:300 clamp(17px,1.4vw,20px)/1.45 var(--serif);color:#9a958c;transition:color .6s}
+.f3d-open-state .f3d-m{color:var(--accent)}
+.f3d-nav{display:flex;align-items:center;gap:6px}
+.f3d-nav>button,.f3d-dots button{min-width:40px;min-height:40px;background:none;border:1px solid transparent;color:var(--mute);font:400 13px var(--sans);cursor:pointer}
+.f3d-nav>button:hover,.f3d-dots button:hover{color:var(--ink)}
+.f3d-dots{display:flex}
+.f3d-dots button[aria-current=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.f3d-hint{grid-column:1/-1;margin:0;font:400 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6f6b64}
+.f3d :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){.f3d-bar{grid-template-columns:1fr}.f3d-dots{display:none}.f3d-nav{justify-content:space-between}.f3d-ctl{gap:14px}}
 </style>
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
 </head>
@@ -316,6 +348,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0
 dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
 .rv{font:400 14px var(--sans);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .3s,color .3s}
 .rv:hover,.rv[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bts{display:flex;flex-wrap:wrap;gap:10px}
+.m3d{font:400 14px var(--sans);letter-spacing:.04em;color:var(--accent);background:none;border:1px solid var(--accent);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .3s,color .3s}
+.m3d:hover{background:var(--accent);color:var(--bg)}
+.no-webgl .m3d{display:none}
 .note{font-size:13px;color:var(--mute);margin:28px 0 0}
 @media(max-width:860px){.pc,.col .intro{grid-template-columns:1fr} .pc.rev .stage{order:0}}
 </style>
@@ -341,7 +377,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>L 1000 · P 350 · H 2400 mm</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">Il munjibang (문지방), la soglia della casa coreana: il confine tra il mondo e il pensiero.</span><span class="en">The Korean munjibang (문지방), the threshold between the world and thought.</span><span class="ko">한옥의 문지방 — 바깥과 사유의 방을 가르는 경계.</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="soglia"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
 <article class="pc rev" id="mungap">
@@ -359,7 +395,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>L 1600 (2 × 800) · P 380 · H 420 mm</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">Il mungap, lo stipo basso dello studio coreano, spesso in coppia.</span><span class="en">The mungap, the Korean scholar’s low cabinet, often made as a pair.</span><span class="ko">사랑방의 문갑, 흔히 한 쌍으로 짠다.</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="mungap"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
 <article class="pc" id="seoan">
@@ -377,7 +413,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>L 1500 · P 650 · H 750 mm</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">Il seoan e il gyeongsang, i tavoli da lettura dalle estremità arrotolate.</span><span class="en">The seoan and gyeongsang, reading tables with scrolled ends.</span><span class="ko">서안·경상 — 끝이 말린 책상.</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="seoan"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
 <article class="pc rev" id="gak">
@@ -395,7 +431,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>L 600 · P 450 · H 900 mm</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">Il gakgesuri, lo stipo forte di mercanti e letterati, rivestito di ferramenta.</span><span class="en">The gakgesuri, the merchant’s and scholar’s strongbox clad in metal fittings.</span><span class="ko">각게수리 — 장석으로 무장한 귀중품 궤.</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="gak"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
 <article class="pc" id="sabang">
@@ -413,7 +449,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>L 450 · P 450 · H 1700 mm</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">Il sabang-takja, la scaffalatura aperta dello studio coreano.</span><span class="en">The sabang-takja, the open étagère of the Korean study.</span><span class="ko">사방탁자 — 사랑방의 열린 진열 가구.</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="sabang"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
 <article class="pc rev" id="poltrona">
@@ -431,7 +467,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>L 820 · P 900 · H 1330 mm</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">La barbuta milanese del XV secolo: protezione come forma.</span><span class="en">The 15th-century Milanese barbuta: protection as form.</span><span class="ko">15세기 밀라노 바르부타 — 보호가 곧 형태.</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="poltrona"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
 <article class="pc" id="luna">
@@ -449,7 +485,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>Ø 360 · H 1450 mm</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">Il chiaro di luna attraverso la carta hanji delle finestre coreane.</span><span class="en">Moonlight through the hanji paper of Korean windows.</span><span class="ko">한지 창호에 스미는 달빛.</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="luna"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
 <article class="pc rev" id="scala">
@@ -467,7 +503,7 @@ dt{color:var(--mute)} dd{margin:0;color:#cfcac1}
    <dt><span class="it">Misure</span><span class="en">Size</span><span class="ko">치수</span></dt><dd>H 2700 mm · binario a misura</dd>
    <dt><span class="it">Radice</span><span class="en">Root</span><span class="ko">근원</span></dt><dd><span class="it">Le scale delle biblioteche rinascimentali; l’intarsio come in Corea il sanggam.</span><span class="en">Renaissance library ladders; inlay as in Korean sanggam.</span><span class="ko">르네상스 도서관의 사다리, 그리고 상감(象嵌).</span></dd>
   </dl>
-  <button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button>
+  <div class="bts"><button class="rv" type="button" aria-pressed="false"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 보기</span></button><button class="m3d" type="button" data-f3d="scala"><span class="it">Muovi in 3D</span><span class="en">Move it in 3D</span><span class="ko">3D로 움직여 보기</span></button></div>
  </div>
 </article>
  <p class="note"><span class="it">Disegni di concetto, misure indicative. Ogni pezzo si realizza su misura con artigiani fiorentini.</span><span class="en">Concept drawings, indicative sizes. Every piece is made to measure with Florentine craftsmen.</span><span class="ko">개념 도면이며 치수는 참고용입니다. 모든 가구는 피렌체 장인과 맞춤 제작합니다.</span></p>
@@ -1078,5 +1114,26 @@ window.__s3 = { cam: camera, set: p => { target = cur = p; apply(p); renderer.re
 
 </script>
 <script>setTimeout(function(){var s=document.getElementById('studiolo');if(s&&!s.classList.contains('s3-ready'))s.classList.add('s3-static')},5000)</script>
+
+<div class="f3d" id="f3d" hidden role="dialog" aria-modal="true" aria-label="Collezione Invisibile — 3D">
+ <div class="f3d-stage"><canvas aria-label="Modello 3D · 3D model · 3D 모형"></canvas><p class="f3d-load"><span class="it">Caricamento del modello…</span><span class="en">Loading the model…</span><span class="ko">모형을 불러오는 중…</span></p></div>
+ <div class="f3d-top"><div class="f3d-h"><p class="f3d-no">01 / 08</p><h2>Soglia</h2><p class="f3d-ty"><span class="it">Porta-libreria a bilico</span><span class="en">Pivoting bookcase door</span><span class="ko">회전식 책장 비밀문</span></p></div><div class="f3d-h" hidden><p class="f3d-no">02 / 08</p><h2>Mungap</h2><p class="f3d-ty"><span class="it">Coppia di stipi bassi</span><span class="en">Pair of low document cabinets</span><span class="ko">쌍문갑</span></p></div><div class="f3d-h" hidden><p class="f3d-no">03 / 08</p><h2>Seoan</h2><p class="f3d-ty"><span class="it">Scrittoio dal piano scorrevole</span><span class="en">Writing desk with sliding top</span><span class="ko">상판이 밀리는 서안</span></p></div><div class="f3d-h" hidden><p class="f3d-no">04 / 08</p><h2>Gakgesuri</h2><p class="f3d-ty"><span class="it">Stipo-cassaforte</span><span class="en">Strongbox cabinet</span><span class="ko">금고형 각게수리</span></p></div><div class="f3d-h" hidden><p class="f3d-no">05 / 08</p><h2>Sabang</h2><p class="f3d-ty"><span class="it">Étagère a quattro lati</span><span class="en">Four-sided étagère</span><span class="ko">사방탁자</span></p></div><div class="f3d-h" hidden><p class="f3d-no">06 / 08</p><h2>Elmo</h2><p class="f3d-ty"><span class="it">Poltrona da lettura a guscio</span><span class="en">Hooded reading chair</span><span class="ko">투구형 독서 의자</span></p></div><div class="f3d-h" hidden><p class="f3d-no">07 / 08</p><h2>Luna</h2><p class="f3d-ty"><span class="it">Lampada da lettura</span><span class="en">Reading lamp</span><span class="ko">독서등 루나</span></p></div><div class="f3d-h" hidden><p class="f3d-no">08 / 08</p><h2>Scala</h2><p class="f3d-ty"><span class="it">Scala da biblioteca a scomparsa</span><span class="en">Disappearing library ladder</span><span class="ko">사라지는 서가 사다리</span></p></div><button class="f3d-x" type="button" aria-label="Chiudi / Close / 닫기">×</button></div>
+ <div class="f3d-bar">
+  <div class="f3d-ctl">
+   <button class="f3d-play" type="button" aria-pressed="false"><span class="o"><span class="it">Rivela il segreto</span><span class="en">Reveal the secret</span><span class="ko">비밀 열기</span></span><span class="c"><span class="it">Richiudi</span><span class="en">Close it again</span><span class="ko">다시 닫기</span></span></button>
+   <label class="f3d-sl"><span class="f3d-sll"><span class="it">Meccanismo</span><span class="en">Mechanism</span><span class="ko">메커니즘</span></span><input class="f3d-t" type="range" min="0" max="100" value="0"></label>
+  </div>
+  <p class="f3d-m"><span class="it">La libreria ruota sul suo perno e apre lo studio nascosto.</span><span class="en">The bookcase turns on its pivot and opens the hidden study.</span><span class="ko">책장이 축을 따라 돌며 숨은 서재가 열립니다.</span></p><p class="f3d-m" hidden><span class="it">Premi il piano: dietro il dorso sale il vano per le carte.</span><span class="en">Press the top: behind the back, the slot for papers rises.</span><span class="ko">상판을 누르면 등판 뒤로 서류 칸이 올라옵니다.</span></p><p class="f3d-m" hidden><span class="it">Il piano di marmo scorre: sotto, il vano foderato in pelle.</span><span class="en">The marble top slides: beneath it, the leather-lined vault.</span><span class="ko">대리석 상판이 밀리고, 그 아래 가죽 비밀함이 드러납니다.</span></p><p class="f3d-m" hidden><span class="it">L’anta si apre: sei cassetti e una cassaforte in acciaio.</span><span class="en">The door opens: six drawers and a steel safe.</span><span class="ko">문이 열리면 서랍 여섯 개와 강철 금고.</span></p><p class="f3d-m" hidden><span class="it">La base ruota sul suo asse e scopre il vano.</span><span class="en">The base turns on its axis and uncovers the compartment.</span><span class="ko">받침이 축을 따라 돌며 비밀 칸이 드러납니다.</span></p><p class="f3d-m" hidden><span class="it">Il guscio gira; dal bracciolo sale una lettera.</span><span class="en">The shell swivels; a letter rises from the armrest.</span><span class="ko">쉘이 돌고, 팔걸이 속에서 편지가 올라옵니다.</span></p><p class="f3d-m" hidden><span class="it">Svita la colonna: nella base, un piccolo vano.</span><span class="en">Unscrew the column: in the base, a small compartment.</span><span class="ko">기둥을 돌려 풀면 받침 속 작은 칸이 나옵니다.</span></p><p class="f3d-m" hidden><span class="it">La scala corre sul binario ed entra nella nicchia: resta una linea.</span><span class="en">The ladder runs along the rail into the niche: only a line remains.</span><span class="ko">사다리가 레일을 따라 벽감으로 들어가 선 하나만 남습니다.</span></p>
+  <div class="f3d-nav"><button class="f3d-prev" type="button" aria-label="Precedente / Previous / 이전">←</button><div class="f3d-dots"><button type="button" aria-label="Soglia" aria-current="true"><span>01</span></button><button type="button" aria-label="Mungap" aria-current="false"><span>02</span></button><button type="button" aria-label="Seoan" aria-current="false"><span>03</span></button><button type="button" aria-label="Gakgesuri" aria-current="false"><span>04</span></button><button type="button" aria-label="Sabang" aria-current="false"><span>05</span></button><button type="button" aria-label="Elmo" aria-current="false"><span>06</span></button><button type="button" aria-label="Luna" aria-current="false"><span>07</span></button><button type="button" aria-label="Scala" aria-current="false"><span>08</span></button></div><button class="f3d-next" type="button" aria-label="Successivo / Next / 다음">→</button></div>
+  <p class="f3d-hint"><span class="it">Trascina per ruotare · rotella o due dita per lo zoom</span><span class="en">Drag to rotate · scroll or pinch to zoom</span><span class="ko">드래그로 회전 · 스크롤·두 손가락으로 확대</span></p>
+ </div>
+</div>
+<script>
+(function(){var ok=false;try{var c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
+if(!ok){document.documentElement.classList.add('no-webgl');return}
+var mod=null;function go(id){var b=document.getElementById('f3d');b.hidden=false;document.documentElement.classList.add('f3d-lock');
+ (mod||(mod=import('./js/furn3d.js'))).then(function(){window.__F3D.open(id)}).catch(function(e){b.hidden=true;document.documentElement.classList.remove('f3d-lock');console.error(e)})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-f3d]');if(b){e.preventDefault();go(b.getAttribute('data-f3d'))}});})();
+</script>
 </body>
 </html>
