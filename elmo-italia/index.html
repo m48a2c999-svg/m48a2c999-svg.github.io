@@ -99,6 +99,14 @@ html.f3d-lock{overflow:hidden}
 .f3d-dots button[aria-current=true]{color:var(--accent);border-bottom-color:var(--accent)}
 .f3d-hint{grid-column:1/-1;margin:0;font:400 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6f6b64}
 .f3d :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+
+.hv3d{position:absolute;opacity:0;transition:opacity .5s ease;pointer-events:none;z-index:1}
+.stage.hv-on .hv3d{opacity:1}
+.stage.hv-on>.va,.stage.hv-on>.vb{opacity:0!important;transition:opacity .35s ease}
+.stage.hv-on .ca{display:none}.stage.hv-on .cb{display:inline;color:var(--accent)}
+.stage .hv-hint{position:absolute;right:16px;bottom:14px;font-size:12px;letter-spacing:.08em;color:var(--mute);transition:opacity .4s}
+.stage.hv-on .hv-hint{opacity:0}
+@media (hover:none),(pointer:coarse){.stage .hv-hint{display:none}}
 @media(max-width:900px){.f3d-bar{grid-template-columns:1fr}.f3d-dots{display:none}.f3d-nav{justify-content:space-between}.f3d-ctl{gap:14px}}
 </style>
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
@@ -134,7 +142,11 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
 <style>
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 42% 58% at 50% 34%,#2a2925 0%,#141412 45%,var(--bg) 78%)}
 .hero .big{position:absolute;left:0;right:0;top:50%;transform:translateY(-36%);text-align:center;font:300 clamp(120px,27vw,430px)/.8 "Cormorant Garamond",serif;letter-spacing:.06em;color:#d9d4ca;opacity:.92;margin:0;pointer-events:none;padding-left:.06em}
-.hero img{position:relative;height:min(74svh,980px);width:auto;max-width:86vw;object-fit:contain;margin-top:-4svh;animation:rise 2.4s cubic-bezier(.2,.7,.1,1) both}
+.hero img{position:relative;height:min(74svh,980px);width:auto;max-width:86vw;object-fit:contain;animation:rise 2.4s cubic-bezier(.2,.7,.1,1) both}
+.hero .hw{position:relative;display:grid;place-items:center;margin-top:-4svh}
+.hero .hw img{transition:opacity 1.8s ease}
+.hero .h3d{position:absolute;left:50%;top:50%;height:121%;width:auto;aspect-ratio:.95/1;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+.hero .hw.h3d-on img{opacity:0} .hero .hw.h3d-on .h3d{opacity:1}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .hero .foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 clamp(18px,4vw,48px) 28px;font-size:14px;color:var(--mute)}
 .hero .foot strong{display:block;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif);color:var(--ink)}
@@ -143,7 +155,7 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
 </style>
 <section class="hero" id="top">
  <p class="big" aria-hidden="true">ELMO</p>
- <img src="img/helmet.webp" alt="Barbuta, Milano, c. 1475">
+ <div class="hw"><img src="img/helmet.webp" alt="Barbuta, Milano, c. 1475"></div>
  <p class="cr">Barbuta · Milano c. 1475 · The Metropolitan Museum of Art (CC0)</p>
  <div class="foot">
   <p><strong><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></strong><span class="it">Biblioteche private e interni su misura</span><span class="en">Private libraries and bespoke interiors</span><span class="ko">개인 도서관과 맞춤 인테리어</span></p>
@@ -1131,9 +1143,23 @@ window.__s3 = { cam: camera, set: p => { target = cur = p; apply(p); renderer.re
 <script>
 (function(){var ok=false;try{var c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
 if(!ok){document.documentElement.classList.add('no-webgl');return}
-var mod=null;function go(id){var b=document.getElementById('f3d');b.hidden=false;document.documentElement.classList.add('f3d-lock');
+var mod=null;function go(id){if(window.__FH)window.__FH.leave(null);var b=document.getElementById('f3d');b.hidden=false;document.documentElement.classList.add('f3d-lock');
  (mod||(mod=import('./js/furn3d.js'))).then(function(){window.__F3D.open(id)}).catch(function(e){b.hidden=true;document.documentElement.classList.remove('f3d-lock');console.error(e)})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-f3d]');if(b){e.preventDefault();go(b.getAttribute('data-f3d'))}});})();
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-f3d]');if(b){e.preventDefault();go(b.getAttribute('data-f3d'))}});
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var hv=null,want=null;function hload(){return hv||(hv=import('./js/furnhover.js'))}
+var col=document.getElementById('collezione');if(col&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){hload();io.disconnect()}},{rootMargin:'800px'});io.observe(col)}
+document.querySelectorAll('.pc .stage').forEach(function(st){var m=st.closest('.pc').querySelector('[data-f3d]');if(!m)return;var id=m.getAttribute('data-f3d');
+ var h=document.createElement('span');h.className='hv-hint';h.innerHTML="<span class=\"it\">Passa sopra: si muove</span><span class=\"en\">Hover: it moves</span><span class=\"ko\">\ub9c8\uc6b0\uc2a4\ub97c \uc62c\ub9ac\uba74 \uc6c0\uc9c1\uc785\ub2c8\ub2e4</span>";st.appendChild(h);
+ st.addEventListener('pointerenter',function(){want=st;hload().then(function(){if(want===st)window.__FH.enter(st,id)})});
+ st.addEventListener('pointerleave',function(){want=null;if(window.__FH)window.__FH.leave(st)});});
+})();
+</script><script type="module">
+if (!document.documentElement.classList.contains('no-webgl') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const hw = document.querySelector('.hero .hw'), im = hw && hw.querySelector('img');
+  if (im) setTimeout(async () => { try { await im.decode(); const { mountHelmet } = await import('./js/helmet3d.js');
+    mountHelmet(hw, { photo: im, onReady: () => requestAnimationFrame(() => hw.classList.add('h3d-on')) }); } catch (e) { console.warn('helmet 3d', e); } }, 1700);
+}
 </script>
 </body>
 </html>
