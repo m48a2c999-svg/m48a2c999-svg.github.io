@@ -143,6 +143,33 @@ html.f3d-lock{overflow:hidden}
 .col3 p{margin:14px 0 0;font-size:15.5px;line-height:1.75;color:#bdb8af}
 .cof{text-align:center;font:italic 300 clamp(19px,1.6vw,22px)/1.5 var(--serif);color:var(--mute);margin:clamp(70px,8vw,110px) auto 0;max-width:32em}
 @media(max-width:860px){.col3{grid-template-columns:1fr}}
+
+/* header: two quiet rows (Haze draft) */
+html{scroll-padding-top:120px}
+header{display:block!important;padding:0 clamp(18px,4vw,48px)!important;background:rgba(11,11,10,.985)!important;transition:background .5s,color .5s}
+header .hr{display:flex;justify-content:space-between;align-items:center;height:64px;border-bottom:1px solid var(--line)}
+header .hrr{display:flex;align-items:center;gap:12px}
+header nav{justify-content:center;height:48px;gap:clamp(18px,3vw,44px)!important}
+header.lt{background:rgba(255,255,255,.97)!important;color:#1a1a19;--line:rgba(0,0,0,.09)}
+header.lt .wm{color:#1a1a19} header.lt nav a{color:#6d6963} header.lt nav a:hover{color:#1a1a19}
+header.lt .lg{border-color:rgba(0,0,0,.12)} header.lt .lg button{color:#6d6963} header.lt .lg button[aria-pressed=true]{color:#fff;background:#1a1a19}
+header.lt .dd{background:#fff;border-color:rgba(0,0,0,.09)} header.lt .mb{color:#1a1a19;border-color:rgba(0,0,0,.14)}
+@media(max-width:900px){header nav{display:none!important} html{scroll-padding-top:72px}}
+/* hero: museum object on white */
+.hero2{min-height:100svh;background:#fff;color:#1a1a19;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(30px,6vw,110px);padding:150px clamp(22px,7vw,110px) 70px}
+.hx-l .lb{font:400 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#8a867f;margin:0}
+.hx-l h1{font:300 clamp(52px,6vw,96px)/1.04 var(--serif);margin:28px 0 0;color:#141412}
+.hx-l h1 i{display:block;font-style:italic}
+:root.ko .hx-l h1{font-family:"Noto Serif KR",serif;font-size:clamp(40px,4.6vw,72px);line-height:1.3}
+.hx-l .ds{font:300 17px/1.75 var(--sans);color:#5c5a55;max-width:25em;margin:34px 0 0}
+.hx-l .go{display:inline-block;margin-top:44px;font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#1a1a19;border-bottom:1px solid #1a1a19;padding-bottom:6px}
+.hx-r{margin:0;display:grid;justify-items:center}
+.hx-r img{height:min(56svh,620px);width:auto;max-width:100%;animation:rise 2s cubic-bezier(.2,.7,.1,1) both}
+.hx-r figcaption{max-width:27em;margin-top:34px;text-align:center;font:300 12.5px/1.75 var(--sans);color:#77736c}
+.hx-r figcaption b{display:block;font:italic 400 17px var(--serif);color:#1a1a19;margin-bottom:6px}
+.hx-r figcaption small{display:block;margin-top:8px;font-size:11px;letter-spacing:.06em;color:#a09c95}
+@media(max-width:860px){.hero2{grid-template-columns:1fr;padding:110px 24px 70px;gap:60px}.hx-r img{height:42svh}}
+
 /* calmer hero: smaller helmet */
 .hero img{height:min(46svh,560px)!important;max-width:58vw!important}
 .hero .big{font-size:clamp(96px,19vw,300px)!important}
@@ -162,17 +189,13 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
 .lg button[aria-pressed=true]{color:var(--bg);background:var(--ink)}
 @media(max-width:900px){nav a{display:none}}
 </style>
-<header>
- <a class="wm" href="#top">ELMO</a>
- <nav>
+<header id="hd" class="lt"><div class="hr"><a class="wm" href="#top">ELMO</a><div class="hrr"><button class="mb" type="button" aria-expanded="false" aria-controls="mo">Menu</button><div class="lg" role="group" aria-label="Lingua / Language / 언어"><button id="l-it" aria-pressed="true">IT</button><button id="l-en" aria-pressed="false">EN</button><button id="l-ko" aria-pressed="false">KO</button></div></div></div><nav>
   <div class="ni"><a href="#atelier"><span class="it">L’Atelier</span><span class="en">The Atelier</span><span class="ko">아틀리에</span></a><div class="dd"><a href="#mente"><span class="it">Filosofia</span><span class="en">Philosophy</span><span class="ko">브랜드 철학</span></a><a href="#chi-siamo"><span class="it">Chi siamo</span><span class="en">Who we are</span><span class="ko">소개</span></a><a href="#metodo"><span class="it">Metodo di progetto</span><span class="en">Design method</span><span class="ko">디자인·설계 방식</span></a></div></div>
   <div class="ni"><a href="#cultura"><span class="it">Cultura</span><span class="en">Culture</span><span class="ko">문화</span></a><div class="dd"><a href="#italia"><span class="it">Tradizione italiana</span><span class="en">Italian tradition</span><span class="ko">이탈리아의 전통</span></a><a href="#corea"><span class="it">Tradizione coreana</span><span class="en">Korean tradition</span><span class="ko">한국의 전통</span></a><a href="#confronto"><span class="it">Italia e Corea in dialogo</span><span class="en">Italy and Korea in dialogue</span><span class="ko">이탈리아와 한국의 대화</span></a></div></div>
   <div class="ni"><a href="#creazioni"><span class="it">Creazioni</span><span class="en">Creations</span><span class="ko">창작</span></a><div class="dd"><a href="#creazioni"><span class="it">Biblioteche private</span><span class="en">Private libraries</span><span class="ko">개인 서재</span></a><a href="#pareti"><span class="it">Pareti e librerie</span><span class="en">Walls and bookcases</span><span class="ko">벽면 디자인과 책장</span></a><a href="#collezione"><span class="it">Collezione</span><span class="en">Collection</span><span class="ko">컬렉션</span></a><a href="#studiolo"><span class="it">Studiolo</span><span class="en">Studiolo</span><span class="ko">스투디올로</span></a></div></div>
   <div class="ni"><a href="#collaborazioni"><span class="it">Collaborazioni</span><span class="en">Collaborations</span><span class="ko">협업</span></a><div class="dd"><a href="#co-agenzie"><span class="it">Agenzie immobiliari</span><span class="en">Estate agencies</span><span class="ko">부동산 중개업체</span></a><a href="#co-prof"><span class="it">Architetti e designer</span><span class="en">Architects and designers</span><span class="ko">건축가·디자이너</span></a><a href="#co-botteghe"><span class="it">Botteghe artigiane</span><span class="en">Craft workshops</span><span class="ko">장인 공방</span></a></div></div>
   <div class="ni"><a href="#contatto"><span class="it">Contatti</span><span class="en">Contact</span><span class="ko">문의</span></a><div class="dd"><a href="#riservatezza"><span class="it">Riservatezza</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></a><a href="#contatti"><span class="it">Appuntamento privato</span><span class="en">Private appointment</span><span class="ko">비공개 상담</span></a></div></div>
-  <button class="mb" type="button" aria-expanded="false" aria-controls="mo">Menu</button>
-  <div class="lg" role="group" aria-label="Lingua / Language / 언어"><button id="l-it" aria-pressed="true">IT</button><button id="l-en" aria-pressed="false">EN</button><button id="l-ko" aria-pressed="false">KO</button></div>
- </nav>
+</nav>
 </header>
 <div class="mo" id="mo" role="dialog" aria-label="Menu"><button class="mb mx" type="button"><span class="it">Chiudi</span><span class="en">Close</span><span class="ko">닫기</span></button><ol><li><a href="#atelier"><i>I</i><span class="it">L’Atelier</span><span class="en">The Atelier</span><span class="ko">아틀리에</span></a><div class="ms"><a href="#mente"><span class="it">Filosofia</span><span class="en">Philosophy</span><span class="ko">브랜드 철학</span></a><a href="#chi-siamo"><span class="it">Chi siamo</span><span class="en">Who we are</span><span class="ko">소개</span></a><a href="#metodo"><span class="it">Metodo di progetto</span><span class="en">Design method</span><span class="ko">디자인·설계 방식</span></a></div></li><li><a href="#cultura"><i>II</i><span class="it">Cultura</span><span class="en">Culture</span><span class="ko">문화</span></a><div class="ms"><a href="#italia"><span class="it">Tradizione italiana</span><span class="en">Italian tradition</span><span class="ko">이탈리아의 전통</span></a><a href="#corea"><span class="it">Tradizione coreana</span><span class="en">Korean tradition</span><span class="ko">한국의 전통</span></a><a href="#confronto"><span class="it">Italia e Corea in dialogo</span><span class="en">Italy and Korea in dialogue</span><span class="ko">이탈리아와 한국의 대화</span></a></div></li><li><a href="#creazioni"><i>III</i><span class="it">Creazioni</span><span class="en">Creations</span><span class="ko">창작</span></a><div class="ms"><a href="#creazioni"><span class="it">Biblioteche private</span><span class="en">Private libraries</span><span class="ko">개인 서재</span></a><a href="#pareti"><span class="it">Pareti e librerie</span><span class="en">Walls and bookcases</span><span class="ko">벽면 디자인과 책장</span></a><a href="#collezione"><span class="it">Collezione</span><span class="en">Collection</span><span class="ko">컬렉션</span></a><a href="#studiolo"><span class="it">Studiolo</span><span class="en">Studiolo</span><span class="ko">스투디올로</span></a></div></li><li><a href="#collaborazioni"><i>IV</i><span class="it">Collaborazioni</span><span class="en">Collaborations</span><span class="ko">협업</span></a><div class="ms"><a href="#co-agenzie"><span class="it">Agenzie immobiliari</span><span class="en">Estate agencies</span><span class="ko">부동산 중개업체</span></a><a href="#co-prof"><span class="it">Architetti e designer</span><span class="en">Architects and designers</span><span class="ko">건축가·디자이너</span></a><a href="#co-botteghe"><span class="it">Botteghe artigiane</span><span class="en">Craft workshops</span><span class="ko">장인 공방</span></a></div></li><li><a href="#contatto"><i>V</i><span class="it">Contatti</span><span class="en">Contact</span><span class="ko">문의</span></a><div class="ms"><a href="#riservatezza"><span class="it">Riservatezza</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></a><a href="#contatti"><span class="it">Appuntamento privato</span><span class="en">Private appointment</span><span class="ko">비공개 상담</span></a></div></li></ol></div>
 
@@ -190,14 +213,17 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
 .hero .cr{position:absolute;right:clamp(18px,4vw,48px);top:110px;writing-mode:vertical-rl;font-size:12px;color:#6d6963;letter-spacing:.06em}
 @media(max-width:760px){.hero img{height:56svh} .hero .foot{flex-direction:column;align-items:start} .hero .cr{display:none}}
 </style>
-<section class="hero" id="top">
- <p class="big" aria-hidden="true">ELMO</p>
- <div class="hw"><img src="img/helmet.webp" alt="Barbuta, Milano, c. 1475"></div>
- <p class="cr">Barbuta · Milano c. 1475 · The Metropolitan Museum of Art (CC0)</p>
- <div class="foot">
-  <p><strong><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></strong><span class="it">Biblioteche private e interni su misura</span><span class="en">Private libraries and bespoke interiors</span><span class="ko">개인 도서관과 맞춤 인테리어</span></p>
-  <p>Firenze · Seoul</p>
+<section class="hero2" id="top">
+ <div class="hx-l">
+  <p class="lb">Firenze — Seoul</p>
+  <h1><span class="it">Abitare<i>il pensiero.</i></span><span class="en">A home<i>for thought.</i></span><span class="ko">생각이<i>머무는 집.</i></span></h1>
+  <p class="ds"><span class="it">Biblioteche private e interni d’autore, concepiti intorno alla vostra identità.</span><span class="en">Private libraries and signature interiors, conceived around who you are.</span><span class="ko">당신이라는 사람을 중심에 두고 구상하는 개인 서재와 인테리어.</span></p>
+  <a class="go" href="#atelier"><span class="it">Esplorare l’Atelier</span><span class="en">Explore the Atelier</span><span class="ko">아틀리에 둘러보기</span></a>
  </div>
+ <figure class="hx-r">
+  <img src="img/helmet.webp" alt="Barbuta, Milano, c. 1475" width="745" height="1119">
+  <figcaption><b>Barbuta · Milano, c. 1475</b><span class="it">Elmo italiano del Quattrocento, battuto da un’unica lastra d’acciaio. Protegge la testa, sede del pensiero: da qui prende il nome ELMO.</span><span class="en">Fifteenth-century Italian helmet, raised from a single sheet of steel. It protects the head, the seat of thought: ELMO takes its name from it.</span><span class="ko">15세기 이탈리아 투구. 한 장의 강철판을 두드려 만들었습니다. 생각이 머무는 머리를 지키는 이 투구에서 ELMO라는 이름이 왔습니다.</span><small>The Metropolitan Museum of Art, New York · CC0</small></figcaption>
+ </figure>
 </section>
 
 <style>
@@ -1213,6 +1239,6 @@ if (!document.documentElement.classList.contains('no-webgl') && !matchMedia('(pr
     mountHelmet(hw, { photo: im, onReady: () => requestAnimationFrame(() => hw.classList.add('h3d-on')) }); } catch (e) { console.warn('helmet 3d', e); } }, 1700);
 }
 </script>
-<script>(function(){var o=document.getElementById("mo"),bs=document.querySelectorAll(".mb");function set(v){o.classList.toggle("on",v);bs[0].setAttribute("aria-expanded",v);document.documentElement.style.overflow=v?"hidden":""}bs.forEach(function(b){b.onclick=function(){set(!o.classList.contains("on"))}});o.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})})();</script>
+<script>(function(){var o=document.getElementById("mo"),bs=document.querySelectorAll(".mb");function set(v){o.classList.toggle("on",v);bs[0].setAttribute("aria-expanded",v);document.documentElement.style.overflow=v?"hidden":""}bs.forEach(function(b){b.onclick=function(){set(!o.classList.contains("on"))}});o.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});var hd=document.getElementById("hd"),tp=document.getElementById("top");if(hd&&tp&&"IntersectionObserver" in window)new IntersectionObserver(function(es){hd.classList.toggle("lt",es[0].isIntersecting)},{rootMargin:"0px 0px -92% 0px"}).observe(tp)})();</script>
 </body>
 </html>
