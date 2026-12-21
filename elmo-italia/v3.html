@@ -60,7 +60,9 @@ h3,h4{font-weight:400}
 .pc h3{margin:6px 0 0;font:400 clamp(36px,4.6vw,56px)/1 var(--disp);letter-spacing:.04em}
 .pc .ty{margin:10px 0 28px;font:400 15px var(--sans);color:#4a4946}
 .sv{--s:.5;position:relative;width:min(100%,var(--w));margin:0 auto;touch-action:pan-y}
-.sv .im{position:relative;aspect-ratio:var(--a);cursor:ew-resize}
+.sv .im{position:relative;aspect-ratio:var(--a);cursor:grab;user-select:none;-webkit-user-select:none}
+.sv.grab .im{cursor:grabbing}
+.sv .im img{pointer-events:none;-webkit-user-drag:none}
 .sv .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
 .sv .A{clip-path:inset(0 calc(100% - var(--s) * 100%) 0 0)}
 .sv .B{clip-path:inset(0 0 0 calc(var(--s) * 100%))}
@@ -138,7 +140,7 @@ footer p{margin:0}
  .gr .rv{grid-template-columns:1fr;gap:2px}.gr .rv span{text-align:center!important}.gr .rv em{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sv *{transition:none!important}}
-.s3{--ink:#e9e5dd;--mute:#97928a;--accent:#c9a86e;--line:rgba(233,229,221,.14);--serif:"Cormorant Garamond",serif;--sans:"Inter Tight","Noto Sans KR",sans-serif;color:var(--ink);text-align:left}.s3 .lab{margin:0 0 18px;font:500 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.s3.s3{height:100vh;height:100svh}.s3 .s3-stick{position:relative}.s3 .s3-tk{pointer-events:auto}.s3 .s3-tk i{height:3px;background-clip:content-box;padding:6px 0;box-sizing:content-box}.s3{--ink:#e9e5dd;--mute:#97928a;--accent:#c9a86e;--line:rgba(233,229,221,.14);--serif:"Cormorant Garamond",serif;--sans:"Inter Tight","Noto Sans KR",sans-serif;color:var(--ink);text-align:left}.s3 .lab{margin:0 0 18px;font:500 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .s3{position:relative;height:520vh;background:#0b0b0a;border-top:1px solid var(--line)}
 .s3-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .s3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
@@ -225,7 +227,7 @@ footer p{margin:0}
  <div class="sp sm" aria-hidden="true"></div><div class="sub"><p class="sk"><span class="it">Una parete</span><span class="en">One wall</span><span class="ko">벽 한 면</span></p><h3><span class="it">Prima, una sola parete.</span><span class="en">First, a single wall.</span><span class="ko">먼저, 벽 한 면.</span></h3><p class="lead"><span class="it">Non serve rifare la stanza. Basta una parete dove la tecnica italiana incontra una forma coreana.</span><span class="en">The whole room need not change. One wall where Italian technique meets a Korean form is enough.</span><span class="ko">방 전체를 바꾸지 않습니다. 이탈리아의 기술과 한국의 형태가 만나는 벽 한 면이면 충분합니다.</span></p></div><div class="sp sm" aria-hidden="true"></div>
  <ol class="wt"><li><svg class="wic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="10" width="40" height="44"/><line x1="22" y1="10" x2="22" y2="54"/><line x1="12" y1="21" x2="52" y2="21"/><line x1="32" y1="10" x2="32" y2="54"/><line x1="12" y1="32" x2="52" y2="32"/><line x1="42" y1="10" x2="42" y2="54"/><line x1="12" y1="43" x2="52" y2="43"/><line x1="15" y1="13" x2="15" y2="20"/><line x1="17" y1="14" x2="17" y2="20"/><line x1="19" y1="12.5" x2="19" y2="20"/><line x1="35" y1="13" x2="35" y2="20"/><line x1="37" y1="14" x2="37" y2="20"/><line x1="39" y1="12.5" x2="39" y2="20"/><line x1="25" y1="24" x2="25" y2="31"/><line x1="27" y1="25" x2="27" y2="31"/><line x1="29" y1="23.5" x2="29" y2="31"/><line x1="45" y1="24" x2="45" y2="31"/><line x1="47" y1="25" x2="47" y2="31"/><line x1="49" y1="23.5" x2="49" y2="31"/><line x1="15" y1="35" x2="15" y2="42"/><line x1="17" y1="36" x2="17" y2="42"/><line x1="19" y1="34.5" x2="19" y2="42"/><line x1="35" y1="35" x2="35" y2="42"/><line x1="37" y1="36" x2="37" y2="42"/><line x1="39" y1="34.5" x2="39" y2="42"/><line x1="25" y1="46" x2="25" y2="53"/><line x1="27" y1="47" x2="27" y2="53"/><line x1="29" y1="45.5" x2="29" y2="53"/><line x1="45" y1="46" x2="45" y2="53"/><line x1="47" y1="47" x2="47" y2="53"/><line x1="49" y1="45.5" x2="49" y2="53"/><rect x="24.5" y="12.5" width="5" height="6" stroke="#a07a3e"/><rect x="44.5" y="12.5" width="5" height="6" stroke="#a07a3e"/><rect x="14.5" y="23.5" width="5" height="6" stroke="#a07a3e"/><rect x="34.5" y="23.5" width="5" height="6" stroke="#a07a3e"/><rect x="24.5" y="34.5" width="5" height="6" stroke="#a07a3e"/><rect x="44.5" y="34.5" width="5" height="6" stroke="#a07a3e"/><rect x="14.5" y="45.5" width="5" height="6" stroke="#a07a3e"/><rect x="34.5" y="45.5" width="5" height="6" stroke="#a07a3e"/></svg><p class="no">01</p><h4><span class="it">Parete Chaekgado</span><span class="en">Parete Chaekgado</span><span class="ko">책가도 벽</span></h4><p class="wsrc">Intarsia dello studiolo × 책가도(冊架圖)</p><p><span class="it">Una parete di nicchie dove scaffali veri si alternano a scaffali disegnati in intarsio di legno. Il quadro coreano dei libri e lo studiolo italiano dipingono la stessa idea: la biblioteca come ritratto di chi la abita.</span><span class="en">A wall of niches where real shelves alternate with shelves drawn in wood marquetry. The Korean painting of books and the Italian studiolo picture the same idea: the library as a portrait of its owner.</span><span class="ko">진짜 선반과 나무 상감으로 그린 선반이 번갈아 놓인 벽. 책가도와 스투디올로는 같은 생각, 곧 서재가 주인의 초상이라는 생각을 그린다.</span></p></li><li><svg class="wic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="48" height="48" stroke-dasharray="1.5 2.5"/><rect x="22" y="14" width="20" height="36"/><line x1="26" y1="14" x2="26" y2="50" stroke="#a07a3e"/><line x1="30" y1="14" x2="30" y2="50" stroke="#a07a3e"/><line x1="34" y1="14" x2="34" y2="50" stroke="#a07a3e"/><line x1="38" y1="14" x2="38" y2="50" stroke="#a07a3e"/><line x1="22" y1="23" x2="42" y2="23"/><line x1="22" y1="32" x2="42" y2="32"/><line x1="22" y1="41" x2="42" y2="41"/><rect x="19" y="11" width="26" height="42" stroke-width=".6" opacity=".5"/></svg><p class="no">02</p><h4><span class="it">Parete Hanji</span><span class="en">Parete Hanji</span><span class="ko">한지 창 벽</span></h4><p class="wsrc">Marmorino veneziano × 한지 창호(窓戶紙)</p><p><span class="it">Un muro in marmorino, calce e polvere di marmo levigate fino a sembrare pietra. Al centro una finestra che non dà fuori: carta hanji su listelli di legno, illuminata da dietro.</span><span class="en">A wall of marmorino, lime and marble dust polished until it reads as stone. In the middle a window that opens onto nothing: hanji paper on wooden laths, lit from behind.</span><span class="ko">석회와 대리석 가루를 갈아 돌처럼 마감한 마모리노 벽. 가운데에 밖으로 열리지 않는 창 — 나무 살에 한지를 바르고 뒤에서 빛을 넣는다.</span></p></li><li><svg class="wic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="44" height="22"/><line x1="15.5" y1="10" x2="15.5" y2="32"/><line x1="21.0" y1="10" x2="21.0" y2="32"/><line x1="26.5" y1="10" x2="26.5" y2="32"/><line x1="32.0" y1="10" x2="32.0" y2="32"/><line x1="37.5" y1="10" x2="37.5" y2="32"/><line x1="43.0" y1="10" x2="43.0" y2="32"/><line x1="48.5" y1="10" x2="48.5" y2="32"/><line x1="10" y1="21" x2="54" y2="21"/><rect x="8" y="36" width="48" height="18"/><rect x="11" y="39" width="8" height="12"/><rect x="22" y="39" width="8" height="12"/><rect x="33" y="39" width="8" height="12"/><rect x="44" y="39" width="8" height="12"/><line x1="8" y1="36" x2="56" y2="36" stroke="#a07a3e"/></svg><p class="no">03</p><h4><span class="it">Parete Meoreum</span><span class="en">Parete Meoreum</span><span class="ko">머름 벽</span></h4><p class="wsrc">Boiserie × 머름(머름동자·머름착고)</p><p><span class="it">Lo zoccolo coreano sotto la finestra, con i suoi montanti e pannelli, diventa una boiserie bassa in noce. Un pannello si apre: dentro, un cassetto per le carte.</span><span class="en">The Korean panel beneath the window, with its posts and inset boards, becomes a low walnut boiserie. One panel opens: inside, a drawer for papers.</span><span class="ko">창 아래 머름(머름동자와 착고판)을 호두나무 낮은 판벽으로. 판 하나를 열면 문서 서랍이 나온다.</span></p></li><li><svg class="wic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="20" width="52" height="24"/><rect x="9" y="23" width="46" height="18" stroke-width=".7"/><path d="M11,26 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><path d="M11,33 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><path d="M17,26 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><path d="M17,33 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><path d="M41,26 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><path d="M41,33 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><path d="M47,26 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><path d="M47,33 l3,-2 l3,2 l0,3.4 l-3,2 l-3,-2 z" stroke-width=".7"/><circle cx="32" cy="32" r="7" stroke="#a07a3e"/><circle cx="32" cy="32" r="3" stroke="#a07a3e"/><line x1="32" y1="32" x2="39.0" y2="32.0" stroke="#a07a3e" stroke-width=".6"/><line x1="32" y1="32" x2="37.0" y2="36.9" stroke="#a07a3e" stroke-width=".6"/><line x1="32" y1="32" x2="32.0" y2="39.0" stroke="#a07a3e" stroke-width=".6"/><line x1="32" y1="32" x2="27.1" y2="37.0" stroke="#a07a3e" stroke-width=".6"/><line x1="32" y1="32" x2="25.0" y2="32.0" stroke="#a07a3e" stroke-width=".6"/><line x1="32" y1="32" x2="27.0" y2="27.1" stroke="#a07a3e" stroke-width=".6"/><line x1="32" y1="32" x2="32.0" y2="25.0" stroke="#a07a3e" stroke-width=".6"/><line x1="32" y1="32" x2="36.9" y2="27.0" stroke="#a07a3e" stroke-width=".6"/></svg><p class="no">04</p><h4><span class="it">Parete Kkotdam</span><span class="en">Parete Kkotdam</span><span class="ko">꽃담 벽</span></h4><p class="wsrc">Cotto e terracotta a rilievo × 꽃담·화초담(경복궁 자경전)</p><p><span class="it">Il muro fiorito dei palazzi coreani: medaglioni di buon augurio su un fondo a guscio di tartaruga, incorniciati. Qui in cotto toscano a rilievo, in una sola fascia all’altezza dello sguardo.</span><span class="en">The flowered wall of Korean palaces: auspicious medallions on a tortoise-shell ground, framed. Here in Tuscan terracotta relief, as a single band at eye level.</span><span class="ko">궁궐 꽃담처럼 거북 등 문양 바탕 위에 길상 메달을 두고 테를 두른다. 토스카나 테라코타 부조로, 눈높이에 띠 하나만.</span></p></li><li><svg class="wic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="10" x2="58" y2="10"/><line x1="6" y1="14" x2="58" y2="14"/><rect x="10" y="14" width="7" height="42"/><rect x="47" y="14" width="7" height="42"/><line x1="8" y1="56" x2="56" y2="56"/><path d="M25,50 V30 a7,7 0 0 1 14,0 V50 Z" stroke="#a07a3e"/><line x1="24" y1="50" x2="40" y2="50"/></svg><p class="no">05</p><h4><span class="it">Parete Serena</span><span class="en">Parete Serena</span><span class="ko">세레나 벽</span></h4><p class="wsrc">Pietra serena di Brunelleschi × 한옥의 기둥과 인방</p><p><span class="it">Le cornici grigie di Brunelleschi e la griglia di pilastri e travi della casa coreana disegnano la stessa cosa: un ordine leggibile. Pietra serena su un intonaco color inchiostro, con una sola nicchia ad arco.</span><span class="en">Brunelleschi’s grey frames and the post-and-beam grid of the Korean house draw the same thing: a legible order. Pietra serena on ink-coloured plaster, with a single arched niche.</span><span class="ko">브루넬레스키의 회색 돌 테두리와 한옥의 기둥·인방 격자는 같은 것을 그린다 — 읽히는 질서. 먹색 회벽 위에 피에트라 세레나, 아치 벽감 하나.</span></p></li><li><svg class="wic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6,16 L14,12 L22,16 L30,12 L38,16 L46,12 L54,16 L58,14 V50 L54,52 L46,48 L38,52 L30,48 L22,52 L14,48 L6,52 Z"/><line x1="14" y1="12" x2="14" y2="48"/><line x1="22" y1="16" x2="22" y2="52"/><line x1="30" y1="12" x2="30" y2="48"/><line x1="38" y1="16" x2="38" y2="52"/><line x1="46" y1="12" x2="46" y2="48"/><line x1="54" y1="16" x2="54" y2="52"/><line x1="6" y1="16" x2="6" y2="52" stroke="#a07a3e"/><path d="M10,34 l8,-2" stroke="#a07a3e" stroke-width=".7"/></svg><p class="no">06</p><h4><span class="it">Parete Byeongpung</span><span class="en">Parete Byeongpung</span><span class="ko">병풍 벽</span></h4><p class="wsrc">Scagliola e commesso × 병풍(屛風)</p><p><span class="it">Un paravento coreano a otto ante, grande quanto la parete, con pannelli in scagliola e una sola linea di colore obang. Si piega e scopre una porta o un armadio.</span><span class="en">An eight-panel Korean folding screen as large as the wall, with scagliola panels and a single line of obang colour. It folds away to reveal a door or a cupboard.</span><span class="ko">벽만 한 여덟 폭 병풍. 스카일리올라 판에 오방색 선 하나. 접으면 문이나 수납장이 나온다.</span></p></li></ol>
  <div class="sp sm" aria-hidden="true"></div><div class="sub"><p class="sk"><span class="it">La collezione invisibile</span><span class="en">The invisible collection</span><span class="ko">보이지 않는 컬렉션</span></p><h3><span class="it">Mobili e luce per la biblioteca privata.</span><span class="en">Furniture and light for the private library.</span><span class="ko">개인 도서관을 위한 가구와 조명.</span></h3><p class="lead"><span class="it">Otto pezzi. Ciascuno custodisce un segreto e porta la luce già dentro di sé.</span><span class="en">Eight pieces. Each keeps a secret and carries the light within.</span><span class="ko">여덟 점의 가구. 저마다 하나의 비밀을 품고, 그 안에 이미 빛을 담고 있습니다.</span></p></div><div class="sp sm" aria-hidden="true"></div>
- <p class="hint"><span class="it">Metà materia, metà disegno.</span><span class="en">Half material, half drawing.</span><span class="ko">반은 재료, 반은 도면.</span></p>
+ <p class="hint"><span class="it">Metà materia, metà disegno · fermatevi sopra per sospendere, trascinate per guardare</span><span class="en">Half material, half drawing · hover to pause, drag to look</span><span class="ko">반은 재료, 반은 도면 · 마우스를 올리면 멈추고, 끌어서 볼 수 있습니다</span></p>
  <div class="sp sm" aria-hidden="true"></div>
  
 <article class="pc" id="soglia">
@@ -340,7 +342,7 @@ footer p{margin:0}
  <p class="se"><span class="it">La scala corre sul binario ed entra nella nicchia: resta una linea.</span><span class="en">The ladder runs along the rail into the niche: only a line remains.</span><span class="ko">사다리가 레일을 따라 벽감으로 들어가 선 하나만 남습니다.</span></p>
  <p class="dm">H 2700 mm</p>
 </article>
- <div class="sp sm" aria-hidden="true"></div><div class="sub"><p class="sk"><span class="it">La stanza</span><span class="en">The room</span><span class="ko">방</span></p><h3><span class="it">E poi, la stanza. Comincia da una linea, si chiude nella luce.</span><span class="en">And then, the room. It begins with a line and closes in light.</span><span class="ko">그리고, 방. 선에서 시작해 빛으로 닫힙니다.</span></h3><p class="lead"><span class="it">Scorrete: il disegno si alza, la materia lo riempie, e al buio le luci si accendono una dopo l’altra.</span><span class="en">Scroll: the drawing rises, material fills it, and in the dark the lights come on one after another.</span><span class="ko">스크롤하면 도면이 일어서고, 재료가 선을 채우고, 어둠 속에서 빛이 하나씩 켜집니다.</span></p></div><div class="sp sm" aria-hidden="true"></div>
+ <div class="sp sm" aria-hidden="true"></div><div class="sub"><p class="sk"><span class="it">La stanza</span><span class="en">The room</span><span class="ko">방</span></p><h3><span class="it">E poi, la stanza. Comincia da una linea, si chiude nella luce.</span><span class="en">And then, the room. It begins with a line and closes in light.</span><span class="ko">그리고, 방. 선에서 시작해 빛으로 닫힙니다.</span></h3><p class="lead"><span class="it">Il disegno si alza, la materia lo riempie, e al buio le luci si accendono una dopo l’altra. Trascinate per girare la stanza.</span><span class="en">The drawing rises, material fills it, and in the dark the lights come on one after another. Drag to turn the room.</span><span class="ko">도면이 일어서고, 재료가 선을 채우고, 어둠 속에서 빛이 하나씩 켜집니다. 끌어서 방을 돌려 보세요.</span></p></div><div class="sp sm" aria-hidden="true"></div>
 </section>
 <div class="sp sm" aria-hidden="true"></div>
 
@@ -366,10 +368,10 @@ footer p{margin:0}
 </div><div class="s3-st">
   <p class="s3-n"><b>04</b> · <span class="it">Protezione</span><span class="en">Built</span><span class="ko">가구와 조명이 켜진 닫힌 방</span></p>
   <h3><span class="it">La vostra fortezza.</span><span class="en">Your fortress.</span><span class="ko">당신만의 성채.</span></h3>
-  <p class="s3-p"><span class="it">Mobili e luce si accendono in silenzio nella stessa stanza: separata dal mondo, la vostra fortezza è compiuta.</span><span class="en">All the furniture and light come on quietly in one room, and your own fortress, wholly apart from the world, is complete.</span><span class="ko">이 모든 가구와 빛이 한 방 안에서 조용히 켜지며, 바깥세상과 완전히 분리된 당신만의 성채가 완성됩니다.</span></p><ol class="s3-lt"><li><i></i><span class="it">Schermo di hanji, retroilluminato 2700 K</span><span class="en">Hanji window screen, backlit 2700 K</span><span class="ko">한지 창호 백라이트 2700K</span></li><li><i></i><span class="it">Linee indirette sotto i ripiani</span><span class="en">Indirect lines under the shelves</span><span class="ko">책장 선반 간접조명</span></li><li><i></i><span class="it">Luna, lampada da lettura sullo scrittoio</span><span class="en">Luna, reading lamp on the desk</span><span class="ko">서안 위 독서등 Luna</span></li></ol>
+  <p class="s3-p"><span class="it">Mobili e luce si accendono in silenzio nella stessa stanza: separata dal mondo, la vostra fortezza è compiuta.</span><span class="en">All the furniture and light come on quietly in one room, and your own fortress, wholly apart from the world, is complete.</span><span class="ko">이 모든 가구와 빛이 한 방 안에서 조용히 켜지며, 바깥세상과 완전히 분리된 당신만의 성채가 완성됩니다.</span></p>
 </div></div>
   </div>
-  <p class="s3-sc"><span class="s3-hint"><span class="it">Scorri</span><span class="en">Scroll</span><span class="ko">스크롤</span> ↓</span>Scala 1:50 · 4 000 × 5 000 × 3 700 mm</p>
+  <p class="s3-sc"><span class="s3-hint"><span class="it">Trascina per girare</span><span class="en">Drag to turn</span><span class="ko">끌어서 돌려 보기</span> ↔</span>Scala 1:50 · 4 000 × 5 000 × 3 700 mm</p>
  </div>
 </section>
 
@@ -406,11 +408,15 @@ var SV=[].slice.call(document.querySelectorAll('.sv')),RMv=matchMedia('(prefers-
 SV.forEach(function(sv,i){
  var im=sv.querySelector('.im'),down=false;sv._ph=i*1.3;sv._hold=0;
  function at(e){var r=im.getBoundingClientRect();var v=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));sv.style.setProperty('--s',v.toFixed(3))}
- im.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||down)at(e)});
- im.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){sv._hold=1;sv.classList.add('drag');at(e)}});
- im.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){sv._hold=0;sv._t0=null}});
- im.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){down=true;sv._hold=1;sv.classList.add('drag');at(e)}});
- window.addEventListener('pointerup',function(){if(down){down=false;setTimeout(function(){sv._hold=0;sv._t0=null},1600)}});
+ /* hover = stop where it is; press and drag = move the divider by hand */
+ im.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){sv._hold=1}});
+ im.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!down){sv._hold=0;sv._t0=null}});
+ im.addEventListener('pointerdown',function(e){down=true;sv._hold=1;sv.classList.add('drag','grab');try{im.setPointerCapture(e.pointerId)}catch(_){}at(e);e.preventDefault()});
+ im.addEventListener('pointermove',function(e){if(down)at(e)});
+ function up(e){if(!down)return;down=false;sv.classList.remove('grab');
+  if(e.pointerType==='mouse'){var r=im.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){sv._hold=0;sv._t0=null}}
+  else setTimeout(function(){sv._hold=0;sv._t0=null},2200)}
+ im.addEventListener('pointerup',up);im.addEventListener('pointercancel',up);
 });
 if(!RMv&&'IntersectionObserver'in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target._vis=e.isIntersecting})},{threshold:.25});
@@ -847,7 +853,7 @@ function camAt(p) {
 const ui = { stages: [...sec.querySelectorAll('.s3-st')], ticks: [...sec.querySelectorAll('.s3-tk i')], lights: [...sec.querySelectorAll('.s3-lt li')] };
 let target = reduce ? 1 : 0, cur = target, mx = 0, my = 0, cmx = 0, cmy = 0, visible = false, raf = 0;
 
-function apply(p) {
+let apply = function (p) {
   // stage 2: rising (0.25 → 0.5)
   const r = clamp01((p - 0.22) / 0.3);
   for (const g of risers) { const k = ease(clamp01((r - g.userData.delay) / 0.5)); g.scale.y = Math.max(0.002, k); if (g.userData.base) g.position.y = 0; }
@@ -883,6 +889,8 @@ function apply(p) {
   if (p < 0.8) pos.sub(tgt).multiplyScalar(zoom).add(tgt);
   if (asp < 1) { const sh = 1.5 * (1 - clamp01(p / 0.45)); pos.z += sh; tgt.z += sh; }
   pos.x += cmx * 0.35; pos.y += cmy * 0.2;
+  if (oy || ox) { const v = pos.clone().sub(tgt); const r = v.length(); let th = Math.atan2(v.x, v.z) + oy, ph = Math.acos(Math.min(1, Math.max(-1, v.y / r))) + ox;
+    ph = Math.min(1.5, Math.max(0.08, ph)); pos.set(tgt.x + r * Math.sin(ph) * Math.sin(th), tgt.y + r * Math.cos(ph), tgt.z + r * Math.sin(ph) * Math.cos(th)); }
   camera.position.copy(pos); camera.lookAt(tgt);
 }
 
@@ -890,7 +898,7 @@ function resize() {
   const w = stick.clientWidth, h = stick.clientHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 44 : 34; camera.updateProjectionMatrix();
 }
-function progress() {
+function progress() { if (window.__S3_AUTO) return autoP();
   const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
   return total > 0 ? clamp01(-r.top / total) : 0;
 }
@@ -906,6 +914,26 @@ function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, { rootMargin: '200px' }).observe(sec);
 addEventListener('resize', () => { resize(); kick(); });
 if (!reduce && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = -(e.clientY / innerHeight - .5) * 2; kick(); }, { passive: true });
+// ---------- v3: autoplay timeline + drag to orbit ----------
+window.__S3_AUTO = !reduce;
+const TL = [[0.10, 4.5], [0.38, 3.5], [0.38, 4.0], [0.62, 3.0], [0.62, 4.0], [1.00, 6.0], [1.00, 8.0], [0.10, 3.5]]; // [p, seconds to reach/hold]
+let tAcc = 0, tLast = 0, oy = 0, ox = 0, oyT = 0, oxT = 0, drag = null, idle = 0;
+const TLT = TL.reduce((a, b) => a + b[1], 0);
+function autoP() {
+  const now = performance.now() / 1000; if (visible && tLast) tAcc += Math.min(0.1, now - tLast); tLast = now;
+  let t = tAcc % TLT, p0 = TL[TL.length - 1][0];
+  for (const [p1, d] of TL) { if (t <= d) { const k = d ? t / d : 1; return p0 + (p1 - p0) * ease(k); } t -= d; p0 = p1; }
+  return p0;
+}
+const cv = sec.querySelector('canvas'); cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab';
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, oy: oyT, ox: oxT }; cv.style.cursor = 'grabbing'; try { cv.setPointerCapture(e.pointerId); } catch (_) {} kick(); });
+cv.addEventListener('pointermove', e => { if (!drag) return; oyT = drag.oy - (e.clientX - drag.x) / innerWidth * Math.PI * 1.4; oxT = Math.min(0.9, Math.max(-0.9, drag.ox - (e.clientY - drag.y) / innerHeight * 1.6)); kick(); });
+const endDrag = () => { drag = null; cv.style.cursor = 'grab'; };
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('dblclick', () => { oyT = 0; oxT = 0; kick(); });
+const _apply = apply;
+apply = function (p) { oy += (oyT - oy) * 0.12; ox += (oxT - ox) * 0.12; _apply(p); };
+ui.ticks.forEach((el, i) => { el.style.pointerEvents = 'auto'; el.style.cursor = 'pointer'; el.addEventListener('click', () => { const starts = [0, 2, 4, 6].map(j => TL.slice(0, j).reduce((a, b) => a + b[1], 0)); tAcc = Math.floor(tAcc / TLT) * TLT + starts[i] + (i ? 0.01 : 0); kick(); }); });
 resize(); apply(cur); renderer.render(scene, camera);
 sec.classList.add('s3-ready');
 window.__s3 = { cam: camera, set: p => { target = cur = p; apply(p); renderer.render(scene, camera); } };
