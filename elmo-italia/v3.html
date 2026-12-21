@@ -3,13 +3,13 @@
 <title>ELMO — Biblioteche private · Firenze · Seoul</title>
 <meta name="description" content="ELMO: biblioteche private e interni su misura. Firenze · Seoul.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<style>@font-face{font-family:Michroma;src:url(fonts/michroma-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Pinyon;src:url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2");font-display:swap}
+<style>@font-face{font-family:Doulaise;src:url(fonts/monsieur-la-doulaise-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 :root{--bg:#ffffff;--cream:#f3eee4;--ink:#1c1c1b;--mute:#7c7b77;--line:rgba(28,28,27,.22);--acc:#a07a3e;
- --wide:"Michroma","Archivo",sans-serif;--disp:"Archivo","Noto Sans KR",sans-serif;--sans:"Inter Tight","Noto Sans KR","Helvetica Neue",Arial,sans-serif}
+ --wide:"Inter Tight","Noto Sans KR",sans-serif;--disp:"Cormorant Garamond","Noto Serif KR",serif;--sans:"Inter Tight","Noto Sans KR","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;font-synthesis:none}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
@@ -18,20 +18,20 @@ body .en,body .ko{display:none}:root.L-en body .it,:root.L-ko body .it{display:n
 a{color:inherit}
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,40px);pointer-events:none}
 .top>*{pointer-events:auto}
-.wm{font:400 30px/1 Pinyon,cursive;text-decoration:none;margin-top:-4px}
+.wm{font:400 34px/1 Doulaise,cursive;text-decoration:none;margin:-6px 0 0 -4px}
 .lg{display:flex;gap:2px}
-.lg button{font:400 9px var(--wide);letter-spacing:.14em;background:none;border:0;color:var(--mute);padding:8px 8px;cursor:pointer}
+.lg button{font:500 10.5px var(--wide);letter-spacing:.14em;background:none;border:0;color:var(--mute);padding:8px 8px;cursor:pointer}
 .lg button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;background:#fff;overflow:hidden}
 #px{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hfb{position:absolute;left:50%;top:44%;height:56vh;transform:translate(-50%,-50%);filter:grayscale(1)}
 .hc{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);text-align:center;pointer-events:none}
-.hc .k{margin:0 0 10px;font:400 9.5px var(--wide);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.hc .k{margin:6px 0 0;font:500 11px var(--wide);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
 :root.L-ko .hc .k{font:500 12px var(--sans);letter-spacing:.2em}
-.hc h1{margin:-.12em 0 -.08em;font:400 clamp(72px,9vw,124px)/1.15 Pinyon,cursive;letter-spacing:0}
+.hc h1{margin:-.18em 0 -.12em;font:400 clamp(84px,10vw,140px)/1.3 Doulaise,cursive;letter-spacing:0}
 .hc .tg{margin:14px 0 0;font:300 clamp(15px,1.3vw,18px) var(--sans)}
-.hc .pl{margin:4px 0 0;font:400 9px var(--wide);letter-spacing:.28em;color:var(--mute)}
+.hc .pl{margin:4px 0 0;font:500 10.5px var(--wide);letter-spacing:.28em;color:var(--mute)}
 /* spine */
 .sp{width:1px;height:clamp(70px,12vh,130px);margin:0 auto;background:var(--line)}
 .hero+.sp{margin-top:-1px}
@@ -39,48 +39,49 @@ a{color:inherit}
 .sp.end{height:80px;background:linear-gradient(var(--line),transparent)}
 /* sections */
 .s{max-width:760px;margin:0 auto;padding:0 clamp(20px,5vw,40px);text-align:center}
-.sl{margin:0 0 26px;display:flex;flex-direction:column;align-items:center;gap:10px;font:400 9.5px var(--wide);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.sl{margin:0 0 26px;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 11px var(--wide);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
 :root.L-ko .sl{font:500 12px var(--sans);letter-spacing:.16em}
 .sl i{width:7px;height:7px;border-radius:50%;background:var(--ink);margin-top:-4px}
 .sl b{font-weight:400;color:var(--ink)}
-h2{margin:0 auto;max-width:18em;font:300 clamp(26px,3.2vw,40px)/1.22 var(--disp);letter-spacing:-.01em}
-:root.L-ko h2{font-weight:400;letter-spacing:-.03em;line-height:1.38}
+h2{margin:0 auto;max-width:18em;font:400 clamp(30px,3.6vw,46px)/1.18 var(--disp);letter-spacing:0}
+:root.L-ko h2{font:400 clamp(24px,2.8vw,34px)/1.45 'Noto Sans KR',sans-serif;letter-spacing:-.03em}
 .lead{margin:22px auto 0;max-width:34em;color:#4a4946}
-.hint{margin:14px 0 0;font:400 9px var(--wide);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hint{margin:14px 0 0;font:500 10.5px var(--wide);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 :root.L-ko .hint{font:400 12px var(--sans);letter-spacing:.02em}
 h3,h4{font-weight:400}
 .kw{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:34px}
-.kw h4{margin:0 0 4px;font:400 10px var(--wide);letter-spacing:.22em;text-transform:uppercase}
+.kw h4{margin:0 0 4px;font:500 11.5px var(--wide);letter-spacing:.22em;text-transform:uppercase}
 :root.L-ko .kw h4{font:500 15px var(--sans);letter-spacing:.02em}
 .kw p{margin:0;color:#4a4946}
 /* pieces */
 .pc{margin:0 auto}
-.pc .no{margin:0;font:400 9.5px var(--wide);letter-spacing:.26em;color:var(--mute)}
-.pc h3{margin:8px 0 0;font:300 clamp(30px,4vw,48px)/1 var(--disp);font-stretch:108%;letter-spacing:.06em;text-transform:uppercase}
+.pc .no{margin:0;font:500 11px var(--wide);letter-spacing:.26em;color:var(--mute)}
+.pc h3{margin:6px 0 0;font:400 clamp(36px,4.6vw,56px)/1 var(--disp);letter-spacing:.04em}
 .pc .ty{margin:10px 0 28px;font:400 15px var(--sans);color:#4a4946}
-.sv{--s:.5;position:relative;display:grid;grid-template-columns:70% 30%;width:min(100%,720px);margin:0 auto;background:#fff;box-shadow:0 0 0 1px rgba(28,28,27,.08);touch-action:pan-y}
-.sv .cream{position:absolute;top:0;bottom:0;right:0;left:calc(var(--s) * 70%);background:var(--cream);transition:left .5s cubic-bezier(.2,.7,.2,1)}
+.sv{--s:.5;position:relative;width:min(100%,var(--w));margin:0 auto;touch-action:pan-y}
 .sv .im{position:relative;aspect-ratio:var(--a);cursor:ew-resize}
 .sv .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
 .sv .A{clip-path:inset(0 calc(100% - var(--s) * 100%) 0 0)}
 .sv .B{clip-path:inset(0 0 0 calc(var(--s) * 100%))}
-.sv .bar{position:absolute;top:0;bottom:0;left:calc(var(--s) * 100%);width:1px;background:rgba(28,28,27,.35);transition:left .5s cubic-bezier(.2,.7,.2,1)}
-.sv.drag .cream,.sv.drag img,.sv.drag .bar{transition:none}
-.sv .ld{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.sv .ld path{fill:none;stroke:#2a2926;stroke-width:.8;vector-effect:non-scaling-stroke;opacity:.75}
-.sv .dt{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border:1px solid #2a2926;border-radius:50%;background:var(--cream);pointer-events:none}
-.sv .lbs{position:relative}
-.sv .lb{position:absolute;left:14%;right:4%;margin:0;transform:translateY(-50%);text-align:left;font:400 8.5px/1.3 var(--wide);letter-spacing:.13em;text-transform:uppercase}
-:root.L-ko .sv .lb{font:500 12px/1.3 var(--sans);letter-spacing:.02em}
-.pc .ml{display:none;margin:14px 0 0;font:400 9px/1.6 var(--wide);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sv .bar{position:absolute;top:8%;bottom:8%;left:calc(var(--s) * 100%);width:1px;background:rgba(28,28,27,.18);transition:left .5s cubic-bezier(.2,.7,.2,1)}
+.sv.drag img,.sv.drag .bar{transition:none}
+/* photo stories */
+.ph{margin:0 auto;max-width:600px}
+.ph img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;margin:0 auto}
+.ph figcaption{margin-top:22px}
+.ph h4{margin:0;font:500 26px/1.2 var(--disp)}
+:root.L-ko .ph h4{font:500 19px 'Noto Sans KR',sans-serif}
+.ph p{margin:8px auto 0;max-width:30em;color:#4a4946;font-size:15.5px}
+.ph .pe{color:var(--acc)}
+.ph .cr{font:500 10px var(--wide);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .pc .se{margin:26px auto 0;max-width:30em;font:300 18px/1.5 var(--sans)}
-.pc .dm{margin:8px 0 0;font:400 9px var(--wide);letter-spacing:.2em;color:var(--mute)}
+.pc .dm{margin:8px 0 0;font:500 10.5px var(--wide);letter-spacing:.2em;color:var(--mute)}
 /* grammars */
-.vs{margin:44px 0 0;display:flex;justify-content:center;gap:28px;font:400 10px var(--wide);letter-spacing:.3em;text-transform:uppercase}
+.vs{margin:44px 0 0;display:flex;justify-content:center;gap:28px;font:500 11.5px var(--wide);letter-spacing:.3em;text-transform:uppercase}
 .vs em,.gr em{font-style:normal;color:var(--mute)}
 .gr{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
 .gr li{padding:22px 0;border-bottom:1px solid var(--line)}
-.gr .rk{margin:0;font:400 9px var(--wide);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.gr .rk{margin:0;font:500 10.5px var(--wide);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 :root.L-ko .gr .rk{font:500 12px var(--sans)}
 .gr .rv{margin:6px 0 0;display:grid;grid-template-columns:1fr auto 1fr;gap:18px;font-size:16px}
 .gr .rv span:first-child{text-align:right}.gr .rv span:last-child{text-align:left}
@@ -89,25 +90,20 @@ h3,h4{font-weight:400}
 .st{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:0}
 .st li{position:relative;padding:0 0 34px}
 .st li+li::before{content:"";display:block;width:1px;height:34px;margin:0 auto 18px;background:var(--line)}
-.st b{display:block;font:400 9px var(--wide);letter-spacing:.24em;color:var(--mute)}
-.st h4{margin:6px 0 2px;font:400 22px var(--disp)}
+.st b{display:block;font:500 10.5px var(--wide);letter-spacing:.24em;color:var(--mute)}
+.st h4{margin:6px 0 2px;font:500 26px var(--disp)}
 .st p{margin:0;color:#4a4946}
 /* contact */
 address{margin:34px 0 0;font-style:normal;line-height:2}
-address b{display:block;font:400 11px var(--wide);letter-spacing:.3em;margin-bottom:4px}
+address b{display:block;font:500 12.5px var(--wide);letter-spacing:.3em;margin-bottom:4px}
 address a{text-decoration:none;border-bottom:1px solid var(--line)}
-.btn{display:inline-block;margin-top:34px;padding:16px 34px;border:1px solid var(--ink);font:400 10px var(--wide);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
+.btn{display:inline-block;margin-top:34px;padding:16px 34px;border:1px solid var(--ink);font:500 11.5px var(--wide);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
 :root.L-ko .btn{font:500 14px var(--sans);letter-spacing:.06em}
 .btn:hover{background:var(--ink);color:var(--bg)}
-footer{padding:20px 20px 46px;text-align:center;font:400 8.5px/2 var(--wide);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+footer{padding:20px 20px 46px;text-align:center;font:500 10px/2 var(--wide);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 :root.L-ko footer{font:400 11px/2 var(--sans);letter-spacing:.04em}
 footer p{margin:0}
 @media(max-width:640px){
- .sv{grid-template-columns:100%}
- .sv .cream{right:0}
- .sv .ld,.sv .dt,.sv .lbs{display:none}
- .sv .cream{left:calc(var(--s) * 100%)}
- .pc .ml{display:block}
  .gr .rv{grid-template-columns:1fr;gap:2px}.gr .rv span{text-align:center!important}.gr .rv em{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sv *{transition:none!important}}
@@ -122,8 +118,8 @@ footer p{margin:0}
  <canvas id="px" aria-hidden="true"></canvas>
  <noscript><img class="hfb" src="img/helmet.webp" alt=""></noscript>
  <div class="hc">
-  <p class="k"><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></p>
   <h1>Elmo</h1>
+  <p class="k"><span class="it">Protezione della mente</span><span class="en">Protection of the mind</span><span class="ko">정신의 보호</span></p>
   <p class="tg"><span class="it">Biblioteche private e interni su misura</span><span class="en">Private libraries and bespoke interiors</span><span class="ko">개인 도서관과 맞춤 인테리어</span></p>
   <p class="pl">Firenze · Seoul</p>
  </div>
@@ -139,29 +135,59 @@ footer p{margin:0}
  </ul>
 </section>
 <div class="sp" aria-hidden="true"></div>
+<section class="s" id="italia">
+ <p class="sl"><i></i><b>02</b> <span class="it">Italia</span><span class="en">Italy</span><span class="ko">이탈리아</span></p>
+ <h2><span class="it">La grammatica italiana.</span><span class="en">The Italian grammar.</span><span class="ko">이탈리아의 문법.</span></h2>
+ <p class="lead"><span class="it">Legno intarsiato, oro, marmo, pietre dure: le botteghe italiane hanno fatto della materia un racconto. Le forme vengono dallo studiolo e dalla biblioteca.</span><span class="en">Inlaid wood, gold, marble, hardstones: Italian workshops turned material into narrative. The forms come from the studiolo and the library.</span><span class="ko">상감 나무, 금, 대리석, 준보석. 이탈리아 공방은 재료로 이야기를 만들었습니다. 형태는 스투디올로와 서재에서 나왔습니다.</span></p>
+ <div class="sp sm" aria-hidden="true"></div>
+ <figure class="ph"><img src="img/p_laurenziana.webp" alt="Laurentian Library" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Biblioteca Laurenziana</span><span class="en">Laurentian Library</span><span class="ko">라우렌치아나 도서관</span></h4><p><span class="it">Firenze, la biblioteca dei Medici disegnata da Michelangelo (1524–71): file di plutei in noce e la luce delle finestre alte sui libri.</span><span class="en">Florence, the Medici library designed by Michelangelo (1524–71): rows of walnut reading desks (plutei) and light from high windows on the books.</span><span class="ko">미켈란젤로가 설계한 피렌체 메디치 가문의 도서관(1524–71). 호두나무 열람대(플루테오)가 줄지어 서고, 높은 창의 빛이 책 위로 떨어집니다.</span></p><p class="pe">→ ELMO · <span class="it">Libreria e leggio in un solo mobile; la luce dall’alto sul libro.</span><span class="en">Bookcase and reading desk as one piece; light from above onto the book.</span><span class="ko">책장과 열람대를 한 몸으로 — 빛은 위에서 책 위로.</span></p><p class="cr">Richard Mortel · CC BY 2.0</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_studiolo.webp" alt="Gubbio studiolo" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Studiolo di Gubbio</span><span class="en">Gubbio studiolo</span><span class="ko">구비오 스투디올로</span></h4><p><span class="it">Lo studiolo del duca di Urbino (c. 1478–82): ante socchiuse, libri e strumenti disegnati nel legno.</span><span class="en">The Duke of Urbino’s study (c. 1478–82): half-open doors, books and instruments drawn in wood.</span><span class="ko">우르비노 공작의 작은 서재(1478–82년경). 벽 전체를 나무 상감으로 짜 반쯤 열린 장, 책, 악기를 그렸습니다.</span></p><p class="pe">→ ELMO · <span class="it">Una sola parete, scaffali veri e intarsiati alternati.</span><span class="en">One wall only, real and inlaid shelves alternating.</span><span class="ko">벽 한 면만 실제 선반과 상감 선반을 번갈아.</span></p><p class="cr">The Met, New York · CC0</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_francesco.webp" alt="Studiolo of Francesco I" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Studiolo di Francesco I</span><span class="en">Studiolo of Francesco I</span><span class="ko">프란체스코 1세의 스투디올로</span></h4><p><span class="it">Palazzo Vecchio, Firenze (1570–75): una stanza senza finestre sotto la volta, con armadi nascosti dietro ogni dipinto.</span><span class="en">Palazzo Vecchio, Florence (1570–75): a windowless room under a vault, with cupboards hidden behind every painting.</span><span class="ko">피렌체 베키오 궁(1570–75). 볼트 천장 아래 그림 뒤마다 수장 칸이 숨어 있는 창 없는 작은 방.</span></p><p class="pe">→ ELMO · <span class="it">Armadi dietro i pannelli: la stanza chiusa sotto la volta.</span><span class="en">Cupboards behind the panels: the closed room under the vault.</span><span class="ko">벽면 패널 뒤에 숨긴 수납 — 볼트 아래의 닫힌 방.</span></p><p class="cr">Giorgio Vasari e bottega · Web Gallery of Art · pubblico dominio</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_antonello.webp" alt="Saint Jerome in his Study" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">San Girolamo nello studio</span><span class="en">Saint Jerome in his Study</span><span class="ko">서재의 성 히에로니무스</span></h4><p><span class="it">Antonello da Messina (c. 1475): uno studio in legno — scaffali, sedile e leggio in un solo mobile — dentro una grande sala, illuminato dalle finestre.</span><span class="en">Antonello da Messina (c. 1475): a wooden study — shelves, seat and desk in one piece — set inside a great hall, lit from the windows.</span><span class="ko">안토넬로 다 메시나(1475년경). 큰 홀 안에 서가·의자·서안을 하나로 짠 목조 서재가 놓이고, 창의 빛이 책을 비춥니다.</span></p><p class="pe">→ ELMO · <span class="it">Una stanza nella stanza: il mobile è già lo studio.</span><span class="en">A room within a room: the furniture is the study.</span><span class="ko">방 안의 방: 가구가 곧 작은 서재.</span></p><p class="cr">National Gallery, London · pubblico dominio</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_carpaccio.webp" alt="Vision of Saint Augustine" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Visione di sant’Agostino</span><span class="en">Vision of Saint Augustine</span><span class="ko">성 아우구스티누스의 환시</span></h4><p><span class="it">Vittore Carpaccio (c. 1502), Venezia: libri sulle mensole, un armadio aperto, e una luce che attraversa lo studio dalla finestra.</span><span class="en">Vittore Carpaccio (c. 1502), Venice: books on brackets, an open cabinet, and light crossing the study from the window.</span><span class="ko">비토레 카르파초(1502년경), 베네치아. 선반 위 책, 열린 장 속 작은 수장 칸, 창으로 들어온 빛이 방을 가로지릅니다.</span></p><p class="pe">→ ELMO · <span class="it">Un solo raggio che attraversa la stanza: il chiaroscuro.</span><span class="en">A single ray across the room: chiaroscuro.</span><span class="ko">한 줄기 빛이 방을 가로지르는 키아로스쿠로.</span></p><p class="cr">Scuola di San Giorgio degli Schiavoni · pubblico dominio</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_barberini.webp" alt="Pietre dure cabinet" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Stipo in pietre dure</span><span class="en">Pietre dure cabinet</span><span class="ko">피에트레 두레 수장장</span></h4><p><span class="it">Lo stipo Barberini (c. 1623–29) con pannelli in pietre dure delle botteghe granducali fiorentine: dietro l’anta, cassetti di marmo.</span><span class="en">The Barberini cabinet (c. 1623–29) with pietre dure panels from the Florentine grand-ducal workshops: behind the door, marble drawers.</span><span class="ko">피렌체 대공 공방의 준보석 상감판을 끼운 바르베리니 수장장(1623–29년경). 문을 열면 대리석 서랍이 나옵니다.</span></p><p class="pe">→ ELMO · <span class="it">Cassetti dietro l’anta; la pietra solo su una faccia interna.</span><span class="en">Drawers behind the door; stone on one inner face only.</span><span class="ko">문 뒤에 숨은 서랍 — 돌 상감은 안쪽 한 면에만.</span></p><p class="cr">The Met, New York · CC0</p></figcaption></figure>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="corea">
+ <p class="sl"><i></i><b>03</b> <span class="it">Corea</span><span class="en">Korea</span><span class="ko">한국</span></p>
+ <h2><span class="it">La grammatica coreana.</span><span class="en">The Korean grammar.</span><span class="ko">한국의 문법.</span></h2>
+ <p class="lead"><span class="it">Lacca, madreperla, legno nudo, carta hanji: in Corea la materia resta sobria e lascia spazio al vuoto. Mobili bassi per lo studio del letterato.</span><span class="en">Lacquer, mother-of-pearl, bare wood, hanji paper: in Korea material stays restrained and leaves room for emptiness. Low furniture for the scholar’s study.</span><span class="ko">옻칠, 자개, 맨 나무, 한지. 한국의 재료는 절제되어 여백을 남깁니다. 선비의 방을 채운 낮은 가구.</span></p>
+ <div class="sp sm" aria-hidden="true"></div>
+ <figure class="ph"><img src="img/p_sarangbang.webp" alt="Sarangbang windows" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Finestre del sarangbang</span><span class="en">Sarangbang windows</span><span class="ko">사랑방 창호와 머름</span></h4><p><span class="it">La stanza dello studioso: il meoreum sotto le finestre fissa l’altezza dello sguardo da seduti, e la carta hanji filtra la luce in tutta la stanza.</span><span class="en">The scholar’s room: the meoreum panel under the windows sets the seated eye level, and hanji paper spreads the light through the room.</span><span class="ko">선비의 방, 사랑방. 창 아래 머름이 앉은 눈높이를 정하고, 한지 창호가 빛을 걸러 방 전체로 펼칩니다.</span></p><p class="pe">→ ELMO · <span class="it">Altezza del meoreum per la linea di librerie e luce.</span><span class="en">The meoreum height sets the line of shelves and light.</span><span class="ko">창 아래 머름 높이에 책장·조명 선을 맞춥니다.</span></p><p class="cr">Sarangbang · British Museum · Marie-Lan Nguyen, CC BY 2.5</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_sarangbang2.webp" alt="Inside the sarangbang" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Dentro il sarangbang</span><span class="en">Inside the sarangbang</span><span class="ko">사랑방 안 — 빛과 가구</span></h4><p><span class="it">Pareti di hanji, armadi a muro nascosti, un leggio basso e una lanterna: pochi mobili, bassi, e una luce morbida filtrata dalla carta.</span><span class="en">Hanji walls, cupboards hidden in the wall, a low reading table and a lantern: few, low pieces and soft light through paper.</span><span class="ko">한지 바른 벽, 벽장 속에 숨은 수납, 낮은 서안과 등롱. 가구는 낮고 적으며, 빛은 종이를 거쳐 부드럽게 퍼집니다.</span></p><p class="pe">→ ELMO · <span class="it">Armadi nel muro e luce di lanterna: mobili e luce dentro la parete.</span><span class="en">Storage in the wall and lantern light: furniture and light inside the wall.</span><span class="ko">벽 속 수납과 등롱의 빛 — 가구와 조명이 벽에 스밉니다.</span></p><p class="cr">Sarangbang · British Museum · Marie-Lan Nguyen, CC BY 2.5</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_chaekgado.webp" alt="Chaekgado" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Chaekgado</span><span class="en">Chaekgado</span><span class="ko">책가도</span></h4><p><span class="it">Il chaekgado di Yi Eungrok (1864–72): un paravento dipinto con scaffali pieni di libri e oggetti da studio, una biblioteca dipinta nella stanza.</span><span class="en">Yi Eungrok’s chaekgado (1864–72): a screen painted with shelves of books and scholar’s objects, a library painted into the room.</span><span class="ko">이응록의 책가도(1864–72). 책장 칸마다 책과 문방구를 그린 병풍 — 방 안에 그려 넣은 서재.</span></p><p class="pe">→ ELMO · <span class="it">La profondità delle nicchie, resa con la luce sotto i ripiani.</span><span class="en">The depth of the bays, made real with light under the shelves.</span><span class="ko">책장 칸의 깊이와 그림자를 실제 선반 조명으로.</span></p><p class="cr">Yi Eungrok · pubblico dominio</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_seoan.webp" alt="Seoan reading table" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Seoan</span><span class="en">Seoan reading table</span><span class="ko">서안</span></h4><p><span class="it">Il tavolo da lettura coreano con le estremità rialzate: basso, per leggere seduti a terra, con due cassetti.</span><span class="en">The Korean reading table with upturned ends: low, for reading seated on the floor, with two drawers.</span><span class="ko">양 끝이 말려 올라간 조선의 독서대. 앉아서 책을 펼치는 낮은 상, 서랍 둘.</span></p><p class="pe">→ ELMO · <span class="it">Il nostro Seoan: questo profilo alzato all’altezza di una sedia.</span><span class="en">Our Seoan: this profile raised to chair height.</span><span class="ko">ELMO의 서안 — 이 끝선을 입식 높이로.</span></p><p class="cr">Joseon · LACMA, Los Angeles · pubblico dominio</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_takjang.webp" alt="Tiered cabinet" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Takjang</span><span class="en">Tiered cabinet</span><span class="ko">탁장</span></h4><p><span class="it">Ripiano aperto in alto, ante al centro, cassetti in basso: la grammatica del sabang-takja e del mungap in un solo mobile.</span><span class="en">An open shelf above, doors in the middle, drawers below: the grammar of the sabang-takja and mungap in one piece.</span><span class="ko">위는 트인 선반, 가운데는 문, 아래는 서랍. 사방탁자와 문갑의 문법을 한 몸에 담은 3층 장.</span></p><p class="pe">→ ELMO · <span class="it">Vani aperti e chiusi: la proporzione tra mostrato e nascosto.</span><span class="en">Open and closed bays: the ratio of shown to hidden.</span><span class="ko">열린 칸과 닫힌 칸 — 보이는 것과 숨긴 것의 비례.</span></p><p class="cr">Joseon · LACMA, Los Angeles · pubblico dominio</p></figcaption></figure><div class="sp sm" aria-hidden="true"></div><figure class="ph"><img src="img/p_najeon.webp" alt="Mother-of-pearl scroll box" loading="lazy" decoding="async">
+ <figcaption><h4><span class="it">Scatola in madreperla</span><span class="en">Mother-of-pearl scroll box</span><span class="ko">나전 두루마리함</span></h4><p><span class="it">Lacca con drago e fenice in madreperla: il colore cambia con la luce.</span><span class="en">Lacquer with a dragon and phoenix in mother-of-pearl; the colour shifts with the light.</span><span class="ko">옻칠 바탕에 자개로 용과 봉황을 새긴 두루마리함. 빛에 따라 색이 바뀝니다.</span></p><p class="pe">→ ELMO · <span class="it">Una linea di madreperla sul piano dello scrittoio.</span><span class="en">One line of mother-of-pearl on the desk top.</span><span class="ko">서안 상판에 자개 선 하나.</span></p><p class="cr">Joseon · The Cleveland Museum of Art · CC0</p></figcaption></figure>
+</section>
+<div class="sp" aria-hidden="true"></div>
+<section class="s" id="grammatiche">
+ <p class="sl"><i></i><b>04</b> <span class="it">Due grammatiche</span><span class="en">Two grammars</span><span class="ko">두 문법</span></p>
+ <h2><span class="it">Lo studiolo italiano e il sarangbang coreano: due stanze chiuse per pensare.</span><span class="en">The Italian studiolo and the Korean sarangbang: two closed rooms for thinking.</span><span class="ko">이탈리아의 스투디올로와 한국의 사랑방, 생각하기 위한 두 개의 닫힌 방.</span></h2>
+ <p class="vs"><span>Italia</span><em>×</em><span>Corea</span></p>
+ <ul class="gr"><li><p class="rk"><span class="it">Materia</span><span class="en">Material</span><span class="ko">재료</span></p><p class="rv"><span><span class="it">Marmo, noce, bronzo</span><span class="en">Marble, walnut, bronze</span><span class="ko">대리석·호두나무·청동</span></span><em>×</em><span><span class="it">Pino, hanji, lacca</span><span class="en">Pine, hanji, lacquer</span><span class="ko">소나무·한지·옻칠</span></span></p><p class="re">→ <span class="it">Pietra e legno insieme</span><span class="en">Stone and wood together</span><span class="ko">돌과 나무를 함께</span></p></li><li><p class="rk"><span class="it">Mobili</span><span class="en">Furniture</span><span class="ko">가구</span></p><p class="rv"><span><span class="it">Alti, per sedersi</span><span class="en">Tall, for chairs</span><span class="ko">높은 가구, 의자 생활</span></span><em>×</em><span><span class="it">Bassi, a terra</span><span class="en">Low, on the floor</span><span class="ko">낮은 가구, 좌식 생활</span></span></p><p class="re">→ <span class="it">Proporzioni basse ad altezza di sedia</span><span class="en">Low proportions at chair height</span><span class="ko">의자 높이의 낮은 비례</span></p></li><li><p class="rk"><span class="it">Metallo</span><span class="en">Metal</span><span class="ko">금속</span></p><p class="rv"><span><span class="it">Bronzo fuso</span><span class="en">Cast bronze</span><span class="ko">주조 청동</span></span><em>×</em><span><span class="it">Ferramenta in ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></span></p><p class="re">→ <span class="it">La cerniera diventa ornamento</span><span class="en">The hinge becomes ornament</span><span class="ko">경첩이 장식이 됩니다</span></p></li><li><p class="rk"><span class="it">Luce</span><span class="en">Light</span><span class="ko">빛</span></p><p class="rv"><span><span class="it">Chiaroscuro</span><span class="en">Chiaroscuro</span><span class="ko">키아로스쿠로</span></span><em>×</em><span><span class="it">Luce filtrata dall’hanji</span><span class="en">Light through hanji</span><span class="ko">한지로 거른 빛</span></span></p><p class="re">→ <span class="it">2700 K dentro i mobili</span><span class="en">2700 K inside the furniture</span><span class="ko">가구 안의 2700K</span></p></li></ul>
+</section>
+<div class="sp" aria-hidden="true"></div>
 <section class="s" id="collezione">
- <p class="sl"><i></i><b>02</b> <span class="it">Mobili e luce</span><span class="en">Furniture and light</span><span class="ko">가구와 조명</span></p>
+ <p class="sl"><i></i><b>05</b> <span class="it">Mobili e luce</span><span class="en">Furniture and light</span><span class="ko">가구와 조명</span></p>
  <h2><span class="it">Mobili e luce per la biblioteca privata.</span><span class="en">Furniture and light for the private library.</span><span class="ko">개인 도서관을 위한 가구와 조명.</span></h2>
  <p class="lead"><span class="it">Otto pezzi, ognuno con un segreto e la luce già dentro.</span><span class="en">Eight pieces, each with a secret and the light already inside.</span><span class="ko">여덟 점의 가구, 저마다 하나의 비밀과 그 안에 담긴 빛.</span></p>
- <p class="hint"><span class="it">Metà materia, metà disegno: passa sopra per guidarlo tu.</span><span class="en">Half material, half drawing: hover to take control.</span><span class="ko">반은 재료, 반은 도면 — 마우스를 올리면 직접 움직일 수 있습니다.</span></p>
+ <p class="hint"><span class="it">Metà materia, metà disegno.</span><span class="en">Half material, half drawing.</span><span class="ko">반은 재료, 반은 도면.</span></p>
  <div class="sp sm" aria-hidden="true"></div>
  
 <article class="pc" id="soglia">
  <p class="no">01 / 08</p>
  <h3>Soglia</h3>
  <p class="ty"><span class="it">Porta-libreria a bilico</span><span class="en">Pivoting bookcase door</span><span class="ko">회전식 책장 비밀문</span></p>
- <div class="sv" style="--a:4/5">
-  <div class="cream"></div>
+ <div class="sv" style="--a:781/1141;--w:356px">
   <div class="im">
    <img class="A" src="img/x_soglia_A.webp" alt="Soglia — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_soglia_B.webp" alt="Soglia — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M39.14,47.43 L71.5,38.73 H74"/><path d="M45.54,49.97 L71.5,50.23 H74"/><path d="M43.13,53.29 L71.5,61.73 H74"/><path d="M33.66,74.52 L71.5,74.52 H74"/><path d="M33.63,88.92 L71.5,88.92 H74"/></svg>
-  <i class="dt" style="left:39.14%;top:47.43%"></i><i class="dt" style="left:45.54%;top:49.97%"></i><i class="dt" style="left:43.13%;top:53.29%"></i><i class="dt" style="left:33.66%;top:74.52%"></i><i class="dt" style="left:33.63%;top:88.92%"></i>
-  <div class="lbs"><p class="lb" style="top:38.73%"><span class="it">Cuoio</span><span class="en">Leather</span><span class="ko">가죽</span></p><p class="lb" style="top:50.23%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:61.73%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p><p class="lb" style="top:74.52%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:88.92%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p></div>
  </div>
- <p class="ml"><span class="it">Cuoio · Noce massello · Ferro brunito · Ottone · Bronzo brunito</span><span class="en">Leather · Solid walnut · Blackened steel · Brass fittings · Burnished bronze</span><span class="ko">가죽 · 호두나무 원목 · 흑철 · 황동 장석 · 청동</span></p>
  <p class="se"><span class="it">La libreria ruota sul suo perno e apre lo studio nascosto.</span><span class="en">The bookcase turns on its pivot and opens the hidden study.</span><span class="ko">책장이 축을 따라 돌며 숨은 서재가 열립니다.</span></p>
  <p class="dm">L 1000 · P 350 · H 2400 mm</p>
 </article><div class="sp sm" aria-hidden="true"></div>
@@ -169,18 +195,13 @@ footer p{margin:0}
  <p class="no">02 / 08</p>
  <h3>Mungap</h3>
  <p class="ty"><span class="it">Coppia di stipi bassi</span><span class="en">Pair of low document cabinets</span><span class="ko">쌍문갑</span></p>
- <div class="sv" style="--a:5/4">
-  <div class="cream"></div>
+ <div class="sv" style="--a:1170/776;--w:640px">
   <div class="im">
    <img class="A" src="img/x_mungap_A.webp" alt="Mungap — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_mungap_B.webp" alt="Mungap — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M57.51,57.49 L71.5,42.06 H74"/><path d="M50.64,58.82 L71.5,53.56 H74"/><path d="M57.11,59.77 L71.5,65.06 H74"/><path d="M51.52,61.15 L71.5,76.56 H74"/></svg>
-  <i class="dt" style="left:57.51%;top:57.49%"></i><i class="dt" style="left:50.64%;top:58.82%"></i><i class="dt" style="left:57.11%;top:59.77%"></i><i class="dt" style="left:51.52%;top:61.15%"></i>
-  <div class="lbs"><p class="lb" style="top:42.06%"><span class="it">Rovere fumé</span><span class="en">Smoked oak</span><span class="ko">훈연 참나무</span></p><p class="lb" style="top:53.56%"><span class="it">Paulonia</span><span class="en">Paulownia</span><span class="ko">오동나무</span></p><p class="lb" style="top:65.06%"><span class="it">Carta hanji</span><span class="en">Hanji paper</span><span class="ko">한지</span></p><p class="lb" style="top:76.56%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p></div>
  </div>
- <p class="ml"><span class="it">Rovere fumé · Paulonia · Carta hanji · Ottone</span><span class="en">Smoked oak · Paulownia · Hanji paper · Brass fittings</span><span class="ko">훈연 참나무 · 오동나무 · 한지 · 황동 장석</span></p>
  <p class="se"><span class="it">Premi il piano: dietro il dorso sale il vano per le carte.</span><span class="en">Press the top: behind the back, the slot for papers rises.</span><span class="ko">상판을 누르면 등판 뒤로 서류 칸이 올라옵니다.</span></p>
  <p class="dm">L 1600 (2 × 800) · P 380 · H 420 mm</p>
 </article><div class="sp sm" aria-hidden="true"></div>
@@ -188,18 +209,13 @@ footer p{margin:0}
  <p class="no">03 / 08</p>
  <h3>Seoan</h3>
  <p class="ty"><span class="it">Scrittoio dal piano scorrevole</span><span class="en">Writing desk with sliding top</span><span class="ko">상판이 밀리는 서안</span></p>
- <div class="sv" style="--a:5/4">
-  <div class="cream"></div>
+ <div class="sv" style="--a:1127/774;--w:640px">
   <div class="im">
    <img class="A" src="img/x_seoan_A.webp" alt="Seoan — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_seoan_B.webp" alt="Seoan — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18.17,23.18 L71.5,7.00 H74"/><path d="M40.06,25.38 L71.5,18.42 H74"/><path d="M40.56,26.72 L71.5,29.90 H74"/><path d="M36.39,31.18 L71.5,41.39 H74"/><path d="M36.39,31.21 L71.5,52.89 H74"/></svg>
-  <i class="dt" style="left:18.17%;top:23.18%"></i><i class="dt" style="left:40.06%;top:25.38%"></i><i class="dt" style="left:40.56%;top:26.72%"></i><i class="dt" style="left:36.39%;top:31.18%"></i><i class="dt" style="left:36.39%;top:31.21%"></i>
-  <div class="lbs"><p class="lb" style="top:7.00%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:18.42%"><span class="it">Cuoio</span><span class="en">Leather</span><span class="ko">가죽</span></p><p class="lb" style="top:29.90%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:41.39%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:52.89%"><span class="it">Marmo di Carrara</span><span class="en">Carrara marble</span><span class="ko">카라라 대리석</span></p></div>
  </div>
- <p class="ml"><span class="it">Bronzo brunito · Cuoio · Ottone · Noce massello · Marmo di Carrara</span><span class="en">Burnished bronze · Leather · Brass fittings · Solid walnut · Carrara marble</span><span class="ko">청동 · 가죽 · 황동 장석 · 호두나무 원목 · 카라라 대리석</span></p>
  <p class="se"><span class="it">Il piano di marmo scorre: sotto, il vano foderato in pelle.</span><span class="en">The marble top slides: beneath it, the leather-lined vault.</span><span class="ko">대리석 상판이 밀리고, 그 아래 가죽 비밀함이 드러납니다.</span></p>
  <p class="dm">L 1500 · P 650 · H 750 mm</p>
 </article><div class="sp sm" aria-hidden="true"></div>
@@ -207,18 +223,13 @@ footer p{margin:0}
  <p class="no">04 / 08</p>
  <h3>Gakgesuri</h3>
  <p class="ty"><span class="it">Stipo-cassaforte</span><span class="en">Strongbox cabinet</span><span class="ko">금고형 각게수리</span></p>
- <div class="sv" style="--a:4/5">
-  <div class="cream"></div>
+ <div class="sv" style="--a:926/1088;--w:443px">
   <div class="im">
    <img class="A" src="img/x_gak_A.webp" alt="Gakgesuri — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_gak_B.webp" alt="Gakgesuri — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M33.40,28.08 L71.5,24.75 H74"/><path d="M51.36,34.05 L71.5,36.25 H74"/><path d="M50.32,50.03 L71.5,47.74 H74"/><path d="M28.92,55.82 L71.5,59.24 H74"/></svg>
-  <i class="dt" style="left:33.40%;top:28.08%"></i><i class="dt" style="left:51.36%;top:34.05%"></i><i class="dt" style="left:50.32%;top:50.03%"></i><i class="dt" style="left:28.92%;top:55.82%"></i>
-  <div class="lbs"><p class="lb" style="top:24.75%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:36.25%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p><p class="lb" style="top:47.74%"><span class="it">Zelkova</span><span class="en">Zelkova</span><span class="ko">느티나무</span></p><p class="lb" style="top:59.24%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p></div>
  </div>
- <p class="ml"><span class="it">Ottone · Ferro brunito · Zelkova · Bronzo brunito</span><span class="en">Brass fittings · Blackened steel · Zelkova · Burnished bronze</span><span class="ko">황동 장석 · 흑철 · 느티나무 · 청동</span></p>
  <p class="se"><span class="it">L’anta si apre: sei cassetti e una cassaforte in acciaio.</span><span class="en">The door opens: six drawers and a steel safe.</span><span class="ko">문이 열리면 서랍 여섯 개와 강철 금고.</span></p>
  <p class="dm">L 600 · P 450 · H 900 mm</p>
 </article><div class="sp sm" aria-hidden="true"></div>
@@ -226,18 +237,13 @@ footer p{margin:0}
  <p class="no">05 / 08</p>
  <h3>Sabang</h3>
  <p class="ty"><span class="it">Étagère a quattro lati</span><span class="en">Four-sided étagère</span><span class="ko">사방탁자</span></p>
- <div class="sv" style="--a:4/5">
-  <div class="cream"></div>
+ <div class="sv" style="--a:767/1159;--w:344px">
   <div class="im">
    <img class="A" src="img/x_sabang_A.webp" alt="Sabang — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_sabang_B.webp" alt="Sabang — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M34.49,28.75 L71.5,28.75 H74"/><path d="M46.50,41.96 L71.5,41.96 H74"/><path d="M34.12,83.43 L71.5,83.43 H74"/></svg>
-  <i class="dt" style="left:34.49%;top:28.75%"></i><i class="dt" style="left:46.50%;top:41.96%"></i><i class="dt" style="left:34.12%;top:83.43%"></i>
-  <div class="lbs"><p class="lb" style="top:28.75%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p><p class="lb" style="top:41.96%"><span class="it">Frassino tinto nero</span><span class="en">Black-stained ash</span><span class="ko">흑색 물푸레나무</span></p><p class="lb" style="top:83.43%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p></div>
  </div>
- <p class="ml"><span class="it">Ferro brunito · Frassino tinto nero · Ottone</span><span class="en">Blackened steel · Black-stained ash · Brass fittings</span><span class="ko">흑철 · 흑색 물푸레나무 · 황동 장석</span></p>
  <p class="se"><span class="it">La base ruota sul suo asse e scopre il vano.</span><span class="en">The base turns on its axis and uncovers the compartment.</span><span class="ko">받침이 축을 따라 돌며 비밀 칸이 드러납니다.</span></p>
  <p class="dm">L 450 · P 450 · H 1700 mm</p>
 </article><div class="sp sm" aria-hidden="true"></div>
@@ -245,18 +251,13 @@ footer p{margin:0}
  <p class="no">06 / 08</p>
  <h3>Elmo</h3>
  <p class="ty"><span class="it">Poltrona da lettura a guscio</span><span class="en">Hooded reading chair</span><span class="ko">투구형 독서 의자</span></p>
- <div class="sv" style="--a:4/5">
-  <div class="cream"></div>
+ <div class="sv" style="--a:946/1082;--w:455px">
   <div class="im">
    <img class="A" src="img/x_poltrona_A.webp" alt="Elmo — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_poltrona_B.webp" alt="Elmo — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M39.82,25.12 L71.5,25.12 H74"/><path d="M35.23,41.54 L71.5,38.03 H74"/><path d="M47.05,46.03 L71.5,49.54 H74"/><path d="M32.82,77.65 L71.5,75.45 H74"/><path d="M32.93,84.75 L71.5,86.95 H74"/></svg>
-  <i class="dt" style="left:39.82%;top:25.12%"></i><i class="dt" style="left:35.23%;top:41.54%"></i><i class="dt" style="left:47.05%;top:46.03%"></i><i class="dt" style="left:32.82%;top:77.65%"></i><i class="dt" style="left:32.93%;top:84.75%"></i>
-  <div class="lbs"><p class="lb" style="top:25.12%"><span class="it">Feltro di lana</span><span class="en">Wool felt</span><span class="ko">울 펠트</span></p><p class="lb" style="top:38.03%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:49.54%"><span class="it">Cuoio</span><span class="en">Leather</span><span class="ko">가죽</span></p><p class="lb" style="top:75.45%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:86.95%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p></div>
  </div>
- <p class="ml"><span class="it">Feltro di lana · Noce massello · Cuoio · Bronzo brunito · Ferro brunito</span><span class="en">Wool felt · Solid walnut · Leather · Burnished bronze · Blackened steel</span><span class="ko">울 펠트 · 호두나무 원목 · 가죽 · 청동 · 흑철</span></p>
  <p class="se"><span class="it">Il guscio gira; dal bracciolo sale una lettera.</span><span class="en">The shell swivels; a letter rises from the armrest.</span><span class="ko">쉘이 돌고, 팔걸이 속에서 편지가 올라옵니다.</span></p>
  <p class="dm">L 820 · P 900 · H 1330 mm</p>
 </article><div class="sp sm" aria-hidden="true"></div>
@@ -264,18 +265,13 @@ footer p{margin:0}
  <p class="no">07 / 08</p>
  <h3>Luna</h3>
  <p class="ty"><span class="it">Lampada da lettura</span><span class="en">Reading lamp</span><span class="ko">독서등 루나</span></p>
- <div class="sv" style="--a:4/5">
-  <div class="cream"></div>
+ <div class="sv" style="--a:777/1159;--w:349px">
   <div class="im">
    <img class="A" src="img/x_luna_A.webp" alt="Luna — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_luna_B.webp" alt="Luna — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M36.16,37.34 L71.5,26.60 H74"/><path d="M36.16,37.61 L71.5,38.10 H74"/><path d="M33.84,39.36 L71.5,49.60 H74"/><path d="M33.27,83.51 L71.5,80.27 H74"/><path d="M34.98,88.52 L71.5,91.77 H74"/></svg>
-  <i class="dt" style="left:36.16%;top:37.34%"></i><i class="dt" style="left:36.16%;top:37.61%"></i><i class="dt" style="left:33.84%;top:39.36%"></i><i class="dt" style="left:33.27%;top:83.51%"></i><i class="dt" style="left:34.98%;top:88.52%"></i>
-  <div class="lbs"><p class="lb" style="top:26.60%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:38.10%"><span class="it">Gesso bianco</span><span class="en">White plaster</span><span class="ko">백색 석고</span></p><p class="lb" style="top:49.60%"><span class="it">LED 2700 K</span><span class="en">LED 2700 K</span><span class="ko">LED 2700 K</span></p><p class="lb" style="top:80.27%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:91.77%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p></div>
  </div>
- <p class="ml"><span class="it">Ottone · Gesso bianco · LED 2700 K · Bronzo brunito · Ferro brunito</span><span class="en">Brass fittings · White plaster · LED 2700 K · Burnished bronze · Blackened steel</span><span class="ko">황동 장석 · 백색 석고 · LED 2700 K · 청동 · 흑철</span></p>
  <p class="se"><span class="it">Svita la colonna: nella base, un piccolo vano.</span><span class="en">Unscrew the column: in the base, a small compartment.</span><span class="ko">기둥을 돌려 풀면 받침 속 작은 칸이 나옵니다.</span></p>
  <p class="dm">Ø 360 · H 1450 mm</p>
 </article><div class="sp sm" aria-hidden="true"></div>
@@ -283,44 +279,32 @@ footer p{margin:0}
  <p class="no">08 / 08</p>
  <h3>Scala</h3>
  <p class="ty"><span class="it">Scala da biblioteca a scomparsa</span><span class="en">Disappearing library ladder</span><span class="ko">사라지는 서가 사다리</span></p>
- <div class="sv" style="--a:4/5">
-  <div class="cream"></div>
+ <div class="sv" style="--a:871/952;--w:476px">
   <div class="im">
    <img class="A" src="img/x_scala_A.webp" alt="Scala — render" loading="lazy" decoding="async">
    <img class="B" src="img/x_scala_B.webp" alt="Scala — drawing" loading="lazy" decoding="async">
    <span class="bar"></span>
   </div>
-  <svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M36.54,23.37 L71.5,23.37 H74"/><path d="M56.60,51.08 L71.5,51.08 H74"/><path d="M40.82,69.28 L71.5,63.64 H74"/><path d="M46.80,72.56 L71.5,75.14 H74"/><path d="M27.05,83.59 L71.5,86.64 H74"/></svg>
-  <i class="dt" style="left:36.54%;top:23.37%"></i><i class="dt" style="left:56.60%;top:51.08%"></i><i class="dt" style="left:40.82%;top:69.28%"></i><i class="dt" style="left:46.80%;top:72.56%"></i><i class="dt" style="left:27.05%;top:83.59%"></i>
-  <div class="lbs"><p class="lb" style="top:23.37%"><span class="it">Bronzo brunito</span><span class="en">Burnished bronze</span><span class="ko">청동</span></p><p class="lb" style="top:51.08%"><span class="it">Noce massello</span><span class="en">Solid walnut</span><span class="ko">호두나무 원목</span></p><p class="lb" style="top:63.64%"><span class="it">Ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></p><p class="lb" style="top:75.14%"><span class="it">Ottone dorato</span><span class="en">Gilt brass</span><span class="ko">도금 황동</span></p><p class="lb" style="top:86.64%"><span class="it">Ferro brunito</span><span class="en">Blackened steel</span><span class="ko">흑철</span></p></div>
  </div>
- <p class="ml"><span class="it">Bronzo brunito · Noce massello · Ottone · Ottone dorato · Ferro brunito</span><span class="en">Burnished bronze · Solid walnut · Brass fittings · Gilt brass · Blackened steel</span><span class="ko">청동 · 호두나무 원목 · 황동 장석 · 도금 황동 · 흑철</span></p>
  <p class="se"><span class="it">La scala corre sul binario ed entra nella nicchia: resta una linea.</span><span class="en">The ladder runs along the rail into the niche: only a line remains.</span><span class="ko">사다리가 레일을 따라 벽감으로 들어가 선 하나만 남습니다.</span></p>
  <p class="dm">H 2700 mm</p>
 </article>
 </section>
 <div class="sp" aria-hidden="true"></div>
-<section class="s" id="grammatiche">
- <p class="sl"><i></i><b>03</b> <span class="it">Due grammatiche</span><span class="en">Two grammars</span><span class="ko">두 문법</span></p>
- <h2><span class="it">Lo studiolo italiano e il sarangbang coreano: due stanze chiuse per pensare.</span><span class="en">The Italian studiolo and the Korean sarangbang: two closed rooms for thinking.</span><span class="ko">이탈리아의 스투디올로와 한국의 사랑방, 생각하기 위한 두 개의 닫힌 방.</span></h2>
- <p class="vs"><span>Italia</span><em>×</em><span>Corea</span></p>
- <ul class="gr"><li><p class="rk"><span class="it">Materia</span><span class="en">Material</span><span class="ko">재료</span></p><p class="rv"><span><span class="it">Marmo, noce, bronzo</span><span class="en">Marble, walnut, bronze</span><span class="ko">대리석·호두나무·청동</span></span><em>×</em><span><span class="it">Pino, hanji, lacca</span><span class="en">Pine, hanji, lacquer</span><span class="ko">소나무·한지·옻칠</span></span></p><p class="re">→ <span class="it">Pietra e legno insieme</span><span class="en">Stone and wood together</span><span class="ko">돌과 나무를 함께</span></p></li><li><p class="rk"><span class="it">Mobili</span><span class="en">Furniture</span><span class="ko">가구</span></p><p class="rv"><span><span class="it">Alti, per sedersi</span><span class="en">Tall, for chairs</span><span class="ko">높은 가구, 의자 생활</span></span><em>×</em><span><span class="it">Bassi, a terra</span><span class="en">Low, on the floor</span><span class="ko">낮은 가구, 좌식 생활</span></span></p><p class="re">→ <span class="it">Proporzioni basse ad altezza di sedia</span><span class="en">Low proportions at chair height</span><span class="ko">의자 높이의 낮은 비례</span></p></li><li><p class="rk"><span class="it">Metallo</span><span class="en">Metal</span><span class="ko">금속</span></p><p class="rv"><span><span class="it">Bronzo fuso</span><span class="en">Cast bronze</span><span class="ko">주조 청동</span></span><em>×</em><span><span class="it">Ferramenta in ottone</span><span class="en">Brass fittings</span><span class="ko">황동 장석</span></span></p><p class="re">→ <span class="it">La cerniera diventa ornamento</span><span class="en">The hinge becomes ornament</span><span class="ko">경첩이 장식이 됩니다</span></p></li><li><p class="rk"><span class="it">Luce</span><span class="en">Light</span><span class="ko">빛</span></p><p class="rv"><span><span class="it">Chiaroscuro</span><span class="en">Chiaroscuro</span><span class="ko">키아로스쿠로</span></span><em>×</em><span><span class="it">Luce filtrata dall’hanji</span><span class="en">Light through hanji</span><span class="ko">한지로 거른 빛</span></span></p><p class="re">→ <span class="it">2700 K dentro i mobili</span><span class="en">2700 K inside the furniture</span><span class="ko">가구 안의 2700K</span></p></li></ul>
-</section>
-<div class="sp" aria-hidden="true"></div>
 <section class="s" id="metodo">
- <p class="sl"><i></i><b>04</b> <span class="it">Metodo</span><span class="en">Method</span><span class="ko">작업 방식</span></p>
+ <p class="sl"><i></i><b>06</b> <span class="it">Metodo</span><span class="en">Method</span><span class="ko">작업 방식</span></p>
  <h2><span class="it">Cinque passi, un solo interlocutore.</span><span class="en">Five steps, one point of contact.</span><span class="ko">다섯 단계, 한 명의 담당자.</span></h2>
  <ol class="st"><li><b>01</b><h4><span class="it">Ascolto</span><span class="en">Listening</span><span class="ko">경청</span></h4><p><span class="it">Come leggi, cosa custodisci, chi può entrare.</span><span class="en">How you read, what you keep, who may enter.</span><span class="ko">어떻게 읽고, 무엇을 간직하고, 누가 들어올 수 있는지.</span></p></li><li><b>02</b><h4><span class="it">Concetto</span><span class="en">Concept</span><span class="ko">개념</span></h4><p><span class="it">La stanza scritta prima di essere disegnata.</span><span class="en">The room written before it is drawn.</span><span class="ko">그리기 전에 글로 쓰는 방.</span></p></li><li><b>03</b><h4><span class="it">Materia</span><span class="en">Material</span><span class="ko">재료</span></h4><p><span class="it">Legno, pietra e metallo tra le mani.</span><span class="en">Wood, stone and metal in your hands.</span><span class="ko">나무·돌·금속 견본을 직접 손에.</span></p></li><li><b>04</b><h4><span class="it">Bottega</span><span class="en">Workshop</span><span class="ko">공방</span></h4><p><span class="it">Con artigiani a Firenze e in Corea.</span><span class="en">With craftsmen in Florence and Korea.</span><span class="ko">피렌체와 한국의 장인과 함께.</span></p></li><li><b>05</b><h4><span class="it">Archivio</span><span class="en">Archive</span><span class="ko">기록</span></h4><p><span class="it">Disegni consegnati solo a te.</span><span class="en">Drawings delivered to you alone.</span><span class="ko">도면은 오직 고객에게만.</span></p></li></ol>
 </section>
 <div class="sp" aria-hidden="true"></div>
 <section class="s" id="discrezione">
- <p class="sl"><i></i><b>05</b> <span class="it">Discrezione</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></p>
+ <p class="sl"><i></i><b>07</b> <span class="it">Discrezione</span><span class="en">Discretion</span><span class="ko">기밀 유지</span></p>
  <h2><span class="it">Ciò che costruiamo per te resta tuo.</span><span class="en">What we build for you stays yours.</span><span class="ko">당신을 위해 지은 것은 당신의 것으로 남습니다.</span></h2>
  <p class="lead"><span class="it">Accordo di riservatezza prima della prima visita. Nessun nome, indirizzo o fotografia pubblicati.</span><span class="en">A confidentiality agreement before the first visit. No names, addresses or photographs published.</span><span class="ko">첫 방문 전 비밀유지 약정. 이름·주소·사진은 공개하지 않습니다.</span></p>
 </section>
 <div class="sp" aria-hidden="true"></div>
 <section class="s" id="contatti">
- <p class="sl"><i></i><b>06</b> <span class="it">Contatto</span><span class="en">Contact</span><span class="ko">문의</span></p>
+ <p class="sl"><i></i><b>08</b> <span class="it">Contatto</span><span class="en">Contact</span><span class="ko">문의</span></p>
  <h2><span class="it">Su appuntamento.</span><span class="en">By appointment.</span><span class="ko">예약제로 만납니다.</span></h2>
  <address><b>ELMO COMPANY</b>Seungwan Cho<br><a href="mailto:m48a2c999@gmail.com">m48a2c999@gmail.com</a><br><a href="tel:+821027012971">+82 10 2701 2971</a><br>Firenze · Seoul</address>
  <a class="btn" href="mailto:m48a2c999@gmail.com?subject=ELMO%20%E2%80%94%20Biblioteca%20privata"><span class="it">Scrivici</span><span class="en">Write to us</span><span class="ko">문의하기</span></a>
