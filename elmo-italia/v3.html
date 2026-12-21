@@ -143,7 +143,7 @@ footer p{margin:0}
  <p class="sl"><i></i><b>02</b> <span class="it">Mobili e luce</span><span class="en">Furniture and light</span><span class="ko">가구와 조명</span></p>
  <h2><span class="it">Mobili e luce per la biblioteca privata.</span><span class="en">Furniture and light for the private library.</span><span class="ko">개인 도서관을 위한 가구와 조명.</span></h2>
  <p class="lead"><span class="it">Otto pezzi, ognuno con un segreto e la luce già dentro.</span><span class="en">Eight pieces, each with a secret and the light already inside.</span><span class="ko">여덟 점의 가구, 저마다 하나의 비밀과 그 안에 담긴 빛.</span></p>
- <p class="hint"><span class="it">Metà materia, metà disegno: muovi il cursore sull’immagine.</span><span class="en">Half material, half drawing: move across the image.</span><span class="ko">반은 재료, 반은 도면 — 이미지 위에서 움직여 보세요.</span></p>
+ <p class="hint"><span class="it">Metà materia, metà disegno: passa sopra per guidarlo tu.</span><span class="en">Half material, half drawing: hover to take control.</span><span class="ko">반은 재료, 반은 도면 — 마우스를 올리면 직접 움직일 수 있습니다.</span></p>
  <div class="sp sm" aria-hidden="true"></div>
  
 <article class="pc" id="soglia">
@@ -340,16 +340,30 @@ function setL(l){L.forEach(function(x){R.classList.toggle('L-'+x,x===l&&x!=='it'
 var s=null;try{s=localStorage.getItem('elmo-lang')}catch(e){}
 if(!s){var n=(navigator.language||'it').slice(0,2);s=L.indexOf(n)>=0?n:'en'}
 setL(s);L.forEach(function(x){document.getElementById('l-'+x).onclick=function(){setL(x)}});
-/* split viewers */
-document.querySelectorAll('.sv').forEach(function(sv){
- var im=sv.querySelector('.im'),down=false;
+/* split viewers: sweep by themselves while on screen; the pointer takes over on hover or drag */
+var SV=[].slice.call(document.querySelectorAll('.sv')),RMv=matchMedia('(prefers-reduced-motion: reduce)').matches;
+SV.forEach(function(sv,i){
+ var im=sv.querySelector('.im'),down=false;sv._ph=i*1.3;sv._hold=0;
  function at(e){var r=im.getBoundingClientRect();var v=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));sv.style.setProperty('--s',v.toFixed(3))}
  im.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||down)at(e)});
- im.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){sv.classList.add('drag');at(e)}});
- im.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){sv.classList.remove('drag');sv.style.setProperty('--s',.5)}});
- im.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){down=true;sv.classList.add('drag');at(e)}});
- window.addEventListener('pointerup',function(){if(down){down=false;sv.classList.remove('drag')}});
+ im.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){sv._hold=1;sv.classList.add('drag');at(e)}});
+ im.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){sv._hold=0;sv._t0=null}});
+ im.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){down=true;sv._hold=1;sv.classList.add('drag');at(e)}});
+ window.addEventListener('pointerup',function(){if(down){down=false;setTimeout(function(){sv._hold=0;sv._t0=null},1600)}});
 });
+if(!RMv&&'IntersectionObserver'in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target._vis=e.isIntersecting})},{threshold:.25});
+ SV.forEach(function(sv){io.observe(sv)});
+ (function tick(now){
+  SV.forEach(function(sv){
+   if(!sv._vis||sv._hold)return;
+   if(sv._t0==null){sv._t0=now;sv._s0=parseFloat(getComputedStyle(sv).getPropertyValue('--s'))||.5}
+   var T=(now-sv._t0)/1000,k=Math.min(1,T/1.2),wave=.5+.3*Math.sin(T*2*Math.PI/7+sv._ph);
+   sv.classList.add('drag');sv.style.setProperty('--s',(sv._s0+(wave-sv._s0)*k).toFixed(4));
+  });
+  requestAnimationFrame(tick);
+ })(performance.now());
+}
 /* particle-network helmet */
 var cv=document.getElementById('px');if(!cv||!cv.getContext)return;
 var ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
