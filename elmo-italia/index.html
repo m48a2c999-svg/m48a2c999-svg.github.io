@@ -253,7 +253,7 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
  </div>
  <figure class="hx-r">
   <div class="hw"><img src="img/helmet.webp" alt="Barbuta, Milano, c. 1475" width="745" height="1119"></div>
-  <figcaption><b>Barbuta · Milano, c. 1475</b><span class="it">Elmo italiano del Quattrocento, battuto da un’unica lastra d’acciaio. Protegge la testa, sede del pensiero: da qui prende il nome ELMO.</span><span class="en">Fifteenth-century Italian helmet, raised from a single sheet of steel. It protects the head, the seat of thought: ELMO takes its name from it.</span><span class="ko">15세기 이탈리아 투구. 한 장의 강철을 두드려 빚어냈습니다. 생각이 머무는 머리를 지키는 이 투구에서 ELMO라는 이름이 왔습니다.</span><small>The Metropolitan Museum of Art, New York · CC0</small></figcaption>
+  <figcaption><b>Barbuta · <span class="it">probabilmente Milano</span><span class="en">probably Milan</span><span class="ko">밀라노 추정</span>, c. 1475</b><span class="it">Elmo in acciaio del Quattrocento, alto 27 cm. Protegge la testa, sede del pensiero: da qui prende il nome ELMO.</span><span class="en">Fifteenth-century steel helmet, 27 cm high. It protects the head, the seat of thought: ELMO takes its name from it.</span><span class="ko">15세기 강철 투구, 높이 27cm. 생각이 머무는 머리를 지키는 이 투구에서 ELMO라는 이름이 왔습니다.</span><small>The Metropolitan Museum of Art, New York · inv. 49.163.2 · <span class="it">Dono di Alan Rutherfurd Stuyvesant, 1949</span><span class="en">Gift of Alan Rutherfurd Stuyvesant, 1949</span><span class="ko">앨런 러더퍼드 스타이브센트 기증, 1949</span> · CC0</small></figcaption>
  </figure>
 </section>
 
@@ -780,7 +780,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 
 <footer><div class="wrap">
  <span>© 2026 ELMO COMPANY · Seungwan Cho</span>
- <span><span class="it">Elmo in copertina: barbuta, Milano c. 1475, The Metropolitan Museum of Art, CC0.</span><span class="en">Cover helmet: barbuta, Milan c. 1475, The Metropolitan Museum of Art, CC0.</span><span class="ko">표지 투구: 바르부타, 밀라노 1475년경, 메트로폴리탄 미술관, CC0.</span></span>
+ <span><span class="it">Elmo in copertina: barbuta, probabilmente Milano, c. 1475. The Metropolitan Museum of Art, New York, inv. 49.163.2, CC0.</span><span class="en">Cover helmet: barbute, probably Milan, c. 1475. The Metropolitan Museum of Art, New York, acc. no. 49.163.2, CC0.</span><span class="ko">표지 투구: 바르부타, 밀라노 추정, 1475년경. 뉴욕 메트로폴리탄 미술관 소장(49.163.2), CC0.</span></span>
  <span><span class="it">Su appuntamento · Massima riservatezza</span><span class="en">By appointment · Full discretion</span><span class="ko">예약제 · 철저한 기밀 유지</span></span>
 </div></footer>
 
@@ -1288,7 +1288,7 @@ document.querySelectorAll('.pc .stage').forEach(function(st,i){var m=st.closest(
 })();
 </script><script type="module">
 if (!document.documentElement.classList.contains('no-webgl') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const hw = document.querySelector('.hero2 .hw'), im = hw && hw.querySelector('img');
+  const hw = document.querySelector('.hero .hw'), im = hw && hw.querySelector('img');
   if (im) setTimeout(async () => { try { await im.decode(); const { mountHelmet } = await import('./js/helmet3d.js');
     mountHelmet(hw, { photo: im, onReady: () => requestAnimationFrame(() => hw.classList.add('h3d-on')) }); } catch (e) { console.warn('helmet 3d', e); } }, 1700);
 }
