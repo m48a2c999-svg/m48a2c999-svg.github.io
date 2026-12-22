@@ -189,6 +189,10 @@ header .mb{border:0!important;padding:8px 4px!important}
 .chi .pr b{display:block;font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif);font-weight:300}
 .chi .pr .rl{display:block;font:italic 300 18px var(--serif);color:var(--accent);margin:4px 0 12px}
 .chi .pr p{margin:0;font-size:15px;line-height:1.75;color:#55524c}
+/* hero helmet turns slowly (3D, photo-textured) */
+.hero2 .hw{position:relative;display:inline-block;line-height:0}
+.hero2 .h3d{position:absolute;left:50%;top:50%;height:121%;width:auto;aspect-ratio:.95/1;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+.hero2 .hw.h3d-on img{opacity:0!important}.hero2 .hw.h3d-on .h3d{opacity:1}
 /* calmer hero: smaller helmet */
 .hero img{height:min(46svh,560px)!important;max-width:58vw!important}
 .hero .big{font-size:clamp(96px,19vw,300px)!important}
@@ -248,7 +252,7 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
   <a class="go" href="#atelier"><span class="it">Esplorare l’Atelier</span><span class="en">Explore the Atelier</span><span class="ko">아틀리에 둘러보기</span></a>
  </div>
  <figure class="hx-r">
-  <img src="img/helmet.webp" alt="Barbuta, Milano, c. 1475" width="745" height="1119">
+  <div class="hw"><img src="img/helmet.webp" alt="Barbuta, Milano, c. 1475" width="745" height="1119"></div>
   <figcaption><b>Barbuta · Milano, c. 1475</b><span class="it">Elmo italiano del Quattrocento, battuto da un’unica lastra d’acciaio. Protegge la testa, sede del pensiero: da qui prende il nome ELMO.</span><span class="en">Fifteenth-century Italian helmet, raised from a single sheet of steel. It protects the head, the seat of thought: ELMO takes its name from it.</span><span class="ko">15세기 이탈리아 투구. 한 장의 강철을 두드려 빚어냈습니다. 생각이 머무는 머리를 지키는 이 투구에서 ELMO라는 이름이 왔습니다.</span><small>The Metropolitan Museum of Art, New York · CC0</small></figcaption>
  </figure>
 </section>
@@ -1284,7 +1288,7 @@ document.querySelectorAll('.pc .stage').forEach(function(st,i){var m=st.closest(
 })();
 </script><script type="module">
 if (!document.documentElement.classList.contains('no-webgl') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const hw = document.querySelector('.hero .hw'), im = hw && hw.querySelector('img');
+  const hw = document.querySelector('.hero2 .hw'), im = hw && hw.querySelector('img');
   if (im) setTimeout(async () => { try { await im.decode(); const { mountHelmet } = await import('./js/helmet3d.js');
     mountHelmet(hw, { photo: im, onReady: () => requestAnimationFrame(() => hw.classList.add('h3d-on')) }); } catch (e) { console.warn('helmet 3d', e); } }, 1700);
 }
