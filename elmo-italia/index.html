@@ -594,8 +594,8 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
    <address>
     <b>ELMO COMPANY</b>
     Seungwan Cho — <span class="it">Fondatore, direttore creativo</span><span class="en">Founder, creative director</span><span class="ko">대표</span><br>
-    m48a2c999@gmail.com<br>
-    +82 10 2701 2971<br>
+    <a href="mailto:elmobiblioteche@gmail.com">elmobiblioteche@gmail.com</a><br>
+    <a href="tel:+821027012971">+82 10 2701 2971</a><br>
     Firenze: Hazal Korkmaz · <a href="tel:+393716633946">+39 3716633946</a>
    </address>
   </div>
@@ -829,10 +829,10 @@ f.addEventListener('submit',e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
  const lg=R.lang;
- const M={it:['Inserite nome ed email.','Apri nel programma di posta',' — oppure scrivete a m48a2c999@gmail.com'],en:['Please add your name and email.','Open in your mail app',' — or write to m48a2c999@gmail.com'],ko:['이름과 이메일을 적어 주세요.','메일 앱에서 열기',' — 또는 m48a2c999@gmail.com 으로 보내 주세요']}[lg];
+ const M={it:['Inserite nome ed email.','Apri nel programma di posta',' — oppure scrivete a elmobiblioteche@gmail.com'],en:['Please add your name and email.','Open in your mail app',' — or write to elmobiblioteche@gmail.com'],ko:['이름과 이메일을 적어 주세요.','메일 앱에서 열기',' — 또는 elmobiblioteche@gmail.com 으로 보내 주세요']}[lg];
  if(!v('fn')||!v('fe')){out.textContent=M[0];return}
  const body=['Nome / Name: '+v('fn'),'Email: '+v('fe'),'Città / City: '+v('fc'),'Progetto / Project: '+v('fp'),'',v('fm')].join('\n');
- const href='mailto:m48a2c999@gmail.com?subject='+encodeURIComponent('ELMO — '+v('fp'))+'&body='+encodeURIComponent(body);
+ const href='mailto:elmobiblioteche@gmail.com?subject='+encodeURIComponent('ELMO — '+v('fp'))+'&body='+encodeURIComponent(body);
  out.textContent='';const a=document.createElement('a');a.href=href;a.textContent=M[1];out.append(a,document.createTextNode(M[2]));
 });
 }
