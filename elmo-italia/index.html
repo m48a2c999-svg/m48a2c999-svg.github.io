@@ -178,6 +178,8 @@ header .lg button+button::before{content:"/";margin-right:12px;color:var(--mute)
 header .lg button[aria-pressed=true]{color:var(--ink)!important;background:none!important;text-decoration:underline;text-underline-offset:6px}
 header.lt .lg button{color:#8a867f!important} header.lt .lg button[aria-pressed=true]{color:#1a1a19!important}
 header .mb{border:0!important;padding:8px 4px!important}
+/* studiolo scale note: fits on phones */
+@media(max-width:760px){.s3 .s3-sc{left:20px;right:20px;top:84px;text-align:right;font-size:9.5px;letter-spacing:.05em;white-space:nowrap}}
 /* wall icons */
 .ws.wsi{background:none!important;border:0!important;aspect-ratio:auto!important;padding:6px 0 4px!important;justify-content:flex-start!important}
 .ws.wsi .wic{width:76px!important;height:76px!important;margin:0!important;color:var(--ink)}
@@ -1188,9 +1190,9 @@ let apply = function (p) {
   dash.opacity = .8 * an;
   // stage 4: the room closes and darkens, then L1 → L2 → L3 switch on in sequence
   const dark = clamp01((p - 0.74) / 0.06);
-  hemi.intensity = 0.9 * m * (1 - 0.9 * dark);
-  key.intensity = 1.6 * m * (1 - dark);
-  const l1 = ease(clamp01((p - 0.79) / 0.05)), l2 = ease(clamp01((p - 0.855) / 0.05)), l3 = ease(clamp01((p - 0.92) / 0.05));
+  hemi.intensity = 0.9 * m * (1 - 0.55 * dark);
+  key.intensity = 1.6 * m * (1 - 0.7 * dark);
+  const l1 = ease(clamp01((p - 0.765) / 0.05)), l2 = ease(clamp01((p - 0.83) / 0.05)), l3 = ease(clamp01((p - 0.895) / 0.05));
   L1.intensity = 5 * l1; l1glow.material.opacity = 0.4 * l1; hanjiMat.emissiveIntensity = 0.85 * l1;
   L2a.intensity = 4.5 * l2; L2b.intensity = 4.5 * l2; stripMat.opacity = l2; washMat.opacity = 0.24 * l2;
   L3.intensity = 6 * l3; pool.material.opacity = 0.5 * l3; MAT.plasterLuna.emissiveIntensity = 1.3 * l3;
