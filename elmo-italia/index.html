@@ -614,7 +614,7 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
      <option value="Altro" data-it="Altro" data-en="Other" data-ko="기타">Altro</option>
     </select></label>
    <label><span class="it">Messaggio</span><span class="en">Message</span><span class="ko">메시지</span><textarea id="fm" name="message"></textarea></label>
-   <button class="sub" type="submit"><span class="it">Prepara la richiesta</span><span class="en">Prepare the request</span><span class="ko">요청서 만들기</span></button>
+   <input id="fh" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="sub" type="submit"><span class="it">Invia la richiesta</span><span class="en">Send the request</span><span class="ko">문의 보내기</span></button>
    <p id="out" aria-live="polite"></p>
   </form>
  </div>
@@ -827,15 +827,26 @@ document.querySelectorAll('.pc').forEach(pc=>{
  b.onclick=tg;st.onclick=tg;
 });
 const f=document.getElementById('f'),out=document.getElementById('out');
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
  e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
+ const v=id=>{const x=document.getElementById(id);return x?x.value.trim():''};
  const lg=R.lang;
- const M={it:['Inserite nome ed email.','Apri nel programma di posta',' — oppure scrivete a elmobiblioteche@gmail.com'],en:['Please add your name and email.','Open in your mail app',' — or write to elmobiblioteche@gmail.com'],ko:['이름과 이메일을 적어 주세요.','메일 앱에서 열기',' — 또는 elmobiblioteche@gmail.com 으로 보내 주세요']}[lg];
+ const M={it:['Inserite nome ed email.','Invio in corso…','Grazie. Abbiamo ricevuto la vostra richiesta e vi risponderemo al più presto.','Invio non riuscito. Scriveteci direttamente a '],
+          en:['Please add your name and email.','Sending…','Thank you. We have received your request and will reply shortly.','Sending failed. Please write to us at '],
+          ko:['이름과 이메일을 적어 주세요.','보내는 중…','감사합니다. 문의를 잘 받았습니다. 곧 연락드리겠습니다.','전송에 실패했습니다. 다음 주소로 직접 보내 주세요: ']}[lg];
  if(!v('fn')||!v('fe')){out.textContent=M[0];return}
- const body=['Nome / Name: '+v('fn'),'Email: '+v('fe'),'Città / City: '+v('fc'),'Progetto / Project: '+v('fp'),'',v('fm')].join('\n');
- const href='mailto:elmobiblioteche@gmail.com?subject='+encodeURIComponent('ELMO — '+v('fp'))+'&body='+encodeURIComponent(body);
- out.textContent='';const a=document.createElement('a');a.href=href;a.textContent=M[1];out.append(a,document.createTextNode(M[2]));
+ if(v('fh')){out.textContent=M[2];f.reset();return}
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;out.textContent=M[1];
+ const data={name:v('fn'),email:v('fe'),'città / city':v('fc'),'progetto / project':v('fp'),messaggio:v('fm'),lingua:lg,
+   _subject:'ELMO — Nuova richiesta: '+v('fp')+' ('+v('fn')+')',_template:'table',_captcha:'false'};
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/elmobiblioteche@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+  out.textContent=M[2];f.reset();
+ }catch(err){
+  out.textContent=M[3];const a=document.createElement('a');a.href='mailto:elmobiblioteche@gmail.com?subject='+encodeURIComponent('ELMO — '+v('fp'));a.textContent='elmobiblioteche@gmail.com';out.append(a);
+ }finally{btn.disabled=false}
 });
 }
 </script>
