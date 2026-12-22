@@ -91,7 +91,7 @@ def add_tag(text):
 def sitemap_xml(G):
     """루트 sitemap.xml — 고정 페이지 + ELMO 노트 글 전체(날짜 포함)."""
     base = 'https://m48a2c999-svg.github.io'
-    urls = [('/elmo/', None), ('/elmo/blog/', None), ('/brands/', None)]
+    urls = [('/elmo/', None), ('/elmo/blog/', None), ('/brands/', None), ('/customart/', None)]
     pdir = os.path.join(G, 'elmo', 'blog', 'posts')
     latest = ''
     for f in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
