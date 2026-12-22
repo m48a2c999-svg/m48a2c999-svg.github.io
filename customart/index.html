@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ELMO CUSTOM ART — 당신의 물건으로 만드는 작은 액자 작품 · Small framed works from your own objects</title>
-<meta name="description" content="엘모 커스텀 아트. 쓰지 않지만 버리기 어려운 물건을 작은 액자 안에 넣고 형광 한 색으로 다시 바라보는 액자형 아상블라주. 작품 29점 아카이브와 주문 제작 안내. ELMO CUSTOM ART — assemblage in small frames by ELMO, Seoul. Portfolio and commissions.">
+<meta name="description" content="엘모 커스텀 아트. 쓰지 않지만 버리기 어려운 물건을 작은 액자 안에 넣고 형광 한 색으로 다시 바라보는 액자형 아상블라주. 작품 156점 아카이브와 주문 제작 안내. ELMO CUSTOM ART — assemblage in small frames by ELMO, Seoul. Portfolio and commissions.">
 <link rel="canonical" href="https://m48a2c999-svg.github.io/customart/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ELMO CUSTOM ART">
@@ -23,19 +23,17 @@ a{color:inherit}
 .en{color:var(--mute)}
 body.ko-only .en{display:none}
 body.en-only [data-ko]{display:none}
-.dn{font-family:Oswald,Pretendard,sans-serif;letter-spacing:-.01em}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
 
-/* top bar */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;font-size:12.5px;font-weight:700;letter-spacing:.08em;mix-blend-mode:multiply}
-nav a{text-decoration:none}
-nav .r{display:flex;gap:14px;align-items:center}
-nav .lang button{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:4px 10px;font:inherit;cursor:pointer;margin-left:4px}
-nav .lang button.on{background:var(--ink);color:#fff}
-
-/* vertical title */
-.vt{position:fixed;left:18px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(28px,4.2vw,56px);letter-spacing:.06em;color:var(--neon);z-index:5;pointer-events:none;line-height:1}
-.vt b{color:var(--ink);font-weight:700}
+/* top: everything on the centre line */
+.top{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 0;pointer-events:none}
+.top > *{pointer-events:auto}
+.top .brand{font-family:Oswald,sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-decoration:none;background:var(--ink);color:var(--neon);padding:5px 12px;border-radius:3px}
+.top .menu{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;background:rgba(247,247,243,.9);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:4px 6px}
+.top .menu a{text-decoration:none;padding:4px 9px;border-radius:999px}
+.top .menu a:hover{background:var(--neon)}
+.top .lang{display:flex;gap:2px;border-left:1px solid var(--line);padding-left:6px;margin-left:2px}
+.top .lang button{border:0;background:transparent;border-radius:999px;padding:4px 9px;font:inherit;font-weight:700;cursor:pointer}
+.top .lang button.on{background:var(--ink);color:#fff}
 
 /* hero */
 .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 22px 60px;position:relative}
@@ -44,32 +42,33 @@ nav .lang button.on{background:var(--ink);color:#fff}
 .hero p{max-width:620px;margin:30px auto 0;font-size:17px}
 .hero p.en{font-size:15px;margin-top:8px}
 .hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;text-decoration:none;background:transparent;font-family:inherit;cursor:pointer}
+.btn{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;text-decoration:none;background:var(--paper);font-family:inherit;cursor:pointer}
 .btn.k{background:var(--ink);color:#fff}
 .btn:hover{background:var(--neon);color:var(--ink);border-color:var(--ink)}
-.hero .frames{display:flex;gap:18px;justify-content:center;margin-top:48px}
-.hero .frames img{width:150px;border:6px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.18);background:#fff;animation:float 7s ease-in-out infinite}
-.hero .frames img:nth-child(2){animation-delay:-2.3s;width:170px}
+.hero .frames{display:flex;gap:18px;justify-content:center;align-items:flex-end;margin-top:48px}
+.hero .frames img{width:150px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.18);background:#fff;animation:float 7s ease-in-out infinite}
+.hero .frames img:nth-child(2){animation-delay:-2.3s;width:180px}
 .hero .frames img:nth-child(3){animation-delay:-4.6s}
+.hero .cnt{margin-top:22px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;color:var(--mute)}
 .hero .down{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--mute);animation:nod 2s ease-in-out infinite}
 @keyframes nod{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 
 /* timeline */
-.tl{position:relative;max-width:1180px;margin:0 auto;padding:40px 0 120px}
+.tl{position:relative;max-width:1180px;margin:0 auto;padding:40px 0 60px}
 .stripe{position:absolute;left:50%;top:0;bottom:0;width:var(--stripe);transform:translateX(-50%);background:linear-gradient(180deg,var(--neon) 0,var(--neon2) 100%);clip-path:inset(0 0 var(--cut,100%) 0);transition:clip-path .15s linear;z-index:0}
 .stripe::after{content:"";position:absolute;left:50%;top:0;width:3px;height:100%;background:rgba(0,0,0,.08);transform:translateX(-50%)}
 .drip{position:absolute;left:50%;top:0;width:18px;height:18px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 6px var(--neon)}
 .drip::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:22px;background:var(--ink);transform:translateX(-50%);border-radius:0 0 4px 4px;animation:drop 1.6s ease-in-out infinite}
 @keyframes drop{0%{height:10px;opacity:1}70%{height:28px;opacity:.6}100%{height:10px;opacity:1}}
 
-.ch{position:relative;z-index:2;text-align:center;padding:70px 0 30px}
+.ch{position:relative;z-index:2;text-align:center;padding:70px 22px 30px;scroll-margin-top:90px}
 .ch .yr{display:inline-grid;grid-template-rows:1fr 1fr;font-family:Oswald,sans-serif;font-weight:700;font-size:64px;line-height:.9;background:var(--ink);color:var(--neon);padding:14px 16px;border-radius:4px}
 .ch h2{margin-top:16px;font-size:24px;font-weight:800;letter-spacing:-.01em}
 .ch h2 .en{display:block;font-size:15px;font-weight:600;margin-top:2px}
-.ch p{max-width:560px;margin:10px auto 0;font-size:15px;color:#333}
-.ch p.en{font-size:14px}
+.ch .sub{max-width:560px;margin:10px auto 0;font-size:15px;color:#333}
+.ch .sub.en{font-size:14px}
 
-.it{position:relative;z-index:2;display:grid;grid-template-columns:1fr var(--stripe) 1fr;align-items:center;column-gap:40px;padding:34px 0;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.it{position:relative;z-index:2;display:grid;grid-template-columns:1fr var(--stripe) 1fr;align-items:center;column-gap:40px;padding:30px 0;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .it.on{opacity:1;transform:none}
 .it > *:first-child{grid-column:1;justify-self:end}
 .it > *:last-child{grid-column:3;justify-self:start}
@@ -85,42 +84,47 @@ nav .lang button.on{background:var(--ink);color:#fff}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.5deg)}}
 @media(prefers-reduced-motion:reduce){.fr img,.hero .frames img,.drip::after,.hero .down{animation:none}}
 .tx{max-width:360px}
-.num{display:inline-grid;grid-template-rows:1fr 1fr;font-family:Oswald,sans-serif;font-weight:700;font-size:34px;line-height:.92;color:var(--ink);background:var(--neon);padding:8px 10px;border-radius:3px;margin-bottom:12px}
+.num{display:inline-grid;grid-template-rows:1fr 1fr;font-family:Oswald,sans-serif;font-weight:700;font-size:30px;line-height:.92;color:var(--ink);background:var(--neon);padding:8px 10px;border-radius:3px;margin-bottom:12px}
+.num span:first-child{font-size:14px;letter-spacing:.14em;font-weight:500}
 .num.sm{grid-template-rows:1fr;font-size:16px;letter-spacing:.06em;padding:8px 12px}
-.tx h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;line-height:1.05;letter-spacing:-.01em}
+.tx h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;line-height:1.08;letter-spacing:-.01em}
 .tx h3 small{display:block;font-family:Pretendard,sans-serif;font-size:13px;color:var(--mute);font-weight:600;margin-top:4px}
-.tx .obj{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.02em;margin-top:8px}
-.tx .obj.en{margin-top:2px}
-.tx .line{font-size:16px;margin-top:10px;color:#222}
+body.en-only .tx h3 small{display:none}
+.tx .line{font-size:15.5px;margin-top:10px;color:#222}
 .tx .line.en{font-size:14px;margin-top:4px}
 .tx .meta{font-size:12px;color:var(--mute);margin-top:12px;letter-spacing:.02em}
+.tx .meta a{text-decoration:none;border-bottom:1px solid var(--line)}
 
-/* order */
-.order{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:10px 22px 0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
-.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-.step b{display:block;font-family:Oswald,sans-serif;font-size:30px;color:var(--ink);background:var(--neon);width:max-content;padding:0 8px;line-height:1.2;margin-bottom:10px}
+/* order — narrow column on the stripe */
+.order{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:10px 22px 0;text-align:center}
+.steps{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.step b{display:inline-block;font-family:Oswald,sans-serif;font-size:26px;color:var(--ink);background:var(--neon);padding:0 8px;line-height:1.2;margin-bottom:8px}
 .step h4{font-size:17px}
 .step p{font-size:14px;color:#333;margin-top:6px}
 .step p.en{font-size:13px}
-.faq{margin-top:34px}
+.faq{margin-top:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:0}
 .faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none}
 .faq summary::before{content:"+ ";color:var(--mute)}
+body:not(.en-only) summary .alt{display:none}
 .faq details[open] summary::before{content:"– "}
 .faq p{font-size:14.5px;color:#333;margin-top:8px}
 .faq p.en{font-size:13.5px}
-.order .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;justify-content:center}
+.order .cta{display:flex;flex-direction:column;gap:10px;margin-top:30px;align-items:center}
+.order .cta .btn{width:100%;max-width:360px;text-align:center}
 
 /* calendar strip */
-.cal{max-width:1180px;margin:70px auto 0;padding:0 22px;font-family:Oswald,sans-serif}
+.cal{max-width:560px;margin:70px auto 0;padding:0 22px;font-family:Oswald,sans-serif;text-align:center}
 .cal .m{font-size:14px;letter-spacing:.14em;color:var(--mute);margin-bottom:8px}
-.cal .d{display:flex;flex-wrap:wrap;gap:0 12px;font-size:15px;color:var(--mute)}
+.cal .d{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:15px;color:var(--mute)}
 .cal .d span.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink)}
 .cal .d span.on.rl{border-color:var(--neon);background:var(--neon)}
 .cal .lg{font-family:Pretendard,sans-serif;font-size:12px;color:var(--mute);margin-top:8px}
+.cal .lg span{display:block}
 
-footer{max-width:1180px;margin:50px auto 60px;padding:20px 22px 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer{max-width:560px;margin:50px auto 60px;padding:20px 22px 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line);text-align:center;line-height:1.8}
 footer a{color:inherit}
 
 /* lightbox */
@@ -128,293 +132,1097 @@ footer a{color:inherit}
 #lb.on{display:grid}
 #lb img{max-width:92vw;max-height:90vh;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 
+/* top button */
+#up{position:fixed;right:16px;bottom:16px;z-index:20;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-weight:700;cursor:pointer;opacity:0;transition:opacity .3s}
+#up.on{opacity:1}
+
 @media(max-width:760px){
-  :root{--stripe:46px}
-  .vt{display:none}
-  nav{padding:10px 14px;font-size:11.5px} nav .nm{display:none} nav .r{gap:10px} nav .lang button{padding:3px 7px}
-  .tl{padding-left:0}
-  .stripe{left:28px;transform:none}
-  .drip{left:28px}
-  .it{grid-template-columns:1fr;column-gap:0;padding:26px 22px 26px 76px}
-  .it > *{grid-column:1 !important;justify-self:start !important}
-  .it.R > .tx{text-align:left}
-  .it.R > .tx .num{margin-left:0}
-  .fr,.fr.wide{width:min(82vw,420px);margin-bottom:16px}
+  :root{--stripe:40px}
+  .top{width:100%;padding-top:8px}
+  .top .brand{font-size:12px}
+  .top .menu{font-size:11px;padding:3px 4px} .top .menu a{padding:4px 7px} .top .lang button{padding:4px 7px}
+  .hero{padding-top:130px}
+  .it{grid-template-columns:1fr;column-gap:0;padding:24px 22px;justify-items:center;text-align:center}
+  .it > *{grid-column:1 !important;justify-self:center !important}
+  .it.R > .tx{text-align:center}
+  .it.R > .tx .num,.it > .tx .num{margin-left:auto;margin-right:auto;justify-content:center}
+  .tx{text-align:center;max-width:320px}
+  .fr,.fr.wide{width:min(74vw,360px);margin-bottom:16px}
   .it.R .fr{order:-1}
-  .ch{text-align:left;padding:60px 22px 20px 76px}
-  .ch p{margin-left:0}
-  .steps{grid-template-columns:1fr}
+  .ch{padding:60px 22px 20px}
+  .drip{z-index:1}
   .hero .frames img{width:92px}.hero .frames img:nth-child(2){width:104px}
 }
 </style>
 </head>
 <body>
-<nav><a href="https://m48a2c999-svg.github.io/elmo/">← ELMO<span class="nm"> | Space Director</span></a>
- <div class="r"><a href="#order">주문 · Order</a><a href="https://www.instagram.com/elmo_customart/" rel="noopener">Instagram</a>
- <span class="lang"><button data-l="ko">한</button><button data-l="both" class="on">한/EN</button><button data-l="en">EN</button></span></div></nav>
-<div class="vt">ELMO <b>CUSTOM ART</b></div>
+<div class="top">
+ <a class="brand" href="#top">ELMO CUSTOM ART</a>
+ <div class="menu"><a href="#archive">작품</a><a href="#spaces">공간</a><a href="#reels">릴스</a><a href="#order">주문 · Order</a><a href="https://www.instagram.com/elmo_customart/" rel="noopener">IG</a>
+ <span class="lang"><button data-l="ko">한</button><button data-l="both" class="on">한/EN</button><button data-l="en">EN</button></span></div>
+</div>
 
-<header class="hero">
+<header class="hero" id="top">
  <div>
   <h1>ELMO<br><span>CUSTOM ART</span></h1>
   <p data-ko>쓰지 않지만 버리기 어려운 물건, 누군가의 시간이 담긴 작은 흔적을 액자 안에서 다시 바라봅니다.</p>
   <p class="en">Objects you no longer use but cannot throw away — small traces of someone's time, seen again inside a frame.</p>
-  <div class="cta"><a class="btn k" href="#works">작품 보기 · Works</a><a class="btn" href="#order">내 물건으로 주문 · Commission</a></div>
+  <div class="cta"><a class="btn k" href="#archive">작품 보기 · Works</a><a class="btn" href="#order">내 물건으로 주문 · Commission</a></div>
   <div class="frames" aria-hidden="true">
-   <img src="img/works/01_smile_protocol.jpg" alt=""><img src="img/works/11_heart_line.jpg" alt=""><img src="img/works/07_yellow_vessel.jpg" alt="">
+   <img src="img/works/a171.jpg" alt=""><img src="img/works/a110.jpg" alt=""><img src="img/works/a169.jpg" alt="">
   </div>
+  <div class="cnt">156 WORKS · 2025 — 2027</div>
  </div>
  <div class="down">SCROLL ↓</div>
 </header>
 
 <main class="tl" id="works">
  <div class="stripe" id="stripe"></div><div class="drip" id="drip"></div>
-<div class="ch"><div class="yr"><span>20</span><span>25</span></div>
-  <h2><span data-ko>작품</span><span class="en">Works</span></h2>
-  <p data-ko>쓰지 않지만 버리기 어려운 물건을 작은 액자 안에 넣고, 형광 한 가지 색으로 다시 바라봅니다.</p><p class="en">Objects you no longer use but cannot throw away, placed in a small frame and seen again in one fluorescent colour.</p></div>
-<article class="it L" id="w001"><figure class="fr"><a href="img/works/01_smile_protocol.jpg" class="lb"><img src="img/works/01_smile_protocol.jpg" alt="Smile Protocol — 크라프트 보드 위 형광 스마일 · Fluorescent smile on kraft board" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>01</span></div>
-  <h3>Smile Protocol</h3>
-  <p class="obj" data-ko>크라프트 보드 위 형광 스마일</p><p class="obj en">Fluorescent smile on kraft board</p>
-  <p class="line" data-ko>가장 단순한 표정이, 가장 많은 감정을 담는다</p><p class="line en">The simplest face holds the most feeling</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
+<div class="ch" id="archive"><div class="yr"><span>20</span><span>25</span></div>
+  <h2><span data-ko>작품 아카이브</span><span class="en">Archive</span></h2>
+  <p class="sub" data-ko>2025년 3월 31일부터 인스타그램 @elmo_customart에 올린 작품 156점. 제목과 문구는 게시물 그대로입니다.</p><p class="sub en">156 works posted to Instagram @elmo_customart from 31 March 2025. Titles and lines are as posted.</p></div>
+<article class="it L" id="w001"><figure class="fr"><a href="img/works/a178.jpg" class="lb"><img src="img/works/a178.jpg" alt="Elmo Art is a project that transforms memories into art." loading="lazy" width="720" height="939"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>001</span></div>
+  <h3>Elmo Art is a project that transforms memories into art.<small>엘모 아트는 기억을 예술로 바꾸는 프로젝트입니다.</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3VsWLPNV6/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w002"><div class="tx">
-  <div class="num"><span>No</span><span>02</span></div>
-  <h3>Signal Bloom</h3>
-  <p class="obj" data-ko>오토바이 엠블럼과 형광 스플래시</p><p class="obj en">A motorcycle emblem and a fluorescent splash</p>
-  <p class="line" data-ko>감정이 터지기 직전의 순간을 빛나는 신호로 남기다</p><p class="line en">The moment before feeling bursts, kept as a bright signal</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
-</div><figure class="fr"><a href="img/works/02_signal_bloom.jpg" class="lb"><img src="img/works/02_signal_bloom.jpg" alt="Signal Bloom — 오토바이 엠블럼과 형광 스플래시 · A motorcycle emblem and a fluorescent splash" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w003"><figure class="fr"><a href="img/works/03_standing_figure.jpg" class="lb"><img src="img/works/03_standing_figure.jpg" alt="Standing Figure — 검은 바탕 위 형광 실루엣 · Fluorescent silhouette on black" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>03</span></div>
-  <h3>Standing Figure</h3>
-  <p class="obj" data-ko>검은 바탕 위 형광 실루엣</p><p class="obj en">Fluorescent silhouette on black</p>
-  <p class="line" data-ko>특정한 누군가가 아닌, 보는 사람이 비치는 형상</p><p class="line en">Not someone in particular — a figure the viewer sees themselves in</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
+  <div class="num"><span>No</span><span>002</span></div>
+  <h3>Elmo Art is a project that transforms memories into art. Experience unique handmade creations with a street art vibe!<small>엘모 아트는 기억을 예술로 바꾸는 프로젝트입니다. 스트리트 아트 감성의 유일한 수제 작품을 경험하세요.</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3Zaldv2vk/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a177.jpg" class="lb"><img src="img/works/a177.jpg" alt="Elmo Art is a project that transforms memories into art. Experience unique handmade creations with a street art vibe!" loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w003"><figure class="fr"><a href="img/works/a176.jpg" class="lb"><img src="img/works/a176.jpg" alt="Surfboard" loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>003</span></div>
+  <h3>Surfboard<small>서프보드</small></h3>
+  <p class="line">art work</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3aOOgPURN/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w004"><div class="tx">
-  <div class="num"><span>No</span><span>04</span></div>
-  <h3>Drop Line</h3>
-  <p class="obj" data-ko>비어 있는 액자와 흘러내린 형광</p><p class="obj en">An empty frame and a fluorescent drip</p>
-  <p class="line" data-ko>위에서 아래로 떨어지는 선 하나, 결정·포기·혹은 시작</p><p class="line en">One line falling top to bottom — a decision, a letting go, or a start</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
-</div><figure class="fr"><a href="img/works/04_drop_line.jpg" class="lb"><img src="img/works/04_drop_line.jpg" alt="Drop Line — 비어 있는 액자와 흘러내린 형광 · An empty frame and a fluorescent drip" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w005"><figure class="fr"><a href="img/works/05_recorded_silence.jpg" class="lb"><img src="img/works/05_recorded_silence.jpg" alt="Recorded Silence — 공간 디렉터의 스케치 위 형광 · Fluorescent over a space director&#x27;s sketch" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>05</span></div>
-  <h3>Recorded Silence</h3>
-  <p class="obj" data-ko>공간 디렉터의 스케치 위 형광</p><p class="obj en">Fluorescent over a space director&#x27;s sketch</p>
-  <p class="line" data-ko>겹쳐진 선과 여백, 말하지 못한 감정의 층</p><p class="line en">Layered lines and blank space — feelings never spoken</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
+  <div class="num"><span>No</span><span>004</span></div>
+  <h3>No.009 Soft point</h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3aV5vvK9A/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a175.jpg" class="lb"><img src="img/works/a175.jpg" alt="No.009 Soft point" loading="lazy" width="720" height="960"></a></figure></article>
+<article class="it L" id="w005"><figure class="fr"><a href="img/works/a174.jpg" class="lb"><img src="img/works/a174.jpg" alt="No.008 Clear pop" loading="lazy" width="720" height="952"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>005</span></div>
+  <h3>No.008 Clear pop</h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3bKP6vFX9/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w006"><div class="tx">
-  <div class="num"><span>No</span><span>06</span></div>
-  <h3>Floating Core</h3>
-  <p class="obj" data-ko>푸른 바탕 위 떠 있는 형상</p><p class="obj en">A shape floating on blue</p>
-  <p class="line" data-ko>고정되지 않은 자아, 중심 없는 중심</p><p class="line en">A self that does not settle — a centre without a centre</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
-</div><figure class="fr"><a href="img/works/06_floating_core.jpg" class="lb"><img src="img/works/06_floating_core.jpg" alt="Floating Core — 푸른 바탕 위 떠 있는 형상 · A shape floating on blue" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w007"><figure class="fr"><a href="img/works/07_yellow_vessel.jpg" class="lb"><img src="img/works/07_yellow_vessel.jpg" alt="Yellow Vessel — 작은 서프보드와 형광 드립 · A small surfboard and fluorescent drip" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>07</span></div>
-  <h3>Yellow Vessel</h3>
-  <p class="obj" data-ko>작은 서프보드와 형광 드립</p><p class="obj en">A small surfboard and fluorescent drip</p>
-  <p class="line" data-ko>감정을 담는 그릇, 비어 있음 자체가 완성</p><p class="line en">A vessel for feeling — emptiness is the finished work</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
+  <div class="num"><span>No</span><span>006</span></div>
+  <h3>No.007 Shuttle moment</h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3bmPzvKDQ/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a173.jpg" class="lb"><img src="img/works/a173.jpg" alt="No.007 Shuttle moment" loading="lazy" width="720" height="960"></a></figure></article>
+<article class="it L" id="w007"><figure class="fr"><a href="img/works/a172.jpg" class="lb"><img src="img/works/a172.jpg" alt="No.006 Name tag" loading="lazy" width="720" height="964"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>007</span></div>
+  <h3>No.006 Name tag</h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3b7keP8Fi/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w008"><div class="tx">
-  <div class="num"><span>No</span><span>08</span></div>
-  <h3>Pause Icon</h3>
-  <p class="obj" data-ko>명판 위 두 줄의 형광</p><p class="obj en">Two fluorescent bars on a name plate</p>
-  <p class="line" data-ko>빠른 일상 속, 잠시 멈추라는 신호</p><p class="line en">In a fast life, a sign to pause</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
-</div><figure class="fr"><a href="img/works/08_pause_icon.jpg" class="lb"><img src="img/works/08_pause_icon.jpg" alt="Pause Icon — 명판 위 두 줄의 형광 · Two fluorescent bars on a name plate" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w009"><figure class="fr"><a href="img/works/09_fragmented_motion.jpg" class="lb"><img src="img/works/09_fragmented_motion.jpg" alt="Fragmented Motion — 자와 붓, 흰 바탕과 크라프트 · Ruler and brush, white and kraft" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>09</span></div>
-  <h3>Fragmented Motion</h3>
-  <p class="obj" data-ko>자와 붓, 흰 바탕과 크라프트</p><p class="obj en">Ruler and brush, white and kraft</p>
-  <p class="line" data-ko>하나의 움직임에서 잘려 나온 잔상</p><p class="line en">An afterimage cut from a single motion</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
+  <div class="num"><span>No</span><span>008</span></div>
+  <h3>No.005 Heart line</h3>
+  <p class="line" data-ko>빨간 하트</p><p class="line en">red heart</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3cfC7v5bg/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a171.jpg" class="lb"><img src="img/works/a171.jpg" alt="No.005 Heart line" loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w009"><figure class="fr"><a href="img/works/a170.jpg" class="lb"><img src="img/works/a170.jpg" alt="No.004 Untitled case" loading="lazy" width="720" height="954"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>009</span></div>
+  <h3>No.004 Untitled case</h3>
+  <p class="line" data-ko>작가는 예술을 통해 사람들에게 긍정적이고 밝은 에너지를 전하는 것을 목표로 작업합니다.</p><p class="line en">The artist works with the goal of delivering positive and bright energy to people through art.</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3dGZgvQKA/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w010"><div class="tx">
-  <div class="num"><span>No</span><span>10</span></div>
-  <h3>Night Signal</h3>
-  <p class="obj" data-ko>짙은 초록 위 형광 스플래시</p><p class="obj en">A fluorescent splash on deep green</p>
-  <p class="line" data-ko>잠들기 전의 생각을, 작은 빛의 신호로</p><p class="line en">Thoughts before sleep, as a small signal of light</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reel</a></p>
-</div><figure class="fr"><a href="img/works/10_night_signal.jpg" class="lb"><img src="img/works/10_night_signal.jpg" alt="Night Signal — 짙은 초록 위 형광 스플래시 · A fluorescent splash on deep green" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w011"><figure class="fr"><a href="img/works/11_heart_line.jpg" class="lb"><img src="img/works/11_heart_line.jpg" alt="Heart Line — 빨간 바탕 위 흰 끈 · White cord on red" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>11</span></div>
-  <h3>Heart Line</h3>
-  <p class="obj" data-ko>빨간 바탕 위 흰 끈</p><p class="obj en">White cord on red</p>
-  <p class="line" data-ko>선 하나로 그린 마음, 끝나지 않는 고리</p><p class="line en">A heart drawn in one line, a loop that never ends</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>010</span></div>
+  <h3>No.003 Just smile</h3>
+  <p class="line" data-ko>언제나 웃기</p><p class="line en">Always smile</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH3dZviPEi5/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a169.jpg" class="lb"><img src="img/works/a169.jpg" alt="No.003 Just smile" loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w011"><figure class="fr"><a href="img/works/a168.jpg" class="lb"><img src="img/works/a168.jpg" alt="No.002 Discontinued craving" loading="lazy" width="720" height="963"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>011</span></div>
+  <h3>No.002 Discontinued craving</h3>
+  <p class="line">transforming memories into art with Elmo</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4hkcDznVa/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w012"><div class="tx">
-  <div class="num"><span>No</span><span>12</span></div>
-  <h3>Shuttle Moment</h3>
-  <p class="obj" data-ko>배드민턴 셔틀콕</p><p class="obj en">A badminton shuttlecock</p>
-  <p class="line" data-ko>공중에 멈춘 한순간, 날아오르던 때의 기억</p><p class="line en">A moment stopped mid-air, the memory of taking off</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/12_shuttle_moment.jpg" class="lb"><img src="img/works/12_shuttle_moment.jpg" alt="Shuttle Moment — 배드민턴 셔틀콕 · A badminton shuttlecock" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w013"><figure class="fr"><a href="img/works/13_last_match.jpg" class="lb"><img src="img/works/13_last_match.jpg" alt="Last Match — 성냥갑 · A matchbox" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>13</span></div>
-  <h3>Last Match</h3>
-  <p class="obj" data-ko>성냥갑</p><p class="obj en">A matchbox</p>
-  <p class="line" data-ko>마지막 한 개비를 남겨둔 성냥갑, 아직 켜지지 않은 저녁</p><p class="line en">A matchbox with one match left, an evening not yet lit</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>012</span></div>
+  <h3>No.001 Last brush</h3>
+  <p class="line" data-ko>손길이 담긴 수제 작품</p><p class="line en">Handcrafted art with a personal touch</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4hq9QTihG/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a167.jpg" class="lb"><img src="img/works/a167.jpg" alt="No.001 Last brush" loading="lazy" width="720" height="960"></a></figure></article>
+<article class="it L" id="w013"><figure class="fr"><a href="img/works/a166.jpg" class="lb"><img src="img/works/a166.jpg" alt="금뱀요리주점" loading="lazy" width="720" height="968"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>013</span></div>
+  <h3>금뱀요리주점<small>Geumbaem</small></h3>
+  <p class="line" data-ko>유일하고, 예술적이며, 감정으로 가득한</p><p class="line en">Unique, artistic, and full of emotions</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4h1I-TA5j/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w014"><div class="tx">
-  <div class="num"><span>No</span><span>14</span></div>
-  <h3>Moscow Postcard</h3>
-  <p class="obj" data-ko>모스크바 엽서</p><p class="obj en">A postcard from Moscow</p>
-  <p class="line" data-ko>다녀온 도시의 엽서 한 장, 형광으로 다시 칠한 하늘</p><p class="line en">A postcard from a city once visited, its sky repainted</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/14_moscow_postcard.jpg" class="lb"><img src="img/works/14_moscow_postcard.jpg" alt="Moscow Postcard — 모스크바 엽서 · A postcard from Moscow" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w015"><figure class="fr"><a href="img/works/15_liberty_small.jpg" class="lb"><img src="img/works/15_liberty_small.jpg" alt="Liberty, Small — 자유의 여신상 기념품 · A Statue of Liberty souvenir" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>15</span></div>
-  <h3>Liberty, Small</h3>
-  <p class="obj" data-ko>자유의 여신상 기념품</p><p class="obj en">A Statue of Liberty souvenir</p>
-  <p class="line" data-ko>주머니 속에 들어온 뉴욕, 작은 조각으로 남은 도시</p><p class="line en">New York in a pocket — a city kept as a small piece</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>014</span></div>
+  <h3>Éléphant<small>코끼리</small></h3>
+  <p class="line" data-ko>공간을 영감으로 채우는 예술</p><p class="line en">Art that fills your space with inspiration</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4h-FqTWOi/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a165.jpg" class="lb"><img src="img/works/a165.jpg" alt="Éléphant" loading="lazy" width="720" height="964"></a></figure></article>
+<article class="it L" id="w015"><figure class="fr"><a href="img/works/a164.jpg" class="lb"><img src="img/works/a164.jpg" alt="Personalized artwork for your special moments" loading="lazy" width="720" height="952"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>015</span></div>
+  <h3>Personalized artwork for your special moments<small>당신의 특별한 순간을 위한 맞춤 작품</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4iEqcTWhY/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w016"><div class="tx">
-  <div class="num"><span>No</span><span>16</span></div>
-  <h3>Painted Fish</h3>
-  <p class="obj" data-ko>채색 물고기 장식</p><p class="obj en">A painted fish ornament</p>
-  <p class="line" data-ko>헤엄치지 않아도 빛나는 물고기</p><p class="line en">A fish that shines without swimming</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/16_painted_fish.jpg" class="lb"><img src="img/works/16_painted_fish.jpg" alt="Painted Fish — 채색 물고기 장식 · A painted fish ornament" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w017"><figure class="fr"><a href="img/works/17_key_ring.jpg" class="lb"><img src="img/works/17_key_ring.jpg" alt="Key Ring — 기념 열쇠고리 · A souvenir key ring" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>17</span></div>
-  <h3>Key Ring</h3>
-  <p class="obj" data-ko>기념 열쇠고리</p><p class="obj en">A souvenir key ring</p>
-  <p class="line" data-ko>여행의 끝에 남은 열쇠고리 하나</p><p class="line en">One key ring left at the end of a trip</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>016</span></div>
+  <h3>Blue<small>블루</small></h3>
+  <p class="line" data-ko>이야기와 창의력으로 가득한 공간</p><p class="line en">A space filled with stories and creativity</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4iMZ3zx_x/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a163.jpg" class="lb"><img src="img/works/a163.jpg" alt="Blue" loading="lazy" width="720" height="974"></a></figure></article>
+<article class="it L" id="w017"><figure class="fr"><a href="img/works/a161.jpg" class="lb"><img src="img/works/a161.jpg" alt="싱가포르" loading="lazy" width="720" height="955"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>017</span></div>
+  <h3>싱가포르<small>Singapore</small></h3>
+  <p class="line" data-ko>세상에 하나뿐인 맞춤 작품</p><p class="line en">One-of-a-kind, custom-designed artwork</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4iezoTHhk/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w018"><div class="tx">
-  <div class="num"><span>No</span><span>18</span></div>
-  <h3>Metro Card</h3>
-  <p class="obj" data-ko>뉴욕 메트로카드</p><p class="obj en">A New York MetroCard</p>
-  <p class="line" data-ko>지하철을 타던 날들의 카드, 잔액은 기억</p><p class="line en">A card from days on the subway — the balance is memory</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/18_metro_card.jpg" class="lb"><img src="img/works/18_metro_card.jpg" alt="Metro Card — 뉴욕 메트로카드 · A New York MetroCard" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w019"><figure class="fr"><a href="img/works/19_blue_shades.jpg" class="lb"><img src="img/works/19_blue_shades.jpg" alt="Blue Shades — 선글라스 · Sunglasses" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>19</span></div>
-  <h3>Blue Shades</h3>
-  <p class="obj" data-ko>선글라스</p><p class="obj en">Sunglasses</p>
-  <p class="line" data-ko>눈을 가렸던 여름, 파란 바탕 위에 남다</p><p class="line en">The summer that shaded the eyes, left on blue</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>018</span></div>
+  <h3>Fireplace<small>벽난로</small></h3>
+  <p class="line" data-ko>열정으로 만들고, 사랑으로 빚다</p><p class="line en">Handmade with passion, crafted with love</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4iyo0TNfb/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a159.jpg" class="lb"><img src="img/works/a159.jpg" alt="Fireplace" loading="lazy" width="720" height="969"></a></figure></article>
+<article class="it L" id="w019"><figure class="fr"><a href="img/works/a158.jpg" class="lb"><img src="img/works/a158.jpg" alt="Elmo Company" loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>019</span></div>
+  <h3>Elmo Company<small>엘모컴퍼니</small></h3>
+  <p class="line" data-ko>붓질마다 담긴 감정을 느껴 보세요</p><p class="line en">Feel the emotions in every brushstroke</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4i8eUTdZT/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w020"><div class="tx">
-  <div class="num"><span>No</span><span>20</span></div>
-  <h3>Last Brush</h3>
-  <p class="obj" data-ko>칫솔</p><p class="obj en">A toothbrush</p>
-  <p class="line" data-ko>마지막까지 쓴 칫솔 하나, 매일의 흔적</p><p class="line en">A toothbrush used to the end — a trace of every day</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/20_last_brush.jpg" class="lb"><img src="img/works/20_last_brush.jpg" alt="Last Brush — 칫솔 · A toothbrush" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w021"><figure class="fr"><a href="img/works/21_soft_point.jpg" class="lb"><img src="img/works/21_soft_point.jpg" alt="Soft Point — 작은 둥근 오브제 · A small round object" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>21</span></div>
-  <h3>Soft Point</h3>
-  <p class="obj" data-ko>작은 둥근 오브제</p><p class="obj en">A small round object</p>
-  <p class="line" data-ko>작고 둥근 것 하나가 화면의 중심이 된다</p><p class="line en">One small round thing becomes the centre</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>020</span></div>
+  <h3>The Line<small>더 라인</small></h3>
+  <p class="line" data-ko>집을 위한 도시적 스트리트 아트</p><p class="line en">Urban-inspired street art for your home</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4jGHdT9jH/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a157.jpg" class="lb"><img src="img/works/a157.jpg" alt="The Line" loading="lazy" width="720" height="960"></a></figure></article>
+<article class="it L" id="w021"><figure class="fr"><a href="img/works/a156.jpg" class="lb"><img src="img/works/a156.jpg" alt="Urban-inspired street art for your home" loading="lazy" width="720" height="961"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>021</span></div>
+  <h3>Urban-inspired street art for your home<small>집을 위한 도시적 스트리트 아트</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4jNPSTUMq/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w022"><div class="tx">
-  <div class="num"><span>No</span><span>22</span></div>
-  <h3>The Line</h3>
-  <p class="obj" data-ko>검은 바탕 위 펜</p><p class="obj en">A pen on black</p>
-  <p class="line" data-ko>검은 바탕을 가로지르는 한 줄의 빛</p><p class="line en">A single line of light across black</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/22_the_line.jpg" class="lb"><img src="img/works/22_the_line.jpg" alt="The Line — 검은 바탕 위 펜 · A pen on black" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w023"><figure class="fr"><a href="img/works/23_small_elephant.jpg" class="lb"><img src="img/works/23_small_elephant.jpg" alt="Small Elephant — 코끼리 장식 · An elephant figurine" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>23</span></div>
-  <h3>Small Elephant</h3>
-  <p class="obj" data-ko>코끼리 장식</p><p class="obj en">An elephant figurine</p>
-  <p class="line" data-ko>손바닥보다 작은 코끼리, 긴 여행을 기억한다</p><p class="line en">An elephant smaller than a palm, remembering a long journey</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>022</span></div>
+  <h3>Art that turns everyday moments into masterpieces<small>일상의 순간을 걸작으로 바꾸는 예술</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4jVXiz5zk/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a155.jpg" class="lb"><img src="img/works/a155.jpg" alt="Art that turns everyday moments into masterpieces" loading="lazy" width="720" height="956"></a></figure></article>
+<article class="it L" id="w023"><figure class="fr"><a href="img/works/a154.jpg" class="lb"><img src="img/works/a154.jpg" alt="New York" loading="lazy" width="720" height="961"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>023</span></div>
+  <h3>New York<small>뉴욕</small></h3>
+  <p class="line" data-ko>일상의 순간을 걸작으로 바꾸는 예술</p><p class="line en">Art that turns everyday moments into masterpieces</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4jfEJzZ6x/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w024"><div class="tx">
-  <div class="num"><span>No</span><span>24</span></div>
-  <h3>Clear Pop</h3>
-  <p class="obj" data-ko>사탕 껍질</p><p class="obj en">A candy wrapper</p>
-  <p class="line" data-ko>사탕 껍질의 색을 그대로 남기다</p><p class="line en">The colour of a candy wrapper, kept</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/24_clear_pop.jpg" class="lb"><img src="img/works/24_clear_pop.jpg" alt="Clear Pop — 사탕 껍질 · A candy wrapper" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w025"><figure class="fr"><a href="img/works/25_two_cans.jpg" class="lb"><img src="img/works/25_two_cans.jpg" alt="Two Cans — 캔 두 개 · Two cans" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>25</span></div>
-  <h3>Two Cans</h3>
-  <p class="obj" data-ko>캔 두 개</p><p class="obj en">Two cans</p>
-  <p class="line" data-ko>함께 비운 캔 두 개, 그날의 대화</p><p class="line en">Two cans emptied together — that day&#x27;s conversation</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>024</span></div>
+  <h3>Pilipinas<small>필리핀</small></h3>
+  <p class="line" data-ko>당신의 이야기, 당신의 예술, 당신의 걸작</p><p class="line en">Your story, your art, your masterpiece</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4jnARTun0/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a153.jpg" class="lb"><img src="img/works/a153.jpg" alt="Pilipinas" loading="lazy" width="720" height="950"></a></figure></article>
+<article class="it L" id="w025"><figure class="fr"><a href="img/works/a152.jpg" class="lb"><img src="img/works/a152.jpg" alt="Terra" loading="lazy" width="720" height="951"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>025</span></div>
+  <h3>Terra<small>테라</small></h3>
+  <p class="line" data-ko>예술을 사랑하는 이들을 위한 한정 수제 작품</p><p class="line en">Limited edition handcrafted pieces for art lovers</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4j1MEzBYU/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w026"><div class="tx">
-  <div class="num"><span>No</span><span>26</span></div>
-  <h3>Pink Wrapper</h3>
-  <p class="obj" data-ko>껌 포장</p><p class="obj en">A gum wrapper</p>
-  <p class="line" data-ko>껌 한 통의 분홍, 짧았던 단맛</p><p class="line en">The pink of a pack of gum, a short sweetness</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/26_pink_wrapper.jpg" class="lb"><img src="img/works/26_pink_wrapper.jpg" alt="Pink Wrapper — 껌 포장 · A gum wrapper" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w027"><figure class="fr"><a href="img/works/27_energy.jpg" class="lb"><img src="img/works/27_energy.jpg" alt="Energy — 작은 병 · A small bottle" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>27</span></div>
-  <h3>Energy</h3>
-  <p class="obj" data-ko>작은 병</p><p class="obj en">A small bottle</p>
-  <p class="line" data-ko>힘이 필요했던 날의 작은 병 하나</p><p class="line en">A small bottle from a day that needed strength</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>026</span></div>
+  <h3>Starbucks Coffee<small>스타벅스 커피</small></h3>
+  <p class="line" data-ko>모든 작품은 들려주길 기다리는 이야기</p><p class="line en">Every piece, a story waiting to be told</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4j_U1TVZU/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a151.jpg" class="lb"><img src="img/works/a151.jpg" alt="Starbucks Coffee" loading="lazy" width="720" height="955"></a></figure></article>
+<article class="it L" id="w027"><figure class="fr"><a href="img/works/a150.jpg" class="lb"><img src="img/works/a150.jpg" alt="Art that speaks emotions and tells a story" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>027</span></div>
+  <h3>Art that speaks emotions and tells a story<small>감정을 말하고 이야기를 들려주는 예술</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4kMzuz8JV/" rel="noopener">Instagram ↗</a></p>
 </div></article>
 <article class="it R" id="w028"><div class="tx">
-  <div class="num"><span>No</span><span>28</span></div>
-  <h3>Oval Scene</h3>
-  <p class="obj" data-ko>타원 사진</p><p class="obj en">An oval photograph</p>
-  <p class="line" data-ko>타원 안에 담긴 어느 밤의 장면</p><p class="line en">A night scene held in an oval</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
-</div><figure class="fr"><a href="img/works/28_oval_scene.jpg" class="lb"><img src="img/works/28_oval_scene.jpg" alt="Oval Scene — 타원 사진 · An oval photograph" loading="lazy" width="900" height="1181"></a></figure></article>
-<article class="it L" id="w029"><figure class="fr"><a href="img/works/29_three_plates.jpg" class="lb"><img src="img/works/29_three_plates.jpg" alt="Three Plates — 명판 세 개 · Three name plates" loading="lazy" width="900" height="1181"></a></figure><div class="tx">
-  <div class="num"><span>No</span><span>29</span></div>
-  <h3>Three Plates</h3>
-  <p class="obj" data-ko>명판 세 개</p><p class="obj en">Three name plates</p>
-  <p class="line" data-ko>세 개의 명판, 이름 대신 남은 색</p><p class="line en">Three plates — colour left where names were</p>
-  <p class="meta">2025 · 액자형 아상블라주 · Assemblage in a small frame</p>
+  <div class="num"><span>No</span><span>028</span></div>
+  <h3>A space where creativity meets memories<small>창의력과 기억이 만나는 공간</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4kTihzbfX/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a149.jpg" class="lb"><img src="img/works/a149.jpg" alt="A space where creativity meets memories" loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w029"><figure class="fr"><a href="img/works/a148.jpg" class="lb"><img src="img/works/a148.jpg" alt="Sketch" loading="lazy" width="720" height="960"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>029</span></div>
+  <h3>Sketch<small>스케치</small></h3>
+  <p class="line" data-ko>특별한 작품으로 공간을 한 단계 높이다</p><p class="line en">Elevate your interior with exclusive artworks</p>
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4kcAezLwN/" rel="noopener">Instagram ↗</a></p>
 </div></article>
-<div class="ch"><div class="yr"><span>20</span><span>25</span></div>
+<article class="it R" id="w030"><div class="tx">
+  <div class="num"><span>No</span><span>030</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4kixMztFC/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a147.jpg" class="lb"><img src="img/works/a147.jpg" alt="Untitled" loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w031"><figure class="fr"><a href="img/works/a146.jpg" class="lb"><img src="img/works/a146.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>031</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4kq5SzdBq/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w032"><div class="tx">
+  <div class="num"><span>No</span><span>032</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4kyqSzMWp/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a145.jpg" class="lb"><img src="img/works/a145.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w033"><figure class="fr"><a href="img/works/a144.jpg" class="lb"><img src="img/works/a144.jpg" alt="Untitled" loading="lazy" width="720" height="988"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>033</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4k6kBzai7/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w034"><div class="tx">
+  <div class="num"><span>No</span><span>034</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.03.31 · <a href="https://www.instagram.com/p/DH4lEhHTlxx/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a143.jpg" class="lb"><img src="img/works/a143.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w035"><figure class="fr"><a href="img/works/a141.jpg" class="lb"><img src="img/works/a141.jpg" alt="Art that turns everyday moments into masterpieces" loading="lazy" width="720" height="947"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>035</span></div>
+  <h3>Art that turns everyday moments into masterpieces<small>일상의 순간을 걸작으로 바꾸는 예술</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7WA65vxdo/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w036"><div class="tx">
+  <div class="num"><span>No</span><span>036</span></div>
+  <h3>Feel the emotions in every brushstroke<small>붓질마다 담긴 감정을 느껴 보세요</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7WmCuPk3y/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a140.jpg" class="lb"><img src="img/works/a140.jpg" alt="Feel the emotions in every brushstroke" loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w037"><figure class="fr"><a href="img/works/a139.jpg" class="lb"><img src="img/works/a139.jpg" alt="Express yourself through unique designs" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>037</span></div>
+  <h3>Express yourself through unique designs<small>유일한 디자인으로 나를 표현하다</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7WthGvP66/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w038"><div class="tx">
+  <div class="num"><span>No</span><span>038</span></div>
+  <h3>Mockba<small>모스크바</small></h3>
+  <p class="line" data-ko>당신의 특별한 순간을 위한 맞춤 작품</p><p class="line en">Personalized artwork for your special moments</p>
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7W1khPXeN/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a138.jpg" class="lb"><img src="img/works/a138.jpg" alt="Mockba" loading="lazy" width="720" height="964"></a></figure></article>
+<article class="it L" id="w039"><figure class="fr"><a href="img/works/a137.jpg" class="lb"><img src="img/works/a137.jpg" alt="Happy New Years" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>039</span></div>
+  <h3>Happy New Years<small>해피 뉴 이어</small></h3>
+  <p class="line" data-ko>선물하기 좋은 수제 작품</p><p class="line en">Handmade art, perfect for gifting</p>
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7W83qPTS6/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w040"><div class="tx">
+  <div class="num"><span>No</span><span>040</span></div>
+  <h3>Chanel<small>샤넬</small></h3>
+  <p class="line" data-ko>기억이 예술 작품이 되다</p><p class="line en">Memories turned into artistic masterpieces</p>
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7XLy-Pf3q/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a136.jpg" class="lb"><img src="img/works/a136.jpg" alt="Chanel" loading="lazy" width="720" height="955"></a></figure></article>
+<article class="it L" id="w041"><figure class="fr"><a href="img/works/a135.jpg" class="lb"><img src="img/works/a135.jpg" alt="Express your memories through unique art" loading="lazy" width="720" height="947"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>041</span></div>
+  <h3>Express your memories through unique art<small>유일한 예술로 당신의 기억을 표현하다</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7XYWsPh1O/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w042"><div class="tx">
+  <div class="num"><span>No</span><span>042</span></div>
+  <h3>Energy Boost<small>에너지 부스트</small></h3>
+  <p class="line" data-ko>선물하기 좋은 수제 작품</p><p class="line en">Handmade art, perfect for gifting</p>
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7XmqcP6_U/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a134.jpg" class="lb"><img src="img/works/a134.jpg" alt="Energy Boost" loading="lazy" width="720" height="946"></a></figure></article>
+<article class="it L" id="w043"><figure class="fr"><a href="img/works/a133.jpg" class="lb"><img src="img/works/a133.jpg" alt="Gum" loading="lazy" width="720" height="959"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>043</span></div>
+  <h3>Gum<small>껌</small></h3>
+  <p class="line" data-ko>엘모와 함께, 기억을 예술로</p><p class="line en">Transforming memories into art with Elmo</p>
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7XwIJPWFw/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w044"><div class="tx">
+  <div class="num"><span>No</span><span>044</span></div>
+  <h3>Name<small>이름</small></h3>
+  <p class="line" data-ko>모든 작품은 들려주길 기다리는 이야기</p><p class="line en">Every piece, a story waiting to be told</p>
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7X7rZvssG/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a132.jpg" class="lb"><img src="img/works/a132.jpg" alt="Name" loading="lazy" width="720" height="954"></a></figure></article>
+<article class="it L" id="w045"><figure class="fr"><a href="img/works/a131.jpg" class="lb"><img src="img/works/a131.jpg" alt="Frame" loading="lazy" width="720" height="955"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>045</span></div>
+  <h3>Frame<small>프레임</small></h3>
+  <p class="line" data-ko>손길이 담긴 수제 작품</p><p class="line en">Handcrafted art with a personal touch</p>
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7YG3WPX3h/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w046"><div class="tx">
+  <div class="num"><span>No</span><span>046</span></div>
+  <h3>Elevate your home with handmade art<small>손으로 만든 예술로 집을 한 단계 높이다</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7Y92nPKU3/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a129.jpg" class="lb"><img src="img/works/a129.jpg" alt="Elevate your home with handmade art" loading="lazy" width="720" height="956"></a></figure></article>
+<article class="it L" id="w047"><figure class="fr"><a href="img/works/a128.jpg" class="lb"><img src="img/works/a128.jpg" alt="Personalized artwork for your special moments" loading="lazy" width="720" height="961"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>047</span></div>
+  <h3>Personalized artwork for your special moments<small>당신의 특별한 순간을 위한 맞춤 작품</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7ZUnDvZgT/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w048"><div class="tx">
+  <div class="num"><span>No</span><span>048</span></div>
+  <h3>Feel the emotions in every brushstroke<small>붓질마다 담긴 감정을 느껴 보세요</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7Za4YPF9n/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a127.jpg" class="lb"><img src="img/works/a127.jpg" alt="Feel the emotions in every brushstroke" loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w049"><figure class="fr"><a href="img/works/a126.jpg" class="lb"><img src="img/works/a126.jpg" alt="Limited edition handcrafted pieces for art lovers" loading="lazy" width="720" height="978"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>049</span></div>
+  <h3>Limited edition handcrafted pieces for art lovers<small>예술을 사랑하는 이들을 위한 한정 수제 작품</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7ZjZ1PMJa/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w050"><div class="tx">
+  <div class="num"><span>No</span><span>050</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7a7v2P9QD/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a121.jpg" class="lb"><img src="img/works/a121.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w051"><figure class="fr"><a href="img/works/a120.jpg" class="lb"><img src="img/works/a120.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>051</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7bGBKPKYq/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w052"><div class="tx">
+  <div class="num"><span>No</span><span>052</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7bPZtv7hS/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a119.jpg" class="lb"><img src="img/works/a119.jpg" alt="Untitled" loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w053"><figure class="fr"><a href="img/works/a118.jpg" class="lb"><img src="img/works/a118.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>053</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.01 · <a href="https://www.instagram.com/p/DH7cY0HPYEO/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w054"><div class="tx">
+  <div class="num"><span>No</span><span>054</span></div>
+  <h3>Fragments of memories turn into art.<small>기억의 조각들이 예술이 되다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-SuaxPkhZ/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a117.jpg" class="lb"><img src="img/works/a117.jpg" alt="Fragments of memories turn into art." loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w055"><figure class="fr"><a href="img/works/a116.jpg" class="lb"><img src="img/works/a116.jpg" alt="Ordinary objects reborn as extraordinary art." loading="lazy" width="720" height="964"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>055</span></div>
+  <h3>Ordinary objects reborn as extraordinary art.<small>평범한 물건이 특별한 예술로 다시 태어나다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-TFuPPy4t/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w056"><div class="tx">
+  <div class="num"><span>No</span><span>056</span></div>
+  <h3>Light and color create an emotional masterpiece.<small>빛과 색이 만드는 감정의 걸작.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-TLnOP5s5/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a115.jpg" class="lb"><img src="img/works/a115.jpg" alt="Light and color create an emotional masterpiece." loading="lazy" width="720" height="974"></a></figure></article>
+<article class="it L" id="w057"><figure class="fr"><a href="img/works/a114.jpg" class="lb"><img src="img/works/a114.jpg" alt="A story hidden within every piece." loading="lazy" width="720" height="970"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>057</span></div>
+  <h3>A story hidden within every piece.<small>모든 작품 안에 숨겨진 이야기.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-TRV6vdgX/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w058"><div class="tx">
+  <div class="num"><span>No</span><span>058</span></div>
+  <h3>When simple things carry deep meaning.<small>단순한 것이 깊은 의미를 품을 때.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-TcxpvC_9/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a113.jpg" class="lb"><img src="img/works/a113.jpg" alt="When simple things carry deep meaning." loading="lazy" width="720" height="978"></a></figure></article>
+<article class="it L" id="w059"><figure class="fr"><a href="img/works/a112.jpg" class="lb"><img src="img/works/a112.jpg" alt="Harley-Davidson" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>059</span></div>
+  <h3>Harley-Davidson<small>할리데이비슨</small></h3>
+  <p class="line" data-ko>시간을 예술로 다시 상상하다.</p><p class="line en">An artistic reimagination of time.</p>
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-TlckPzhQ/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w060"><div class="tx">
+  <div class="num"><span>No</span><span>060</span></div>
+  <h3>도라이몽<small>Doraemon</small></h3>
+  <p class="line" data-ko>붓질 하나하나가 다른 이야기를 한다.</p><p class="line en">Every stroke tells a different story.</p>
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Ts12PWbV/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a111.jpg" class="lb"><img src="img/works/a111.jpg" alt="도라이몽" loading="lazy" width="720" height="472"></a></figure></article>
+<article class="it L" id="w061"><figure class="fr"><a href="img/works/a110.jpg" class="lb"><img src="img/works/a110.jpg" alt="Metrô" loading="lazy" width="720" height="472"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>061</span></div>
+  <h3>Metrô<small>메트로</small></h3>
+  <p class="line" data-ko>예상을 벗어나는 창의력.</p><p class="line en">Creativity that defies expectations.</p>
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-T2Qvvqyy/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w062"><div class="tx">
+  <div class="num"><span>No</span><span>062</span></div>
+  <h3>Express yourself through color and design.<small>색과 디자인으로 나를 표현하다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-UGO6vTUM/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a109.jpg" class="lb"><img src="img/works/a109.jpg" alt="Express yourself through color and design." loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w063"><figure class="fr"><a href="img/works/a108.jpg" class="lb"><img src="img/works/a108.jpg" alt="Sculpting emotions into color and form." loading="lazy" width="720" height="469"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>063</span></div>
+  <h3>Sculpting emotions into color and form.<small>감정을 색과 형태로 빚다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-UOZPPbkE/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w064"><div class="tx">
+  <div class="num"><span>No</span><span>064</span></div>
+  <h3>Redefining the meaning of everyday objects.<small>일상 속 물건의 의미를 다시 정의하다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-UVSZvP9V/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a107.jpg" class="lb"><img src="img/works/a107.jpg" alt="Redefining the meaning of everyday objects." loading="lazy" width="720" height="956"></a></figure></article>
+<article class="it L" id="w065"><figure class="fr"><a href="img/works/a106.jpg" class="lb"><img src="img/works/a106.jpg" alt="A second life for forgotten treasures." loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>065</span></div>
+  <h3>A second life for forgotten treasures.<small>잊힌 보물들의 두 번째 삶.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-UcfUPrIQ/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w066"><div class="tx">
+  <div class="num"><span>No</span><span>066</span></div>
+  <h3>Art that makes you feel.<small>마음을 움직이는 예술.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-UhsOP-1P/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a105.jpg" class="lb"><img src="img/works/a105.jpg" alt="Art that makes you feel." loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w067"><figure class="fr"><a href="img/works/a104.jpg" class="lb"><img src="img/works/a104.jpg" alt="Art is everywhere, even in the unnoticed." loading="lazy" width="720" height="975"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>067</span></div>
+  <h3>Art is everywhere, even in the unnoticed.<small>예술은 어디에나 있다, 아무도 보지 않는 곳에도.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-UqdJvu8X/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w068"><div class="tx">
+  <div class="num"><span>No</span><span>068</span></div>
+  <h3>Seeing art in everyday objects.<small>일상의 물건에서 예술을 보다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-U4FJvyP9/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a102.jpg" class="lb"><img src="img/works/a102.jpg" alt="Seeing art in everyday objects." loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w069"><figure class="fr"><a href="img/works/a101.jpg" class="lb"><img src="img/works/a101.jpg" alt="Where nostalgia meets modern creativity." loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>069</span></div>
+  <h3>Where nostalgia meets modern creativity.<small>그리움과 오늘의 창의력이 만나는 자리.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-U9kmvdNp/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w070"><div class="tx">
+  <div class="num"><span>No</span><span>070</span></div>
+  <h3>Every detail carries a hidden meaning.<small>모든 디테일에는 숨은 의미가 있다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-VC-jvmwC/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a100.jpg" class="lb"><img src="img/works/a100.jpg" alt="Every detail carries a hidden meaning." loading="lazy" width="720" height="956"></a></figure></article>
+<article class="it L" id="w071"><figure class="fr"><a href="img/works/a099.jpg" class="lb"><img src="img/works/a099.jpg" alt="Lost and found, transformed into art." loading="lazy" width="720" height="970"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>071</span></div>
+  <h3>Lost and found, transformed into art.<small>잃어버렸다 다시 찾은 것들이, 예술이 되다.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-VTUEPN9Q/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w072"><div class="tx">
+  <div class="num"><span>No</span><span>072</span></div>
+  <h3>A touch of neon, a splash of creativity.<small>네온 한 방울, 창의력 한 스푼.</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-VaOoPb4f/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a098.jpg" class="lb"><img src="img/works/a098.jpg" alt="A touch of neon, a splash of creativity." loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w073"><figure class="fr"><a href="img/works/a097.jpg" class="lb"><img src="img/works/a097.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>073</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Vf57vz5R/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w074"><div class="tx">
+  <div class="num"><span>No</span><span>074</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Vm94v5JK/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a096.jpg" class="lb"><img src="img/works/a096.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w075"><figure class="fr"><a href="img/works/a095.jpg" class="lb"><img src="img/works/a095.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>075</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-VrAKPMsm/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w076"><div class="tx">
+  <div class="num"><span>No</span><span>076</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-VywYP12a/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a094.jpg" class="lb"><img src="img/works/a094.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure></article>
+<article class="it L" id="w077"><figure class="fr"><a href="img/works/a093.jpg" class="lb"><img src="img/works/a093.jpg" alt="Untitled" loading="lazy" width="720" height="975"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>077</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-V3ndvaO5/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w078"><div class="tx">
+  <div class="num"><span>No</span><span>078</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-V8TSPmOF/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a092.jpg" class="lb"><img src="img/works/a092.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure></article>
+<article class="it L" id="w079"><figure class="fr"><a href="img/works/a091.jpg" class="lb"><img src="img/works/a091.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>079</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-WEj6vlvX/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w080"><div class="tx">
+  <div class="num"><span>No</span><span>080</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-WJ8gv7db/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a090.jpg" class="lb"><img src="img/works/a090.jpg" alt="Untitled" loading="lazy" width="720" height="947"></a></figure></article>
+<article class="it L" id="w081"><figure class="fr"><a href="img/works/a089.jpg" class="lb"><img src="img/works/a089.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>081</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-WTepvRbJ/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w082"><div class="tx">
+  <div class="num"><span>No</span><span>082</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Wg6vPslB/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a088.jpg" class="lb"><img src="img/works/a088.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w083"><figure class="fr"><a href="img/works/a087.jpg" class="lb"><img src="img/works/a087.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>083</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Wsn8v2Bu/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w084"><div class="tx">
+  <div class="num"><span>No</span><span>084</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-WzKiv6AJ/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a086.jpg" class="lb"><img src="img/works/a086.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure></article>
+<article class="it L" id="w085"><figure class="fr"><a href="img/works/a085.jpg" class="lb"><img src="img/works/a085.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>085</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-W6_JP7qC/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w086"><div class="tx">
+  <div class="num"><span>No</span><span>086</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-XNt6PHMr/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a084.jpg" class="lb"><img src="img/works/a084.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w087"><figure class="fr"><a href="img/works/a083.jpg" class="lb"><img src="img/works/a083.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>087</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-XXu6vgXU/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w088"><div class="tx">
+  <div class="num"><span>No</span><span>088</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-XdFBPjVb/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a082.jpg" class="lb"><img src="img/works/a082.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure></article>
+<article class="it L" id="w089"><figure class="fr"><a href="img/works/a081.jpg" class="lb"><img src="img/works/a081.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>089</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-XmmUPWfR/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w090"><div class="tx">
+  <div class="num"><span>No</span><span>090</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-YDUCvcUc/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a080.jpg" class="lb"><img src="img/works/a080.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w091"><figure class="fr"><a href="img/works/a079.jpg" class="lb"><img src="img/works/a079.jpg" alt="Untitled" loading="lazy" width="720" height="974"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>091</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-YxrORLeJ/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w092"><div class="tx">
+  <div class="num"><span>No</span><span>092</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Y_f6xM73/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a078.jpg" class="lb"><img src="img/works/a078.jpg" alt="Untitled" loading="lazy" width="720" height="978"></a></figure></article>
+<article class="it L" id="w093"><figure class="fr"><a href="img/works/a077.jpg" class="lb"><img src="img/works/a077.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>093</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-ZEpuRyJr/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w094"><div class="tx">
+  <div class="num"><span>No</span><span>094</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-ZLQbRICe/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a076.jpg" class="lb"><img src="img/works/a076.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure></article>
+<article class="it L" id="w095"><figure class="fr"><a href="img/works/a075.jpg" class="lb"><img src="img/works/a075.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>095</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-ZP-8R-wT/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w096"><div class="tx">
+  <div class="num"><span>No</span><span>096</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-ZVZxRQGT/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a074.jpg" class="lb"><img src="img/works/a074.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w097"><figure class="fr"><a href="img/works/a073.jpg" class="lb"><img src="img/works/a073.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>097</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-ZnOCPJ4h/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w098"><div class="tx">
+  <div class="num"><span>No</span><span>098</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Zt3mvXYN/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a072.jpg" class="lb"><img src="img/works/a072.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w099"><figure class="fr"><a href="img/works/a071.jpg" class="lb"><img src="img/works/a071.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>099</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-ZyfiPQny/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w100"><div class="tx">
+  <div class="num"><span>No</span><span>100</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-Z4--PZj8/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a070.jpg" class="lb"><img src="img/works/a070.jpg" alt="Untitled" loading="lazy" width="720" height="949"></a></figure></article>
+<article class="it L" id="w101"><figure class="fr"><a href="img/works/a069.jpg" class="lb"><img src="img/works/a069.jpg" alt="Untitled" loading="lazy" width="720" height="945"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>101</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-aB8Rx_Ys/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w102"><div class="tx">
+  <div class="num"><span>No</span><span>102</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-aG6cxGR7/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a068.jpg" class="lb"><img src="img/works/a068.jpg" alt="Untitled" loading="lazy" width="720" height="974"></a></figure></article>
+<article class="it L" id="w103"><figure class="fr"><a href="img/works/a067.jpg" class="lb"><img src="img/works/a067.jpg" alt="Untitled" loading="lazy" width="720" height="949"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>103</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.02 · <a href="https://www.instagram.com/p/DH-aTlexDOD/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w104"><div class="tx">
+  <div class="num"><span>No</span><span>104</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-a1IUxZg9/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a066.jpg" class="lb"><img src="img/works/a066.jpg" alt="Untitled" loading="lazy" width="720" height="962"></a></figure></article>
+<article class="it L" id="w105"><figure class="fr"><a href="img/works/a065.jpg" class="lb"><img src="img/works/a065.jpg" alt="Untitled" loading="lazy" width="720" height="474"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>105</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-a7CKRSIJ/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w106"><div class="tx">
+  <div class="num"><span>No</span><span>106</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-bEzmxprv/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a064.jpg" class="lb"><img src="img/works/a064.jpg" alt="Untitled" loading="lazy" width="720" height="949"></a></figure></article>
+<article class="it L" id="w107"><figure class="fr"><a href="img/works/a063.jpg" class="lb"><img src="img/works/a063.jpg" alt="Untitled" loading="lazy" width="720" height="974"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>107</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-baEFvVpg/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w108"><div class="tx">
+  <div class="num"><span>No</span><span>108</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-bfdbPrqZ/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a062.jpg" class="lb"><img src="img/works/a062.jpg" alt="Untitled" loading="lazy" width="720" height="979"></a></figure></article>
+<article class="it L" id="w109"><figure class="fr"><a href="img/works/a061.jpg" class="lb"><img src="img/works/a061.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>109</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-bnf6P3Ma/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w110"><div class="tx">
+  <div class="num"><span>No</span><span>110</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-bt9IvdXh/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a060.jpg" class="lb"><img src="img/works/a060.jpg" alt="Untitled" loading="lazy" width="720" height="952"></a></figure></article>
+<article class="it L" id="w111"><figure class="fr"><a href="img/works/a059.jpg" class="lb"><img src="img/works/a059.jpg" alt="Untitled" loading="lazy" width="720" height="962"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>111</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-b5EbvWg6/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w112"><div class="tx">
+  <div class="num"><span>No</span><span>112</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-cAIwvJCj/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a058.jpg" class="lb"><img src="img/works/a058.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w113"><figure class="fr"><a href="img/works/a057.jpg" class="lb"><img src="img/works/a057.jpg" alt="Untitled" loading="lazy" width="720" height="978"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>113</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-cI8Lvezg/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w114"><div class="tx">
+  <div class="num"><span>No</span><span>114</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-ckRpRq26/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a056.jpg" class="lb"><img src="img/works/a056.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w115"><figure class="fr"><a href="img/works/a055.jpg" class="lb"><img src="img/works/a055.jpg" alt="Untitled" loading="lazy" width="720" height="939"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>115</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-cs9gRWv7/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w116"><div class="tx">
+  <div class="num"><span>No</span><span>116</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-c0N6xgUU/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a054.jpg" class="lb"><img src="img/works/a054.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w117"><figure class="fr"><a href="img/works/a053.jpg" class="lb"><img src="img/works/a053.jpg" alt="Untitled" loading="lazy" width="720" height="601"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>117</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-c59XxRhF/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w118"><div class="tx">
+  <div class="num"><span>No</span><span>118</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-dBSqRwn5/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a052.jpg" class="lb"><img src="img/works/a052.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w119"><figure class="fr"><a href="img/works/a051.jpg" class="lb"><img src="img/works/a051.jpg" alt="Untitled" loading="lazy" width="720" height="974"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>119</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-dKR2RaNQ/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w120"><div class="tx">
+  <div class="num"><span>No</span><span>120</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-dPPDxX9u/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a050.jpg" class="lb"><img src="img/works/a050.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w121"><figure class="fr"><a href="img/works/a049.jpg" class="lb"><img src="img/works/a049.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>121</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-dYHixb4G/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w122"><div class="tx">
+  <div class="num"><span>No</span><span>122</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-dfBuxcl2/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a048.jpg" class="lb"><img src="img/works/a048.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure></article>
+<article class="it L" id="w123"><figure class="fr"><a href="img/works/a047.jpg" class="lb"><img src="img/works/a047.jpg" alt="Untitled" loading="lazy" width="720" height="975"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>123</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-dj7fx9os/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w124"><div class="tx">
+  <div class="num"><span>No</span><span>124</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-dobsxhAP/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a046.jpg" class="lb"><img src="img/works/a046.jpg" alt="Untitled" loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w125"><figure class="fr"><a href="img/works/a045.jpg" class="lb"><img src="img/works/a045.jpg" alt="Untitled" loading="lazy" width="720" height="956"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>125</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-d4YKx-Nn/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w126"><div class="tx">
+  <div class="num"><span>No</span><span>126</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-d-8axjhv/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a044.jpg" class="lb"><img src="img/works/a044.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w127"><figure class="fr"><a href="img/works/a043.jpg" class="lb"><img src="img/works/a043.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>127</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-eEKlRtxp/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w128"><div class="tx">
+  <div class="num"><span>No</span><span>128</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-eJZsR9mX/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a042.jpg" class="lb"><img src="img/works/a042.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure></article>
+<article class="it L" id="w129"><figure class="fr"><a href="img/works/a041.jpg" class="lb"><img src="img/works/a041.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>129</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-ePd3RiVi/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w130"><div class="tx">
+  <div class="num"><span>No</span><span>130</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-eT1vR17p/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a040.jpg" class="lb"><img src="img/works/a040.jpg" alt="Untitled" loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w131"><figure class="fr"><a href="img/works/a039.jpg" class="lb"><img src="img/works/a039.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>131</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-eYxNRZyc/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w132"><div class="tx">
+  <div class="num"><span>No</span><span>132</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-euYoRcXK/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a038.jpg" class="lb"><img src="img/works/a038.jpg" alt="Untitled" loading="lazy" width="720" height="961"></a></figure></article>
+<article class="it L" id="w133"><figure class="fr"><a href="img/works/a037.jpg" class="lb"><img src="img/works/a037.jpg" alt="Untitled" loading="lazy" width="720" height="966"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>133</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-e0lCRLIV/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w134"><div class="tx">
+  <div class="num"><span>No</span><span>134</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-e5zpxb21/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a036.jpg" class="lb"><img src="img/works/a036.jpg" alt="Untitled" loading="lazy" width="720" height="970"></a></figure></article>
+<article class="it L" id="w135"><figure class="fr"><a href="img/works/a035.jpg" class="lb"><img src="img/works/a035.jpg" alt="Untitled" loading="lazy" width="720" height="964"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>135</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-e_LXRf8P/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w136"><div class="tx">
+  <div class="num"><span>No</span><span>136</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fIf9x7JH/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a034.jpg" class="lb"><img src="img/works/a034.jpg" alt="Untitled" loading="lazy" width="720" height="975"></a></figure></article>
+<article class="it L" id="w137"><figure class="fr"><a href="img/works/a033.jpg" class="lb"><img src="img/works/a033.jpg" alt="Untitled" loading="lazy" width="720" height="978"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>137</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fOlZx_9i/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w138"><div class="tx">
+  <div class="num"><span>No</span><span>138</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fUFJxl6t/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a032.jpg" class="lb"><img src="img/works/a032.jpg" alt="Untitled" loading="lazy" width="720" height="978"></a></figure></article>
+<article class="it L" id="w139"><figure class="fr"><a href="img/works/a031.jpg" class="lb"><img src="img/works/a031.jpg" alt="Untitled" loading="lazy" width="720" height="972"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>139</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fZpnRyFs/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w140"><div class="tx">
+  <div class="num"><span>No</span><span>140</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fgOMxiZL/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a030.jpg" class="lb"><img src="img/works/a030.jpg" alt="Untitled" loading="lazy" width="720" height="972"></a></figure></article>
+<article class="it L" id="w141"><figure class="fr"><a href="img/works/a029.jpg" class="lb"><img src="img/works/a029.jpg" alt="Untitled" loading="lazy" width="720" height="972"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>141</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fl2WxQQ3/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w142"><div class="tx">
+  <div class="num"><span>No</span><span>142</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fraAxggG/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a028.jpg" class="lb"><img src="img/works/a028.jpg" alt="Untitled" loading="lazy" width="720" height="963"></a></figure></article>
+<article class="it L" id="w143"><figure class="fr"><a href="img/works/a027.jpg" class="lb"><img src="img/works/a027.jpg" alt="Untitled" loading="lazy" width="720" height="963"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>143</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-fzPQxWJS/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w144"><div class="tx">
+  <div class="num"><span>No</span><span>144</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-f-ExRKD_/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a026.jpg" class="lb"><img src="img/works/a026.jpg" alt="Untitled" loading="lazy" width="720" height="978"></a></figure></article>
+<article class="it L" id="w145"><figure class="fr"><a href="img/works/a025.jpg" class="lb"><img src="img/works/a025.jpg" alt="Untitled" loading="lazy" width="720" height="978"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>145</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-gEyKxXxk/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w146"><div class="tx">
+  <div class="num"><span>No</span><span>146</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-gKW2xQxs/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a024.jpg" class="lb"><img src="img/works/a024.jpg" alt="Untitled" loading="lazy" width="720" height="960"></a></figure></article>
+<article class="it L" id="w147"><figure class="fr"><a href="img/works/a023.jpg" class="lb"><img src="img/works/a023.jpg" alt="Untitled" loading="lazy" width="720" height="634"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>147</span></div>
+  <h3>Untitled<small>무제</small></h3>
+  
+  <p class="meta">2025.04.03 · <a href="https://www.instagram.com/p/DH-gR9Zx8DK/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w148"><div class="tx">
+  <div class="num"><span>No</span><span>148</span></div>
+  <h3>A Sunlit Afternoon<small>햇살 비친 오후</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINMcn0TEL_/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a022.jpg" class="lb"><img src="img/works/a022.jpg" alt="A Sunlit Afternoon" loading="lazy" width="720" height="1376"></a></figure></article>
+<article class="it L" id="w149"><figure class="fr"><a href="img/works/a021.jpg" class="lb"><img src="img/works/a021.jpg" alt="When Our Eyes Met" loading="lazy" width="720" height="1411"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>149</span></div>
+  <h3>When Our Eyes Met<small>눈이 마주친 순간</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINMqZzzIhJ/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w150"><div class="tx">
+  <div class="num"><span>No</span><span>150</span></div>
+  <h3>Swings at the Playground<small>놀이터의 그네</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINNDMRTBGI/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a020.jpg" class="lb"><img src="img/works/a020.jpg" alt="Swings at the Playground" loading="lazy" width="720" height="1416"></a></figure></article>
+<article class="it L" id="w151"><figure class="fr"><a href="img/works/a019.jpg" class="lb"><img src="img/works/a019.jpg" alt="Paint on My Hands" loading="lazy" width="720" height="374"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>151</span></div>
+  <h3>Paint on My Hands<small>손에 묻은 물감</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINNNrMTEDU/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w152"><div class="tx">
+  <div class="num"><span>No</span><span>152</span></div>
+  <h3>My First Gift<small>나의 첫 선물</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINNXuDTwZE/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a018.jpg" class="lb"><img src="img/works/a018.jpg" alt="My First Gift" loading="lazy" width="720" height="443"></a></figure></article>
+<article class="it L" id="w153"><figure class="fr"><a href="img/works/a017.jpg" class="lb"><img src="img/works/a017.jpg" alt="Last Page of the Sticker Book" loading="lazy" width="720" height="592"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>153</span></div>
+  <h3>Last Page of the Sticker Book<small>스티커북의 마지막 장</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINNfaKzcbx/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w154"><div class="tx">
+  <div class="num"><span>No</span><span>154</span></div>
+  <h3>The Toy Box<small>장난감 상자</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINNqmwz26S/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a016.jpg" class="lb"><img src="img/works/a016.jpg" alt="The Toy Box" loading="lazy" width="720" height="329"></a></figure></article>
+<article class="it L" id="w155"><figure class="fr"><a href="img/works/a015.jpg" class="lb"><img src="img/works/a015.jpg" alt="The Forgotten Shopping Bag" loading="lazy" width="720" height="510"></a></figure><div class="tx">
+  <div class="num"><span>No</span><span>155</span></div>
+  <h3>The Forgotten Shopping Bag<small>잊힌 쇼핑백</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINN4yJT8PY/" rel="noopener">Instagram ↗</a></p>
+</div></article>
+<article class="it R" id="w156"><div class="tx">
+  <div class="num"><span>No</span><span>156</span></div>
+  <h3>Name in Chalk<small>분필로 쓴 이름</small></h3>
+  
+  <p class="meta">2025.04.08 · <a href="https://www.instagram.com/p/DINOBpazbQn/" rel="noopener">Instagram ↗</a></p>
+</div><figure class="fr"><a href="img/works/a014.jpg" class="lb"><img src="img/works/a014.jpg" alt="Name in Chalk" loading="lazy" width="720" height="720"></a></figure></article>
+<div class="ch" id="spaces"><div class="yr"><span>20</span><span>25</span></div>
   <h2><span data-ko>공간 속 작품</span><span class="en">Works in spaces</span></h2>
-  <p data-ko>카페·갤러리·작업실 — 작품이 놓였던 자리들.</p><p class="en">Cafés, a gallery, the studio — where the works have been.</p></div>
-<article class="it R"><div class="tx"><div class="num sm"><span>2025.04 · 서울</span></div>
+  <p class="sub" data-ko>카페·갤러리 — 작품이 놓였던 자리들.</p><p class="sub en">Cafés and a gallery — where the works have been.</p></div>
+<article class="it R"><div class="tx"><div class="num sm"><span>2025.04</span></div>
   <h3>카페 마이스페이스<small>Café My Space</small></h3>
-  <p class="line" data-ko>파란 러그 위에 흩어 놓은 작은 액자들</p><p class="line en">Small frames scattered on a blue rug</p></div><figure class="fr wide"><a href="img/spaces/01.jpg" class="lb"><img src="img/spaces/01.jpg" alt="카페 마이스페이스 · Café My Space" loading="lazy"></a></figure></article>
-<article class="it L"><figure class="fr wide"><a href="img/spaces/02.jpg" class="lb"><img src="img/spaces/02.jpg" alt="커피라이커스 · Coffee Likus" loading="lazy"></a></figure><div class="tx"><div class="num sm"><span>2025.04 · 선유도</span></div>
+  <p class="line" data-ko>추억이 흐른 자리 위에, 형광빛으로 남긴 이야기들.</p><p class="line en">Stories left in fluorescent light where memories once flowed.</p>
+  <p class="meta"><a href="https://www.instagram.com/p/DIgB6zbxpW8/" rel="noopener">Instagram ↗</a></p></div><figure class="fr wide"><a href="img/spaces/01.jpg" class="lb"><img src="img/spaces/01.jpg" alt="카페 마이스페이스" loading="lazy" width="1100" height="1100"></a></figure></article>
+<article class="it L"><figure class="fr wide"><a href="img/spaces/02.jpg" class="lb"><img src="img/spaces/02.jpg" alt="커피라이커스" loading="lazy" width="1100" height="1100"></a></figure><div class="tx"><div class="num sm"><span>2025.04</span></div>
   <h3>커피라이커스<small>Coffee Likus</small></h3>
-  <p class="line" data-ko>벽 한 면에 모은 아홉 개의 기억</p><p class="line en">Nine memories gathered on one wall</p></div></article>
-<article class="it R"><div class="tx"><div class="num sm"><span>2025.04 · 서울</span></div>
+  <p class="line" data-ko>기억의 조각들을 엘모만의 방식으로 재구성한, 스트리트 추억 아트.</p><p class="line en">Fragments of memory recomposed in ELMO&#x27;s own way — street memory art.</p>
+  <p class="meta"><a href="https://www.instagram.com/p/DIgAXi8xWKF/" rel="noopener">Instagram ↗</a></p></div></article>
+<article class="it R"><div class="tx"><div class="num sm"><span>2025.04</span></div>
   <h3>스틸바이트<small>Steel Byte</small></h3>
-  <p class="line" data-ko>철제 선반 위, 작업실에서 나온 그대로</p><p class="line en">On a steel shelf, straight from the studio</p></div><figure class="fr wide"><a href="img/spaces/03.jpg" class="lb"><img src="img/spaces/03.jpg" alt="스틸바이트 · Steel Byte" loading="lazy"></a></figure></article>
-<article class="it L"><figure class="fr wide"><a href="img/spaces/04.jpg" class="lb"><img src="img/spaces/04.jpg" alt="문래 · Mullae" loading="lazy"></a></figure><div class="tx"><div class="num sm"><span>2025.04 · 문래</span></div>
-  <h3>문래<small>Mullae</small></h3>
-  <p class="line" data-ko>콘크리트 벽 아래 나란히 선 액자들</p><p class="line en">Frames in a row beneath a concrete wall</p></div></article>
+  <p class="line" data-ko>기억이 예술이 되는 순간. with ELMO</p><p class="line en">The moment memory becomes art. with ELMO</p>
+  <p class="meta"><a href="https://www.instagram.com/p/DIf-86URqjm/" rel="noopener">Instagram ↗</a></p></div><figure class="fr wide"><a href="img/spaces/03.jpg" class="lb"><img src="img/spaces/03.jpg" alt="스틸바이트" loading="lazy" width="1100" height="1100"></a></figure></article>
+<article class="it L"><figure class="fr wide"><a href="img/spaces/04.jpg" class="lb"><img src="img/spaces/04.jpg" alt="문래 카페" loading="lazy" width="1100" height="1241"></a></figure><div class="tx"><div class="num sm"><span>2025.04</span></div>
+  <h3>문래 카페<small>Mullae café</small></h3>
+  <p class="line" data-ko>#recyclingart #문래카페 #디자인전시</p><p class="line en">#recyclingart #mullae #designexhibition</p>
+  <p class="meta"><a href="https://www.instagram.com/p/DISu8RUPXBf/" rel="noopener">Instagram ↗</a></p></div></article>
 <article class="it R"><div class="tx"><div class="num sm"><span>2025.04</span></div>
   <h3>갤러리<small>Gallery</small></h3>
-  <p class="line" data-ko>세 개의 기둥 조명 사이, 벽에 걸린 작은 작품들</p><p class="line en">Small works on a wall between three light columns</p></div><figure class="fr wide"><a href="img/spaces/05.jpg" class="lb"><img src="img/spaces/05.jpg" alt="갤러리 · Gallery" loading="lazy"></a></figure></article>
-<article class="it L"><figure class="fr wide"><a href="img/spaces/06.jpg" class="lb"><img src="img/spaces/06.jpg" alt="시리즈 — 목각 인형과 의자 · Series — figure and chair" loading="lazy"></a></figure><div class="tx"><div class="num sm"><span>2025.04 · 스튜디오</span></div>
-  <h3>시리즈 — 목각 인형과 의자<small>Series — figure and chair</small></h3>
-  <p class="line" data-ko>앉아 있던 시간의 기록</p><p class="line en">A record of time spent sitting</p></div></article>
-<article class="it R"><div class="tx"><div class="num sm"><span>2025.04 · 스튜디오</span></div>
-  <h3>시리즈 — 서른 개의 액자<small>Series — thirty frames</small></h3>
-  <p class="line" data-ko>한 방향을 바라보는 액자들</p><p class="line en">Frames all facing one way</p></div><figure class="fr wide"><a href="img/spaces/07.jpg" class="lb"><img src="img/spaces/07.jpg" alt="시리즈 — 서른 개의 액자 · Series — thirty frames" loading="lazy"></a></figure></article>
-<div class="ch"><div class="yr"><span>20</span><span>26</span></div>
+  <p class="line">#elmo #artist #gallery</p>
+  <p class="meta"><a href="https://www.instagram.com/p/DISv_LDvhcm/" rel="noopener">Instagram ↗</a></p></div><figure class="fr wide"><a href="img/spaces/05.jpg" class="lb"><img src="img/spaces/05.jpg" alt="갤러리" loading="lazy" width="1100" height="1375"></a></figure></article>
+<article class="it L"><figure class="fr wide"><a href="img/spaces/06.jpg" class="lb"><img src="img/spaces/06.jpg" alt="선유도 커피라이커스" loading="lazy" width="1100" height="1375"></a></figure><div class="tx"><div class="num sm"><span>2025.04</span></div>
+  <h3>선유도 커피라이커스<small>Coffee Likus, Seonyudo</small></h3>
+  <p class="line" data-ko>#서울카페 #선유도카페 #커피라이커스</p><p class="line en">#seoulcafe #seonyudo #coffeelikus</p>
+  <p class="meta"><a href="https://www.instagram.com/p/DISvO-Pv5Bk/" rel="noopener">Instagram ↗</a></p></div></article>
+<div class="ch" id="temp"><div class="yr"><span>20</span><span>26</span></div>
   <h2><span data-ko>TEMP EXHIB · 이태원</span><span class="en">TEMP EXHIB · Itaewon</span></h2>
-  <p data-ko>리모델링을 앞두고 잠시 멈춘 공간에서의 임시 전시 — 「기억의 표면」. 2026.02.19 – 02.28, 이태원동 5-11.</p><p class="en">A temporary show in a space paused before remodelling — &#x27;Surface of Memory&#x27;. 19–28 Feb 2026, Itaewon-dong 5-11.</p></div>
-<div class="ch"><div class="yr"><span>20</span><span>27</span></div>
+  <p class="sub" data-ko>리모델링을 앞두고 잠시 멈춘 공간에서의 임시 전시 — 「기억의 표면」. 2026.02.19 – 02.28, 이태원동 5-11.</p><p class="sub en">A temporary show in a space paused before remodelling — &#x27;Surface of Memory&#x27;. 19–28 Feb 2026, Itaewon-dong 5-11.</p></div>
+<div class="ch" id="reels"><div class="yr"><span>20</span><span>26</span></div>
+  <h2><span data-ko>작품 다시 보기 · 릴스</span><span class="en">Reels</span></h2>
+  <p class="sub" data-ko>2026년 12월부터 매주 올리는 작품 영상.</p><p class="sub en">Weekly work videos from December 2026.</p></div>
+<article class="it L"><figure class="fr"><a href="img/works/r01.jpg" class="lb"><img src="img/works/r01.jpg" alt="Smile Protocol" loading="lazy" width="720" height="945"></a></figure><div class="tx">
+  <div class="num"><span>Reel</span><span>01</span></div>
+  <h3>Smile Protocol</h3>
+  <p class="line" data-ko>가장 단순한 표정이, 가장 많은 감정을 담는다</p><p class="line en">The simplest face holds the most feeling</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div></article>
+<article class="it R"><div class="tx">
+  <div class="num"><span>Reel</span><span>02</span></div>
+  <h3>Signal Bloom</h3>
+  <p class="line" data-ko>감정이 터지기 직전의 순간을 빛나는 신호로 남기다</p><p class="line en">The moment before feeling bursts, kept as a bright signal</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div><figure class="fr"><a href="img/works/r02.jpg" class="lb"><img src="img/works/r02.jpg" alt="Signal Bloom" loading="lazy" width="720" height="945"></a></figure></article>
+<article class="it L"><figure class="fr"><a href="img/works/r03.jpg" class="lb"><img src="img/works/r03.jpg" alt="Standing Figure" loading="lazy" width="720" height="945"></a></figure><div class="tx">
+  <div class="num"><span>Reel</span><span>03</span></div>
+  <h3>Standing Figure</h3>
+  <p class="line" data-ko>특정한 누군가가 아닌, 보는 사람이 비치는 형상</p><p class="line en">Not someone in particular — a figure the viewer sees themselves in</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div></article>
+<article class="it R"><div class="tx">
+  <div class="num"><span>Reel</span><span>04</span></div>
+  <h3>Drop Line</h3>
+  <p class="line" data-ko>위에서 아래로 떨어지는 선 하나, 결정·포기·혹은 시작</p><p class="line en">One line falling top to bottom — a decision, a letting go, or a start</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div><figure class="fr"><a href="img/works/r04.jpg" class="lb"><img src="img/works/r04.jpg" alt="Drop Line" loading="lazy" width="720" height="945"></a></figure></article>
+<article class="it L"><figure class="fr"><a href="img/works/r05.jpg" class="lb"><img src="img/works/r05.jpg" alt="Recorded Silence" loading="lazy" width="720" height="945"></a></figure><div class="tx">
+  <div class="num"><span>Reel</span><span>05</span></div>
+  <h3>Recorded Silence</h3>
+  <p class="line" data-ko>겹쳐진 선과 여백, 말하지 못한 감정의 층</p><p class="line en">Layered lines and blank space — feelings never spoken</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div></article>
+<article class="it R"><div class="tx">
+  <div class="num"><span>Reel</span><span>06</span></div>
+  <h3>Floating Core</h3>
+  <p class="line" data-ko>고정되지 않은 자아, 중심 없는 중심</p><p class="line en">A self that does not settle — a centre without a centre</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div><figure class="fr"><a href="img/works/r06.jpg" class="lb"><img src="img/works/r06.jpg" alt="Floating Core" loading="lazy" width="720" height="945"></a></figure></article>
+<article class="it L"><figure class="fr"><a href="img/works/r07.jpg" class="lb"><img src="img/works/r07.jpg" alt="Yellow Vessel" loading="lazy" width="720" height="945"></a></figure><div class="tx">
+  <div class="num"><span>Reel</span><span>07</span></div>
+  <h3>Yellow Vessel</h3>
+  <p class="line" data-ko>감정을 담는 그릇, 비어 있음 자체가 완성</p><p class="line en">A vessel for feeling — emptiness is the finished work</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div></article>
+<article class="it R"><div class="tx">
+  <div class="num"><span>Reel</span><span>08</span></div>
+  <h3>Pause Icon</h3>
+  <p class="line" data-ko>빠른 일상 속, 잠시 멈추라는 신호</p><p class="line en">In a fast life, a sign to pause</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div><figure class="fr"><a href="img/works/r08.jpg" class="lb"><img src="img/works/r08.jpg" alt="Pause Icon" loading="lazy" width="720" height="945"></a></figure></article>
+<article class="it L"><figure class="fr"><a href="img/works/r09.jpg" class="lb"><img src="img/works/r09.jpg" alt="Fragmented Motion" loading="lazy" width="720" height="945"></a></figure><div class="tx">
+  <div class="num"><span>Reel</span><span>09</span></div>
+  <h3>Fragmented Motion</h3>
+  <p class="line" data-ko>하나의 움직임에서 잘려 나온 잔상</p><p class="line en">An afterimage cut from a single motion</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div></article>
+<article class="it R"><div class="tx">
+  <div class="num"><span>Reel</span><span>10</span></div>
+  <h3>Night Signal</h3>
+  <p class="line" data-ko>잠들기 전의 생각을, 작은 빛의 신호로</p><p class="line en">Thoughts before sleep, as a small signal of light</p>
+  <p class="meta">2026.12 · <a href="https://www.instagram.com/elmo_customart/reels/" rel="noopener">Reels ↗</a></p>
+</div><figure class="fr"><a href="img/works/r10.jpg" class="lb"><img src="img/works/r10.jpg" alt="Night Signal" loading="lazy" width="720" height="945"></a></figure></article>
+<div class="ch" id="order"><div class="yr"><span>20</span><span>27</span></div>
   <h2><span data-ko>주문 제작</span><span class="en">Commissions</span></h2>
-  <p data-ko>당신의 물건으로 만드는 작은 액자 작품.</p><p class="en">A small framed work made from your own object.</p></div>
- <section class="order" id="order">
+  <p class="sub" data-ko>당신의 물건으로 만드는 작은 액자 작품.</p><p class="sub en">A small framed work made from your own object.</p></div>
+ <section class="order">
   <div class="steps">
    <div class="step"><b>01</b><h4 data-ko>물건과 이야기 보내기</h4><h4 class="en">Send the object and its story</h4><p data-ko>액자에 넣고 싶은 물건 사진 1~3장과, 그 물건에 담긴 짧은 이야기를 메일로 보내 주세요.</p><p class="en">Email one to three photos of the object and a few lines about what it means to you.</p></div>
    <div class="step"><b>02</b><h4 data-ko>작업</h4><h4 class="en">The work</h4><p data-ko>물건을 받아 작은 액자 안에 구성하고, 형광 한 가지 색으로 마무리합니다. 제목 한 줄을 함께 짓습니다.</p><p class="en">The object is arranged inside a small frame and finished in one fluorescent colour, with a one-line title.</p></div>
    <div class="step"><b>03</b><h4 data-ko>액자로 받기</h4><h4 class="en">Receive the frame</h4><p data-ko>완성된 작품은 사진으로 먼저 보여 드린 뒤 보내 드립니다. 카페·사무실 벽에 여러 점을 함께 구성할 수도 있습니다.</p><p class="en">You see a photo of the finished piece first, then it ships. Several works can be composed together for a café or office wall.</p></div>
   </div>
   <div class="faq">
-   <details><summary data-ko>어떤 물건이 좋은가요?</summary><p data-ko>손바닥 안에 들어오는 작은 것 — 티켓, 열쇠고리, 엽서, 장난감, 포장지, 빈 병처럼 버리지 못한 물건이면 됩니다. 크기가 큰 물건은 사진으로 먼저 상의합니다.</p><p class="en">Anything small enough to hold — a ticket, key ring, postcard, toy, wrapper, empty bottle. For larger things we start from a photo.</p></details>
-   <details><summary data-ko>가격과 기간은요?</summary><p data-ko>물건의 크기와 구성에 따라 달라 메일로 안내드립니다. 보통 물건을 받은 뒤 2~3주 안에 완성됩니다.</p><p class="en">Price and lead time depend on the object; both are confirmed by email. Most pieces are finished within two to three weeks of receiving the object.</p></details>
-   <details><summary data-ko>공간에 여러 점을 두고 싶어요</summary><p data-ko>카페·레스토랑·오피스 벽에 맞춰 여러 점을 하나의 구성으로 만듭니다. 공간 사진을 보내 주시면 배치안을 먼저 드립니다.</p><p class="en">For cafés, restaurants and offices, several pieces can be composed as one wall. Send a photo of the space and you get a layout first.</p></details>
+   <details><summary><span data-ko>어떤 물건이 좋은가요?</span><span class="en alt">What kind of object works?</span></summary><p data-ko>손바닥 안에 들어오는 작은 것 — 티켓, 열쇠고리, 엽서, 장난감, 포장지, 빈 병처럼 버리지 못한 물건이면 됩니다. 크기가 큰 물건은 사진으로 먼저 상의합니다.</p><p class="en">Anything small enough to hold — a ticket, key ring, postcard, toy, wrapper, empty bottle. For larger things we start from a photo.</p></details>
+   <details><summary><span data-ko>가격과 기간은요?</span><span class="en alt">Price and lead time?</span></summary><p data-ko>물건의 크기와 구성에 따라 달라 메일로 안내드립니다. 보통 물건을 받은 뒤 2~3주 안에 완성됩니다.</p><p class="en">Price and lead time depend on the object; both are confirmed by email. Most pieces are finished within two to three weeks of receiving the object.</p></details>
+   <details><summary><span data-ko>공간에 여러 점을 두고 싶어요</span><span class="en alt">Several pieces for a space</span></summary><p data-ko>카페·레스토랑·오피스 벽에 맞춰 여러 점을 하나의 구성으로 만듭니다. 공간 사진을 보내 주시면 배치안을 먼저 드립니다.</p><p class="en">For cafés, restaurants and offices, several pieces can be composed as one wall. Send a photo of the space and you get a layout first.</p></details>
   </div>
   <div class="cta">
    <a class="btn k" href="mailto:m48a2c999@gmail.com?subject=%5BELMO%20CUSTOM%20ART%5D%20%EC%A3%BC%EB%AC%B8%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98&body=%EB%AC%BC%EA%B1%B4%3A%20%0A%EC%9D%B4%EC%95%BC%EA%B8%B0%3A%20%0A%EC%82%AC%EC%A7%84%EC%9D%84%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.">메일로 문의 · Email m48a2c999@gmail.com</a>
@@ -424,24 +1232,25 @@ footer a{color:inherit}
 </main>
 
 <div class="cal" aria-label="2027년 1월 공개 일정">
- <div class="m">2027 · JANUARY — <span data-ko>새 작품 공개일</span><span class="en">new posts</span></div>
+ <div class="m">2027 · JANUARY — <span data-ko>새 작품 공개일</span><span class="en"> · NEW POSTS</span></div>
  <div class="d" id="cal"></div>
  <div class="lg"><span data-ko>화요일 릴스 · 토요일 사진 — 매주 Instagram @elmo_customart</span><span class="en">Reels on Tuesdays · photos on Saturdays — every week on Instagram @elmo_customart</span></div>
 </div>
 
-<footer>ELMO CUSTOM ART · <a href="https://m48a2c999-svg.github.io/elmo/">ELMO | Space Director</a> · <a href="https://www.instagram.com/elmo_customart/">Instagram</a> · <a href="https://www.tiktok.com/@elmotv__">TikTok</a> · <a href="https://www.youtube.com/@elmotv4088">YouTube</a> · <a href="https://m48a2c999-svg.github.io/brands/">ELMO COMPANY 브랜드</a><br>ELMO COMPANY · 서울 동작구 상도로 410, 2층 · <a href="mailto:m48a2c999@gmail.com">m48a2c999@gmail.com</a></footer>
+<footer>ELMO CUSTOM ART · <a href="https://m48a2c999-svg.github.io/elmo/">ELMO | Space Director</a><br><a href="https://www.instagram.com/elmo_customart/">Instagram</a> · <a href="https://www.tiktok.com/@elmotv__">TikTok</a> · <a href="https://www.youtube.com/@elmotv4088">YouTube</a> · <a href="https://m48a2c999-svg.github.io/brands/">ELMO COMPANY 브랜드</a><br>ELMO COMPANY · 서울 동작구 상도로 410, 2층 · <a href="mailto:m48a2c999@gmail.com">m48a2c999@gmail.com</a></footer>
 <div id="lb"><img alt=""></div>
+<button id="up" aria-label="맨 위로" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
 // language
 const B=document.body;document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lang button').forEach(x=>x.classList.remove('on'));b.classList.add('on');B.className=b.dataset.l==='ko'?'ko-only':b.dataset.l==='en'?'en-only':'';try{localStorage.setItem('eca_lang',b.dataset.l)}catch(e){}});
 try{const l=localStorage.getItem('eca_lang');if(l){const b=document.querySelector(`.lang button[data-l="${l}"]`);b&&b.click()}}catch(e){}
 // stripe draws down with scroll + drip follows
-const tl=document.querySelector('.tl'),st=document.getElementById('stripe'),dr=document.getElementById('drip');
-function draw(){const r=tl.getBoundingClientRect();const vh=innerHeight;const seen=Math.min(Math.max(vh*0.72-r.top,0),r.height);const pct=seen/r.height*100;st.style.setProperty('--cut',(100-pct)+'%');dr.style.top=seen+'px';}
+const tl=document.querySelector('.tl'),st=document.getElementById('stripe'),dr=document.getElementById('drip'),up=document.getElementById('up');
+function draw(){const r=tl.getBoundingClientRect();const vh=innerHeight;const seen=Math.min(Math.max(vh*0.72-r.top,0),r.height);const pct=seen/r.height*100;st.style.setProperty('--cut',(100-pct)+'%');dr.style.top=seen+'px';up.classList.toggle('on',scrollY>vh)}
 addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
 // reveal
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.18});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.it').forEach(i=>io.observe(i));
 // lightbox
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
