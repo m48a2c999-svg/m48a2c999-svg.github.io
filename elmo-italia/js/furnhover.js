@@ -17,7 +17,7 @@ const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 function build(id, w, h) {
   const key = id + ':' + w + 'x' + h; if (cache.has(key)) return cache.get(key);
   const res = SCENES[id]('i', w, h);
-  lineify(res.scene, w * DPR, h * DPR, { ink: '#e9e5dd', acc: '#c9a86e', lw: 0.95 * DPR, thin: 0.55 * DPR });
+  lineify(res.scene, w * DPR, h * DPR, { ink: window.__ELMO_LIGHT ? '#1a1a19' : '#e9e5dd', acc: window.__ELMO_LIGHT ? '#8a6a32' : '#c9a86e', lw: 0.95 * DPR, thin: 0.55 * DPR });
   const bb = new THREE.Box3(); res.root.updateMatrixWorld(true); res.root.traverse(o => { if (o.isMesh && !o.userData.noframe) bb.expandByObject(o); });
   const s = bb.getBoundingSphere(new THREE.Sphere()); const c = s.center;
   // recover the orbit the static drawing was made from

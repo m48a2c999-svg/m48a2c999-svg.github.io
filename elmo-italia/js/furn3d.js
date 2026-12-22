@@ -7,7 +7,7 @@ const box = document.getElementById('f3d');
 const canvas = box.querySelector('canvas');
 const R = new THREE.WebGLRenderer({ canvas, antialias: true });
 const DPR = Math.min(window.devicePixelRatio || 1, matchMedia('(max-width: 760px)').matches ? 1.5 : 2);
-R.setPixelRatio(DPR); R.setClearColor(0x0b0b0a, 1); R.toneMapping = THREE.NoToneMapping;
+R.setPixelRatio(DPR); R.setClearColor(window.__ELMO_LIGHT ? 0xffffff : 0x0b0b0a, 1); R.toneMapping = THREE.NoToneMapping;
 window.__F3D_R = R;
 const { SCENES } = await import('./r3d/scenes.js');
 const { lineify } = await import('./r3d/lineify.js');
@@ -30,7 +30,7 @@ function build(i) {
   if (cur) { dispose(cur.scene); controls && controls.dispose(); }
   const [w, h] = size();
   const res = SCENES[id]('i', w, h);
-  lineify(res.scene, w * DPR, h * DPR, { ink: '#e9e5dd', acc: '#c9a86e', lw: 1.25 * DPR, thin: 0.7 * DPR });
+  lineify(res.scene, w * DPR, h * DPR, { ink: window.__ELMO_LIGHT ? '#1a1a19' : '#e9e5dd', acc: window.__ELMO_LIGHT ? '#8a6a32' : '#c9a86e', lw: 1.25 * DPR, thin: 0.7 * DPR });
   lineMats = []; res.scene.traverse(o => { if (o.material && o.material.isLineMaterial && !lineMats.includes(o.material)) lineMats.push(o.material); });
   camera = res.camera; camera.aspect = w / h; camera.updateProjectionMatrix();
   const bb = new THREE.Box3(); res.root.updateMatrixWorld(true); res.root.traverse(o => { if (o.isMesh && !o.userData.noframe) bb.expandByObject(o); });
