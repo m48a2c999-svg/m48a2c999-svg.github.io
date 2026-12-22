@@ -186,7 +186,7 @@ header.lt .dd{background:#fff;border-color:rgba(0,0,0,.09)} header.lt .mb{color:
 .hero img{height:min(46svh,560px)!important;max-width:58vw!important}
 .hero .big{font-size:clamp(96px,19vw,300px)!important}
 @media(max-width:760px){.hero img{height:36svh!important;max-width:74vw!important}}
-</style>
+.s3.s3{height:100vh;height:100svh}.s3 .s3-stick{position:relative}.s3 .s3-tk{pointer-events:auto}.s3 .s3-tk i{height:3px;background-clip:content-box;padding:6px 0;box-sizing:content-box}</style>
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
 </head>
 <body>
@@ -509,11 +509,11 @@ nav a{text-decoration:none;color:var(--mute);transition:color .3s} nav a:hover{c
   <p class="s3-p"><span class="it">Noce, marmo bianco con un filo verde, una nicchia in foglia d’oro, carta hanji e bronzo: mobili e lampade prendono corpo.</span><span class="en">Walnut, white marble with a green line, a gold-leaf niche, hanji paper and bronze: furniture and lamps take on their body.</span><span class="ko">호두나무, 녹색 선의 흰 대리석, 금박 벽감, 한지와 청동. 가구와 조명의 실루엣이 구체화됩니다.</span></p>
 </div><div class="s3-st">
   <p class="s3-n"><b>04</b> · <span class="it">Protezione</span><span class="en">Built</span><span class="ko">가구와 조명이 켜진 닫힌 방</span></p>
-  <h3><span class="it">La stanza chiusa si accende.</span><span class="en">The closed room lights up.</span><span class="ko">닫힌 방에 불이 켜진다.</span></h3>
-  <p class="s3-p"><span class="it">Al buio, tre luci si accendono una dopo l’altra: mobili e luce lavorano come un solo corpo.</span><span class="en">In the dark, three lights come on one after another: furniture and light work as one body.</span><span class="ko">어둠 속에서 조명 세 개가 차례로 켜집니다. 가구와 조명이 한 몸처럼 작동하는 개인 도서관.</span></p><ol class="s3-lt"><li><i></i><span class="it">Schermo di hanji, retroilluminato</span><span class="en">Hanji window screen, backlit</span><span class="ko">한지 창호 백라이트</span></li><li><i></i><span class="it">Linee indirette sotto i ripiani</span><span class="en">Indirect lines under the shelves</span><span class="ko">책장 선반 간접조명</span></li><li><i></i><span class="it">Luna, lampada da lettura sullo scrittoio</span><span class="en">Luna, reading lamp on the desk</span><span class="ko">서안 위 독서등 Luna</span></li></ol>
+  <h3><span class="it">La vostra fortezza.</span><span class="en">Your fortress.</span><span class="ko">당신만의 성채.</span></h3>
+  <p class="s3-p"><span class="it">Mobili e luce si accendono in silenzio nella stessa stanza: separata dal mondo, la vostra fortezza è compiuta.</span><span class="en">All the furniture and light come on quietly in one room, and your own fortress, wholly apart from the world, is complete.</span><span class="ko">이 모든 가구와 빛이 한 방 안에서 조용히 켜지며, 바깥세상과 완전히 분리된 당신만의 성채가 완성됩니다.</span></p>
 </div></div>
   </div>
-  <p class="s3-sc"><span class="s3-hint"><span class="it">Scorri</span><span class="en">Scroll</span><span class="ko">스크롤</span> ↓</span>Scala 1:50 · 4 000 × 5 000 × 3 700 mm</p>
+  <p class="s3-sc"><span class="s3-hint"><span class="it">Trascina per girare</span><span class="en">Drag to turn</span><span class="ko">끌어서 돌려 보기</span> ↔</span>Scala 1:50 · 4 000 × 5 000 × 3 700 mm</p>
  </div>
 </section>
 <section class="cat" id="collaborazioni"><p class="n">IV</p><h2><span class="it">Collaborazioni</span><span class="en">Collaborations</span><span class="ko">협업</span></h2><p class="d"><span class="it">Lavoriamo accanto ai professionisti della casa.</span><span class="en">We work alongside the people who shape a home.</span><span class="ko">집을 다루는 전문가들과 함께 일합니다.</span></p></section>
@@ -755,6 +755,8 @@ textarea{min-height:110px;resize:vertical}
 footer{padding:40px 0 50px;font-size:13px;color:#77736c;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
 </style>
+
+
 
 
 
@@ -1151,7 +1153,7 @@ function camAt(p) {
 const ui = { stages: [...sec.querySelectorAll('.s3-st')], ticks: [...sec.querySelectorAll('.s3-tk i')], lights: [...sec.querySelectorAll('.s3-lt li')] };
 let target = reduce ? 1 : 0, cur = target, mx = 0, my = 0, cmx = 0, cmy = 0, visible = false, raf = 0;
 
-function apply(p) {
+let apply = function (p) {
   // stage 2: rising (0.25 → 0.5)
   const r = clamp01((p - 0.22) / 0.3);
   for (const g of risers) { const k = ease(clamp01((r - g.userData.delay) / 0.5)); g.scale.y = Math.max(0.002, k); if (g.userData.base) g.position.y = 0; }
@@ -1187,6 +1189,8 @@ function apply(p) {
   if (p < 0.8) pos.sub(tgt).multiplyScalar(zoom).add(tgt);
   if (asp < 1) { const sh = 1.5 * (1 - clamp01(p / 0.45)); pos.z += sh; tgt.z += sh; }
   pos.x += cmx * 0.35; pos.y += cmy * 0.2;
+  if (oy || ox) { const v = pos.clone().sub(tgt); const r = v.length(); let th = Math.atan2(v.x, v.z) + oy, ph = Math.acos(Math.min(1, Math.max(-1, v.y / r))) + ox;
+    ph = Math.min(1.5, Math.max(0.08, ph)); pos.set(tgt.x + r * Math.sin(ph) * Math.sin(th), tgt.y + r * Math.cos(ph), tgt.z + r * Math.sin(ph) * Math.cos(th)); }
   camera.position.copy(pos); camera.lookAt(tgt);
 }
 
@@ -1194,7 +1198,7 @@ function resize() {
   const w = stick.clientWidth, h = stick.clientHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 44 : 34; camera.updateProjectionMatrix();
 }
-function progress() {
+function progress() { if (window.__S3_AUTO) return autoP();
   const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
   return total > 0 ? clamp01(-r.top / total) : 0;
 }
@@ -1210,6 +1214,26 @@ function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, { rootMargin: '200px' }).observe(sec);
 addEventListener('resize', () => { resize(); kick(); });
 if (!reduce && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = -(e.clientY / innerHeight - .5) * 2; kick(); }, { passive: true });
+// ---------- v3: autoplay timeline + drag to orbit ----------
+window.__S3_AUTO = !reduce;
+const TL = [[0.10, 4.5], [0.38, 3.5], [0.38, 4.0], [0.62, 3.0], [0.62, 4.0], [1.00, 6.0], [1.00, 8.0], [0.10, 3.5]]; // [p, seconds to reach/hold]
+let tAcc = 0, tLast = 0, oy = 0, ox = 0, oyT = 0, oxT = 0, drag = null, idle = 0;
+const TLT = TL.reduce((a, b) => a + b[1], 0);
+function autoP() {
+  const now = performance.now() / 1000; if (visible && tLast) tAcc += Math.min(0.1, now - tLast); tLast = now;
+  let t = tAcc % TLT, p0 = TL[TL.length - 1][0];
+  for (const [p1, d] of TL) { if (t <= d) { const k = d ? t / d : 1; return p0 + (p1 - p0) * ease(k); } t -= d; p0 = p1; }
+  return p0;
+}
+const cv = sec.querySelector('canvas'); cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab';
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, oy: oyT, ox: oxT }; cv.style.cursor = 'grabbing'; try { cv.setPointerCapture(e.pointerId); } catch (_) {} kick(); });
+cv.addEventListener('pointermove', e => { if (!drag) return; oyT = drag.oy - (e.clientX - drag.x) / innerWidth * Math.PI * 1.4; oxT = Math.min(0.9, Math.max(-0.9, drag.ox - (e.clientY - drag.y) / innerHeight * 1.6)); kick(); });
+const endDrag = () => { drag = null; cv.style.cursor = 'grab'; };
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('dblclick', () => { oyT = 0; oxT = 0; kick(); });
+const _apply = apply;
+apply = function (p) { oy += (oyT - oy) * 0.12; ox += (oxT - ox) * 0.12; _apply(p); };
+ui.ticks.forEach((el, i) => { el.style.pointerEvents = 'auto'; el.style.cursor = 'pointer'; el.addEventListener('click', () => { const starts = [0, 2, 4, 6].map(j => TL.slice(0, j).reduce((a, b) => a + b[1], 0)); tAcc = Math.floor(tAcc / TLT) * TLT + starts[i] + (i ? 0.01 : 0); kick(); }); });
 resize(); apply(cur); renderer.render(scene, camera);
 sec.classList.add('s3-ready');
 window.__s3 = { cam: camera, set: p => { target = cur = p; apply(p); renderer.render(scene, camera); } };
