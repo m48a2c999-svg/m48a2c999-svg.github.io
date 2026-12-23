@@ -93,6 +93,28 @@ footer{margin:64px 0 44px;color:var(--mute);font-size:13px;border-top:1px solid 
 body.ko-only .en{display:none}
 body.en-only [data-ko]{display:none}
 @media(max-width:700px){.row{grid-template-columns:1fr;gap:4px}.row .go{display:none}.cols{grid-template-columns:1fr}.links{grid-template-columns:1fr}}
+
+.sign{margin-top:34px}
+.sign .k{font-size:13px;letter-spacing:.2em;color:var(--mute);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two a{position:relative;display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:#111;color:#fff;min-height:470px;isolation:isolate}
+.two a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .8s ease;opacity:.92}
+.two a:hover img{transform:scale(1.04)}
+.two a::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.8) 100%);z-index:0}
+.two .in{position:relative;z-index:1;padding:22px;height:100%;min-height:470px;display:flex;flex-direction:column;justify-content:flex-end}
+.two .tag{position:absolute;top:18px;left:22px;font-size:11px;letter-spacing:.18em;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.two b{font-size:30px;line-height:1.05;letter-spacing:-.02em}
+.two b small{display:block;font-size:13px;font-weight:600;letter-spacing:.12em;opacity:.8;margin-bottom:8px}
+.two p{font-size:14.5px;margin-top:10px;color:#eee;max-width:380px}
+.two p.en{font-size:13.5px;color:#cfcfcf}
+.two .go{margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.two a.art{background:#f7f7f3;color:var(--ink)}
+.two a.art::before{background:linear-gradient(180deg,rgba(247,247,243,0) 34%,rgba(247,247,243,.97) 60%)}
+.two a.art .tag{background:var(--neon);color:var(--ink)}
+.two a.art p{color:#333}.two a.art p.en{color:var(--mute)}
+.two a.art img{object-position:center 12%}
+.two a.lib .tag{background:rgba(255,255,255,.16)}
+@media(max-width:700px){.two{grid-template-columns:1fr}.two a,.two .in{min-height:400px}}
 </style>
 </head>
 <body>
@@ -103,18 +125,29 @@ body.en-only [data-ko]{display:none}
   <div class="logo">EL<span>MO</span></div>
   <div class="role">Space Director · Lecturer <small>Seoul, Korea · 서울</small></div>
   <div class="lead">
-    <p data-ko>공간을 디자인하고, 믿을 수 있는 물건을 들여오고, 사람을 잇는 앱을 만듭니다. 인테리어 회사를 이끌며 이탈리아 가방·스페인 신발 브랜드와 만남 앱을 운영하고, 건축 회사에서 외관 리모델링 플랫폼을 맡고 있습니다. 그리고 만들면서 배운 것을 대학과 현장에서 강의합니다.</p>
-    <p class="en">I design spaces, import brands I believe in, and build an app that connects people. I lead an interior design studio, run an Italian bag label, a Spanish shoe label and a dating app, and direct a facade-renovation platform at an architecture firm — all from Seoul. And I teach what I build, in university courses and talks.</p>
+    <p data-ko>공간을 디자인하고, 서재를 짓고, 버리지 못한 물건을 작품으로 만듭니다. 믿을 수 있는 물건을 들여오고, 사람을 잇는 앱을 만듭니다. 인테리어 회사를 이끌며 이탈리아 가방·스페인 신발 브랜드와 만남 앱을 운영하고, 건축 회사에서 외관 리모델링 플랫폼을 맡고 있습니다. 그리고 만들면서 배운 것을 대학과 현장에서 강의합니다.</p>
+    <p class="en">I design spaces, build private libraries, and turn objects people cannot throw away into framed works. I import brands I believe in and build an app that connects people. I lead an interior design studio, run an Italian bag label, a Spanish shoe label and a dating app, and direct a facade-renovation platform at an architecture firm — all from Seoul. And I teach what I build, in university courses and talks.</p>
   </div>
   <div class="cta">
     <a class="btn k" href="mailto:m48a2c999@gmail.com?subject=[ELMO]%20">문의 · Contact</a>
     <button class="btn" id="share">이 페이지 공유 · Share</button>
+    <a class="btn" href="#studios">두 개의 간판 · Studios ↓</a>
     <a class="btn" href="#links">모든 링크 · All links ↓</a>
+  </div>
+</section>
+
+<section class="sign" id="studios">
+  <div class="k">두 개의 간판 · Two studios under one name</div>
+  <div class="two">
+    <a class="lib" href="https://elmobiblioteche.com/"><img src="../elmo-italia/img/p_studiolo.webp" alt="ELMO — Biblioteche private, Firenze · Seoul" loading="lazy"><span class="tag">FIRENZE · SEOUL</span><div class="in"><b><small>ELMO BIBLIOTECHE</small>생각이 머무는 집<br>Abitare il pensiero</b><p data-ko>피렌체 장인과 한국의 손으로 짓는 개인 서재와 맞춤 인테리어. 스투디올로와 사랑방, 두 전통이 한 방에서 만납니다.</p><p class="en">Private libraries and bespoke interiors, made with Florentine craftsmen and Korean makers — the studiolo and the sarangbang in one room.</p><span class="go">elmobiblioteche.com →</span></div></a>
+    <a class="art" href="https://m48a2c999-svg.github.io/customart/"><img src="../customart/img/works/a171.jpg" alt="ELMO CUSTOM ART — Heart line" loading="lazy"><span class="tag">SEOUL · 156 WORKS</span><div class="in"><b><small>ELMO CUSTOM ART</small>버리지 못한 물건,<br>작은 액자 안에서 다시</b><p data-ko>누군가의 시간이 담긴 물건을 액자에 넣고 형광 한 색으로 마무리하는 아상블라주. 작품 156점 아카이브와 주문 제작.</p><p class="en">Assemblage — an object full of someone's time, framed and finished in one fluorescent colour. 156 works and commissions.</p><span class="go">customart →</span></div></a>
   </div>
 </section>
 
 <h2>하는 일 · What I do</h2>
 <div class="list">
+  <a class="row" href="https://elmobiblioteche.com/"><b>ELMO 비블리오테케<small>ELMO BIBLIOTECHE · FIRENZE</small></b><span class="d"><span data-ko>개인 서재와 맞춤 인테리어 · 피렌체와 서울</span><span class="en">Private libraries &amp; bespoke interiors — Florence and Seoul</span></span><span class="go">elmobiblioteche.com →</span></a>
+  <a class="row" href="https://m48a2c999-svg.github.io/customart/"><b>엘모 커스텀 아트<small>ELMO CUSTOM ART</small></b><span class="d"><span data-ko>작가 활동 · 액자형 아상블라주 156점, 주문 제작</span><span class="en">Artist practice — 156 framed assemblages, commissions open</span></span><span class="go">customart →</span></a>
   <a class="row" href="https://elmocompany.com"><b>엘모컴퍼니<small>ELMO COMPANY</small></b><span class="d"><span data-ko>대표 · 공간 디자인과 브랜딩. 개인 공간(주거·작업실), F&amp;B, 오피스</span><span class="en">CEO — interior design &amp; branding for homes &amp; personal studios, F&amp;B and offices</span></span><span class="go">elmocompany.com →</span></a>
   <a class="row" href="https://www.bombata.kr"><b>봄바타<small>BOMBATA</small></b><span class="d"><span data-ko>이탈리아 프라토에서 만든 노트북 가방을 제조사와 직접 거래해 들여옵니다</span><span class="en">Laptop bags made in Prato, Italy — imported directly from the maker</span></span><span class="go">bombata.kr →</span></a>
   <a class="row" href="https://yeonlink.com"><b>연링크<small>YEONLINK</small></b><span class="d"><span data-ko>사진보다 답이 먼저인 만남 앱</span><span class="en">A dating app where answers come before photos</span></span><span class="go">yeonlink.com →</span></a>
@@ -211,6 +244,8 @@ const L=[
  ["YouTube · ELMO TV","@elmotv4088","https://www.youtube.com/@elmotv4088"],
  ["TikTok","@elmotv__","https://www.tiktok.com/@elmotv__"],
  ["Pinterest","ELMO | Space Director","https://www.pinterest.com/did418/"],
+ ["ELMO 비블리오테케 / ELMO BIBLIOTECHE","ELMO BIBLIOTECHE"],
+ ["홈페이지 · 피렌체·서울","Website — Florence · Seoul","https://elmobiblioteche.com/"],
  ["엘모컴퍼니","ELMO COMPANY"],
  ["홈페이지","Website","https://elmocompany.com"],
  ["공간 노트","Space notes (blog)","https://elmocompanyspace.blogspot.com"],
